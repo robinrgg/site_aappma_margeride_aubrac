@@ -38,7 +38,7 @@ scripts/               Préparation des photos et des données de la carte, cont
 ## Carte interactive
 
 Reprise de la carte du site Anastomose : fonds IGN, débits et inventaires Hub'Eau, fiches et graphiques.
-S'y ajoutent les parcours sans tuer, les réserves, les tailles légales et les points de vente.
+S'y ajoutent les parcours no-kill, les réserves, les tailles légales et les points de vente.
 
 - `territoire/carte/troncons.json` donne les limites officielles de chaque tronçon ; `npm run data:troncons` les trace sur les cours d'eau de la BD TOPO.
 - `npm run data` met à jour les stations du territoire. GitHub le fait chaque lundi avant de reconstruire le site.

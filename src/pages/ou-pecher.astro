@@ -5,12 +5,12 @@ import AFournir from '../components/AFournir.astro';
 import { lieux, metres, parcours } from '../lib/territoire';
 import { url } from '../lib/url';
 const listes = [
-  { titre: 'Parcours sans tuer', id: 'sans-tuer', texte: 'Toutes techniques, avec mouches, leurres ou appâts sur hameçon simple sans ardillon. Tout poisson pris est remis à l’eau aussitôt.', lignes: parcours.sansTuer },
+  { titre: 'Parcours no-kill', id: 'no-kill', texte: 'Toutes techniques, avec mouches, leurres ou appâts sur hameçon simple sans ardillon. Tout poisson pris est remis à l’eau aussitôt.', lignes: parcours.noKill },
   { titre: 'Réserves', id: 'reserves', texte: 'La pêche y est interdite toute l’année.', lignes: parcours.reserves },
 ];
 ---
 <Page large titre="Où pêcher" chapo="Choisissez une rivière, vérifiez les règles du tronçon, puis partez pêcher. Touchez un tracé pour lire sa fiche.">
-  <Carte couches={['sans-tuer', 'reserves']} />
+  <Carte couches={['no-kill', 'reserves']} />
   <div class="cadre bas">
     <p class="note">Tracés indicatifs, calculés d’après les limites de l’arrêté préfectoral. Sur place, les panneaux font foi. Certaines réserves ne sont pas encore dessinées : consultez aussi le tableau.</p>
     <AFournir>tracés exacts des parcours et réserves (GeoJSON, GPX ou points GPS)</AFournir>

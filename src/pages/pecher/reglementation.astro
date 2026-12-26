@@ -28,7 +28,7 @@ import { url } from '../../lib/url';
 
   <h2>Règles propres à nos rivières</h2>
   <div class="grille">{r.particularites.map((p) => <section><h3>{p.titre}</h3><p>{p.texte}</p></section>)}</div>
-  <p>{parcours.sansTuer.length} parcours sans tuer et {parcours.reserves.length} réserves sont listés sur la page <a href={url('/ou-pecher/')}>Où pêcher</a>.</p>
+  <p>{parcours.noKill.length} parcours no-kill et {parcours.reserves.length} réserves sont listés sur la page <a href={url('/ou-pecher/')}>Où pêcher</a>.</p>
   <p class="note">Sources : {parcours.source}, et {r.sources.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.titre.charAt(0).toLowerCase() + s.titre.slice(1)}<span class="visually-hidden"> (nouvel onglet)</span></a>)}.</p>
 </Page>
 <style>

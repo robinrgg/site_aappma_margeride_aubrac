@@ -1,7 +1,7 @@
 {
   "annee": 2026,
   "source": "Arrêté préfectoral DDT-SEB-2025-351-0002 du 17 décembre 2025",
-  "sansTuer": [
+  "noKill": [
     { "id": "st-truyere-malzieu", "cours": "La Truyère", "commune": "Le Malzieu-Forain et Le Malzieu-Ville", "longueur": 2200, "amont": "300 m en aval du pont du Soulier", "aval": "Passerelle de la laiterie" },
     { "id": "st-truyere-saint-leger", "cours": "La Truyère", "commune": "Saint-Léger-du-Malzieu", "longueur": 500, "amont": "Digue en amont du pont de la D75", "aval": "Confluence avec le Chambaron" },
     { "id": "st-rimeize-lile", "cours": "La Rimeize", "commune": "Les Bessons", "longueur": 1500, "amont": "Au hameau de Lile", "aval": "" },

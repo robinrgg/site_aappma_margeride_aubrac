@@ -17,7 +17,7 @@ const coche = (c: string) => couches.includes(c);
     <fieldset>
       <legend class="visually-hidden">Informations affichées sur la carte</legend>
       <p class="legende__groupe">Pêcher</p>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="sans-tuer" checked={coche('sans-tuer')} /><span><i class="trait trait--sans-tuer"></i>Parcours sans tuer</span></label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="no-kill" checked={coche('no-kill')} /><span><i class="trait trait--no-kill"></i>Parcours no-kill</span></label>
       <label class="legende__couche"><input type="checkbox" name="couche" value="reserves" checked={coche('reserves')} /><span><i class="trait trait--reserve"></i>Réserves (pêche interdite)</span></label>
       <label class="legende__couche"><input type="checkbox" name="couche" value="tailles" checked={coche('tailles')} /><span>Tailles et règles</span></label>
       <ul class="legende__classes">

@@ -22,7 +22,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 
 | N° | Quoi |
 |---|---|
-| 12 | Les 7 parcours sans tuer et 20 réserves, repris de l'arrêté 2026 |
+| 12 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
 | 13 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
 | 14 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
 | 15 | Durées de conservation des données et textes légaux |
