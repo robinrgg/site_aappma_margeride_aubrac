@@ -10,7 +10,7 @@ const { espece } = Astro.props;
 const { Content } = await render(espece);
 const d = espece.data;
 ---
-<Page titre={d.nom} description={d.resume} chapo={d.resume} parent={{ href: '/milieux/especes/', label: 'Poissons et écrevisses' }}>
+<Page titre={d.nom} description={d.resume} chapo={d.resume} parent={{ href: '/gestion-des-milieux/especes/', label: 'Poissons et écrevisses' }}>
   <div class="duo haut">
     <div>
       <Figure src={d.image} alt={d.imageAlt} eager />

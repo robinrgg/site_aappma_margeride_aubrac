@@ -13,8 +13,8 @@ export const GET: APIRoute = async ({ site }) => {
   const publies = <T extends { id: string; data: { draft: boolean } }>(l: T[], base: string) => l.filter((e) => !e.data.draft).map((e) => `${base}${e.id}/`);
   const pages = [
     ...fixes,
-    ...(await especesDuTerritoire()).map((e) => `/milieux/especes/${e.id}/`),
-    ...publies(await getCollection('projets'), '/actions/'),
+    ...(await especesDuTerritoire()).map((e) => `/gestion-des-milieux/especes/${e.id}/`),
+    ...publies(await getCollection('projets'), '/gestion-des-milieux/actions/'),
     ...publies(await getCollection('actualites'), '/actualites/'),
   ].sort();
   const xml = pages.map((p) => `<url><loc>${new URL(url(p), site)}</loc></url>`).join('');

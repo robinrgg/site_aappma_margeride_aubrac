@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Page from '../../layouts/Page.astro';
-import Figure from '../../components/Figure.astro';
+import Page from '../../../layouts/Page.astro';
+import Figure from '../../../components/Figure.astro';
+import { rubriqueAction } from '../../../lib/territoire';
 export async function getStaticPaths() {
   return (await getCollection('projets', (p) => !p.data.draft)).map((p) => ({ params: { id: p.id }, props: { projet: p } }));
 }
@@ -9,7 +10,7 @@ const { projet } = Astro.props;
 const { Content } = await render(projet);
 const d = projet.data;
 ---
-<Page titre={d.title} description={d.description} chapo={d.description} parent={{ href: '/actions/', label: 'Nos actions' }}>
+<Page titre={d.title} description={d.description} chapo={d.description} parent={rubriqueAction[d.type]}>
   <div class="colonnes">
     <div class="texte">
       {d.avant && d.apres

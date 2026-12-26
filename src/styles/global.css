@@ -114,6 +114,14 @@ address { font-style: normal; }
 .encart > :last-child { margin-bottom: 0; }
 .encart--important { background: color-mix(in srgb, var(--accent) 12%, white); }
 
+/* État d'un secteur : couleurs identiques à ETATS (scripts/carte/couleurs.ts) */
+.etat { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.etat::before { content: ''; flex: none; width: 1rem; height: 1rem; border-radius: 50%; background: currentColor; }
+.etat--conforme { color: #26663f; }
+.etat--peu-perturbe { color: #8a5200; }
+.etat--peu-perturbe::before { background: #d98200; }
+.etat--tres-perturbe { color: #a3221b; }
+
 /* Repère visible en brouillon seulement : information attendue de l'association */
 .a-fournir { display: block; width: fit-content; max-width: 100%; margin: 0 0 var(--e2); padding: 0.35rem 0.75rem; border: 2px dashed #9a6a00; background: #fff6d6; color: #4d3500; font: 600 1rem/1.4 var(--corps); }
 

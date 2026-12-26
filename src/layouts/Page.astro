@@ -1,9 +1,12 @@
 ---
 // Page intérieure : fil d'Ariane, titre, chapô, puis contenu.
 import Base from './Base.astro';
+import { rubriques } from '../lib/territoire';
 import { url } from '../lib/url';
 interface Props { titre: string; description?: string; chapo?: string; parent?: { href: string; label: string }; large?: boolean }
 const { titre, description, chapo, parent, large } = Astro.props;
+const ici = Astro.url.pathname;
+const rubrique = rubriques.find((r) => ici.startsWith(url(r.href)));
 ---
 <Base titre={titre} description={description ?? chapo}>
   <div class="tete">
@@ -12,13 +15,34 @@ const { titre, description, chapo, parent, large } = Astro.props;
       <h1>{titre}</h1>
       {chapo && <p class="chapo">{chapo}</p>}
     </div>
+    {rubrique && (
+      <nav class="sous-menu" aria-label={rubrique.label}>
+        <ul class="cadre">
+          <li><a href={url(rubrique.href)} aria-current={ici === url(rubrique.href) ? 'page' : undefined}>Vue d’ensemble</a></li>
+          {rubrique.pages.map((p) => <li><a href={url(p.href)} aria-current={ici === url(p.href) ? 'page' : undefined}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+    )}
   </div>
   {large ? <slot /> : <div class="cadre page"><slot /></div>}
 </Base>
+<script>
+  // Sur téléphone, le sous-menu défile : on montre d'emblée la page en cours.
+  const menu = document.querySelector<HTMLElement>('.sous-menu');
+  const actif = menu?.querySelector<HTMLElement>('[aria-current]');
+  if (menu && actif) menu.scrollLeft = actif.offsetLeft - (menu.clientWidth - actif.offsetWidth) / 2;
+</script>
 <style>
   .tete { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); background: var(--fond); }
   .tete h1 { margin-bottom: 0.5rem; font-size: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem); }
+  .tete:has(.sous-menu) { padding-bottom: 0; }
   .tete .chapo { margin: 0; }
+  .sous-menu { margin-top: 1.5rem; border-top: 1px solid var(--filet); overflow-x: auto; scrollbar-width: thin; }
+  .sous-menu ul { display: flex; gap: 0 1.6rem; margin-block: 0; padding: 0; list-style: none; }
+  .sous-menu li { flex: none; }
+  .sous-menu a { display: block; padding: 0.65rem 0; border-bottom: 3px solid transparent; color: var(--texte); font-weight: 600; text-decoration: none; }
+  .sous-menu a:hover { border-color: var(--filet); }
+  .sous-menu a[aria-current] { border-color: var(--principale); color: var(--principale); }
   .ariane { margin-bottom: 0.25rem; font-weight: 600; }
   .page { padding-block: var(--e4) var(--e5); }
 </style>

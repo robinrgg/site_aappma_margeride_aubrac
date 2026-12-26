@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import ListeActions from '../../components/ListeActions.astro';
+import Temperatures from '../../components/Temperatures.astro';
+import AFournir from '../../components/AFournir.astro';
+import { url } from '../../lib/url';
+---
+<Page titre="Suivis" chapo="On protège mieux ce que l’on mesure. Voici ce qui est suivi sur nos rivières, et ce que cela nous apprend." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
+  <section>
+    <h2>Les frayères</h2>
+    <p class="texte">Où les truites se reproduisent-elles encore ? Un recensement ouvert à tous y répond, hiver après hiver.</p>
+    <ListeActions href="/gestion-des-milieux/suivis/" />
+    <p><a href={url('/gestion-des-milieux/frayeres/')}>Apprendre à reconnaître une frayère</a></p>
+  </section>
+  <section>
+    <h2>La température de l’eau</h2>
+    <p class="texte">La fédération a posé 27 sondes dans le département en 2023. Cet été-là, aux heures les plus chaudes, la Truyère à Saint-Léger-du-Malzieu et le Bès à Saint-Juéry ont dépassé 20 °C en moyenne pendant un mois.</p>
+    <Temperatures />
+    <AFournir>relevés plus récents : ceux de la fédération, ou de vos propres sondes</AFournir>
+  </section>
+  <section class="texte">
+    <h2>Les poissons</h2>
+    <p>La fédération et l’Office français de la biodiversité inventorient régulièrement la Truyère, le Bès, la Rimeize et la Bédaule par pêche électrique. Les poissons sont comptés, mesurés, puis remis à l’eau.</p>
+    <p>Les résultats sont sur <a href={url('/gestion-des-milieux/etat-des-rivieres/')}>la carte de l’état des rivières</a>, couche « Inventaires de poissons ».</p>
+    <h2>Les espèces sentinelles</h2>
+    <p>L’écrevisse à pattes blanches et la moule perlière ne supportent que des eaux très propres. La moule perlière vit plusieurs dizaines d’années et dépend de la truite, qui héberge ses larves. Leur présence dit la qualité d’une rivière.</p>
+    <p>Ces espèces sont fragiles et protégées : nous ne publions jamais leur position.</p>
+  </section>
+</Page>
+<style>section + section { margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--filet); } h2 { font-size: var(--t2); } section.texte h2:first-child { margin-top: 0; }</style>

@@ -526,3 +526,11 @@
 .fiche-panneau .bouton { margin-top: 0.75rem; }
 .fiche__regle { padding: 0.6rem 0.9rem; background: var(--color-foam-100); }
 @media (min-width: 56rem) { .legende { width: 18.5rem; max-height: calc(100% - 2rem); overflow-y: auto; } }
+
+.trait--conforme { background: #2f7d4f; }
+.trait--peu-perturbe { background: #d98200; }
+.trait--tres-perturbe { background: #b3261e; }
+.fiche ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
+
+/* La règle globale « svg { max-width: 100% } » masquerait les tracés : les calques Leaflet ont une largeur nulle. */
+.leaflet-pane svg { max-width: none; }

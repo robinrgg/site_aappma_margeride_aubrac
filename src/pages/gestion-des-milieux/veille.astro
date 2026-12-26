@@ -1,0 +1,34 @@
+---
+import Page from '../../layouts/Page.astro';
+import ListeActions from '../../components/ListeActions.astro';
+import { url } from '../../lib/url';
+---
+<Page titre="Veille" chapo="Bénévoles, gardes-pêche et pêcheurs sont souvent les premiers à voir qu’une rivière va mal. Encore faut-il le signaler." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
+  <div class="grille">
+    <section>
+      <h2>Pollutions</h2>
+      <p>Eau colorée, mousse, poissons morts : une alerte rapide permet de trouver l’origine et de limiter les dégâts.</p>
+      <p><a class="bouton bouton--accent" href={url('/signaler-une-pollution/')}>Signaler une pollution</a></p>
+    </section>
+    <section>
+      <h2>Sécheresse et chaleur</h2>
+      <p>Au-delà de 20 °C, la truite souffre. En août 2026, l’eau était si basse et si chaude que le préfet a interdit de garder toute truite fario en Lozère jusqu’à la fermeture.</p>
+      <p>Un ruisseau à sec ou des poissons piégés dans un trou d’eau ? <a href={url('/contact/')}>Prévenez-nous</a>.</p>
+      <p class="note"><a href="https://www.recoules-de-fumas.fr/wp-content/uploads/sites/6/2026/08/2026-08-13-ARRP-ddt-seb-2026-225-0003.pdf" target="_blank" rel="noopener noreferrer">Arrêté du 13 août 2026<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+    </section>
+    <section>
+      <h2>Espèces envahissantes et maladies</h2>
+      <p>L’écrevisse signal est présente sur la Truyère et le bas de la Rimeize. Elle transmet une maladie mortelle à notre écrevisse à pattes blanches. Une maladie des jeunes truites, la PKD, a aussi été trouvée aux sources de la Truyère en 2020.</p>
+      <p>Le bon réflexe : <strong>nettoyer, désinfecter et sécher</strong> bottes et matériel entre deux rivières.</p>
+    </section>
+    <section>
+      <h2>Obstacles</h2>
+      <p>Seuils, buses et vieux barrages arrêtent les poissons et les graviers, et réchauffent l’eau. Les repérer est la première étape, avant de les aménager ou de les supprimer avec leurs propriétaires.</p>
+    </section>
+  </div>
+  <section class="interventions">
+    <h2>Nos interventions</h2>
+    <ListeActions href="/gestion-des-milieux/veille/" />
+  </section>
+</Page>
+<style>.grille { --min: 28rem; } h2 { font-size: var(--t2); } .interventions { margin-top: var(--e4); }</style>

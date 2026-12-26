@@ -1,4 +1,6 @@
 import { h } from './dom';
+import { ETATS, type Etat } from './couleurs';
+import diagnostic from '../../../territoire/donnees/diagnostic.json';
 import parcours from '../../../territoire/donnees/parcours.json';
 
 // Fiches des couches « pêche » : parcours no-kill, réserves, tailles, points de vente.
@@ -15,7 +17,22 @@ function fiche(type: string, titre: string, lieu: string, ...suite: (Node | null
 
 const SOURCE = () => h('p', { class: 'fiche__source' }, `Règles ${parcours.annee}. Tracé indicatif : les panneaux et l’arrêté préfectoral font foi.`);
 
+const secteurDe = (id: string) => diagnostic.secteurs.find((s) => `d-${s.id}` === id);
+export const etatDe = (id: string) => (secteurDe(id)?.etat ?? 'conforme') as Etat;
+
+function ficheSecteur(t: Troncon): HTMLElement {
+  const s = secteurDe(t.id)!;
+  const etat = ETATS[s.etat as Etat];
+  const liste = (titre: string, lignes: string[]) => lignes.length
+    ? [h('h3', { class: 'fiche__section' }, titre), h('ul', {}, ...lignes.map((l) => h('li', {}, l)))] : [];
+  return fiche('Diagnostic officiel', s.nom, s.ou,
+    h('p', { class: `etat etat--${s.etat}` }, etat.libelle), h('p', { class: 'fiche__regle' }, etat.sens),
+    ...liste('Ce qui pose problème', s.causes), ...liste('Priorités', s.priorites),
+    h('p', { class: 'fiche__source' }, `État : plan départemental 2024-2029. Causes et priorités : fiches de secteur de ${diagnostic.plan.anneeFiches}.`));
+}
+
 export function ficheTroncon(t: Troncon): HTMLElement {
+  if (t.type === 'diagnostic') return ficheSecteur(t);
   if (t.type === 'no-kill' || t.type === 'reserve') {
     const p = [...parcours.noKill, ...parcours.reserves].find((x) => x.id === t.id);
     if (!p) return fiche('Cours d’eau', t.nom ?? t.id, '');

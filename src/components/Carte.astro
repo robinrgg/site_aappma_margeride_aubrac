@@ -1,6 +1,6 @@
 ---
 // Carte interactive. "couches" : celles affichées à l'ouverture.
-import { CLASSES_IPR } from '../scripts/carte/couleurs';
+import { CLASSES_IPR, ETATS } from '../scripts/carte/couleurs';
 import { lieux } from '../lib/territoire';
 interface Props { couches: string[] }
 const { couches } = Astro.props;
@@ -27,6 +27,8 @@ const coche = (c: string) => couches.includes(c);
       <label class="legende__couche"><input type="checkbox" name="couche" value="depositaires" checked={coche('depositaires')} /><span><i class="pastille pastille--depositaire"></i>Points de vente</span></label>
       {tables && <label class="legende__couche"><input type="checkbox" name="couche" value="tables" checked={coche('tables')} /><span>Tables de pique-nique</span></label>}
       <p class="legende__groupe">État des rivières</p>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="diagnostic" checked={coche('diagnostic')} /><span>Diagnostic 2024-2029</span></label>
+      <ul class="legende__classes">{Object.entries(ETATS).map(([id, e]) => <li><i class={`trait trait--${id}`}></i>{e.libelle}</li>)}</ul>
       <label class="legende__couche"><input type="checkbox" name="couche" value="debits" checked={coche('debits')} /><span><i class="pastille pastille--hydro"></i>Débits en direct</span></label>
       <label class="legende__couche"><input type="checkbox" name="couche" value="poissons" checked={coche('poissons')} /><span>Inventaires de poissons</span></label>
       <ul class="legende__classes">{CLASSES_IPR.map((c) => <li><i class={`pastille pastille--ipr-${c.code}`}></i>{c.libelle}</li>)}</ul>

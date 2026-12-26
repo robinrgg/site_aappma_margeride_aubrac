@@ -16,16 +16,19 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 8 | Liste des partenaires | `donnees/partenaires.json` |
 | 9 | Position GPS des tables de pique-nique | `donnees/lieux.json` |
 | 10 | Données de température et d'inventaires | carte |
-| 11 | Autres actions à présenter | `territoire/projets/` |
+| 11 | Projets en cours ou prévus, même modestes : lieu, objectif, date, partenaires, photos | `territoire/projets/` |
+| 12 | Plan de gestion piscicole : calendrier, accord du bureau, document s'il existe | page Plan de gestion |
+| 13 | Fiches de secteur du plan départemental 2024-2029, à demander à la fédération | `donnees/diagnostic.json` |
 
 ## À valider
 
 | N° | Quoi |
 |---|---|
-| 12 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
-| 13 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
-| 14 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
-| 15 | Durées de conservation des données et textes légaux |
+| 14 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
+| 15 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
+| 16 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
+| 17 | Durées de conservation des données et textes légaux |
+| 18 | Truyère amont : la fiche officielle de 2017 l'indique gérée par l'AAPPMA de Mende depuis juillet 2017. Le contour fourni l'inclut |
 
 ## En janvier 2027
 

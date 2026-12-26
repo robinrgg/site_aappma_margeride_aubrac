@@ -27,6 +27,16 @@
     { "id": "t-chapouillet-23", "type": "taille", "taille": 23, "cours": "le Chapouillet", "nom": "Le Chapouillet, en aval de l’A75", "amont": [3.2936, 44.792025], "aval": { "confluence": "la Rimeize" } },
     { "id": "t-bes-23", "type": "taille", "taille": 23, "cours": "le Bès", "nom": "Le Bès, en aval du pont de Marchastel", "amont": [3.089963, 44.655092], "aval": [3.1052, 44.869] },
     { "id": "c2-bes", "type": "categorie-2", "taille": 23, "cours": "le Bès", "nom": "Le Bès, en aval de l’usine du Vergne", "amont": [3.1052, 44.869], "aval": [3.12799, 44.903444] },
-    { "id": "m-rimeize", "type": "marche-interdite", "cours": "la Rimeize", "nom": "La Rimeize, entre deux ponts", "amont": [3.163437, 44.702927], "aval": [3.226352, 44.728055] }
+    { "id": "m-rimeize", "type": "marche-interdite", "cours": "la Rimeize", "nom": "La Rimeize, entre deux ponts", "amont": [3.163437, 44.702927], "aval": [3.226352, 44.728055] },
+
+    { "id": "d-bes-amont", "type": "diagnostic", "cours": "le Bès", "amont": { "source": true }, "aval": { "confluence": "Ruisseau de la Cabre" } },
+    { "id": "d-bes-aval", "type": "diagnostic", "cours": "le Bès", "amont": { "confluence": "Ruisseau de la Cabre" }, "aval": [3.12799, 44.903444] },
+    { "id": "d-rimeize", "type": "diagnostic", "cours": "la Rimeize", "amont": { "source": true }, "aval": { "confluence": "la Truyère" } },
+    { "id": "d-truyere-aval", "type": "diagnostic", "cours": "la Truyère", "amont": { "confluence": "la Rimeize" }, "aval": [3.249459, 44.938746] },
+    { "id": "d-truyere-amont", "type": "diagnostic", "cours": "la Truyère", "amont": { "source": true }, "aval": { "confluence": "la Rimeize" } },
+    { "id": "d-chapouillet", "type": "diagnostic", "cours": "le Chapouillet", "amont": { "source": true }, "aval": { "confluence": "la Rimeize" } },
+    { "id": "d-triboulin", "type": "diagnostic", "cours": "le Triboulin", "amont": { "source": true }, "aval": { "confluence": "la Truyère" } },
+    { "id": "d-bedaule", "type": "diagnostic", "cours": "la Bédaule", "amont": { "source": true }, "aval": { "confluence": "le Bès" } },
+    { "id": "d-affluents-truyere", "type": "diagnostic", "cours": "le Mézère", "amont": { "source": true }, "aval": { "confluence": "la Truyère" } }
   ]
 }
