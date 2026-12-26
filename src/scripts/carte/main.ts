@@ -104,7 +104,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
 
   // ---------------------------------------------------------------- Couches
   const couches = new Map<string, L.LayerGroup>();
-  for (const nom of ['tailles', 'sans-tuer', 'reserves', 'depositaires', 'tables', 'debits', 'poissons']) couches.set(nom, L.layerGroup());
+  for (const nom of ['tailles', 'no-kill', 'reserves', 'depositaires', 'tables', 'debits', 'poissons']) couches.set(nom, L.layerGroup());
 
   function point(couche: string, lat: number, lon: number, nom: string, couleur: string, construire: Construire, carre = false) {
     const taille = 18;
@@ -126,14 +126,14 @@ if (conteneur && panneau && contenu && fermer && etat) {
   }
 
   const STYLES: Record<string, L.PathOptions> = {
-    'sans-tuer': { color: '#c2410c', weight: 7 },
+    'no-kill': { color: '#c2410c', weight: 7 },
     reserve: { color: '#7a1230', weight: 7, dashArray: '9 7', lineCap: 'butt' },
     'taille-25': { color: '#5b2a86', weight: 5 },
     'taille-23': { color: '#2f7fb5', weight: 5 },
     'categorie-2': { color: '#1b1b1b', weight: 5 },
     'marche-interdite': { color: '#e0a100', weight: 4, dashArray: '2 8' },
   };
-  const COUCHE: Record<string, string> = { 'sans-tuer': 'sans-tuer', reserve: 'reserves', taille: 'tailles', 'categorie-2': 'tailles', 'marche-interdite': 'tailles' };
+  const COUCHE: Record<string, string> = { 'no-kill': 'no-kill', reserve: 'reserves', taille: 'tailles', 'categorie-2': 'tailles', 'marche-interdite': 'tailles' };
   const troncons = new Map<string, { bornes: L.LatLngBounds; couche: string; ouvrir: () => void }>();
 
   function ajouterTroncon(f: Feature<LineString, Troncon>) {
@@ -141,7 +141,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
     const style = STYLES[p.type === 'taille' ? `taille-${p.taille}` : p.type];
     const couche = couches.get(COUCHE[p.type])!;
     const ligne = f.geometry.coordinates.map(([x, y]) => [y, x] as L.LatLngTuple);
-    const net = p.type === 'sans-tuer' || p.type === 'reserve';
+    const net = p.type === 'no-kill' || p.type === 'reserve';
     // Liseré blanc sous les parcours et réserves, pour les détacher du fond.
     if (net) L.polyline(ligne, { color: '#fff', weight: 11, opacity: 0.9, interactive: false }).addTo(couche);
     const pane = net ? 'overlayPane' : 'regles';

@@ -515,7 +515,7 @@
 .legende__groupe:first-of-type { margin-top: 0; }
 .legende__classes { font-size: 1rem; margin-left: 1.8rem; }
 .trait { display: inline-block; flex: none; width: 1.5rem; height: 0.4rem; border-radius: 0.2rem; }
-.trait--sans-tuer { background: #c2410c; }
+.trait--no-kill { background: #c2410c; }
 .trait--reserve { background: repeating-linear-gradient(90deg, #7a1230 0 5px, #fff 5px 8px); }
 .trait--t25 { background: #5b2a86; }
 .trait--t23 { background: #2f7fb5; }

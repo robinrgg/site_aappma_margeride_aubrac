@@ -1,7 +1,7 @@
 import { h } from './dom';
 import parcours from '../../../territoire/donnees/parcours.json';
 
-// Fiches des couches « pêche » : parcours sans tuer, réserves, tailles, points de vente.
+// Fiches des couches « pêche » : parcours no-kill, réserves, tailles, points de vente.
 
 export interface Troncon { id: string; type: string; taille?: number; nom?: string; texte?: string }
 
@@ -16,12 +16,12 @@ function fiche(type: string, titre: string, lieu: string, ...suite: (Node | null
 const SOURCE = () => h('p', { class: 'fiche__source' }, `Règles ${parcours.annee}. Tracé indicatif : les panneaux et l’arrêté préfectoral font foi.`);
 
 export function ficheTroncon(t: Troncon): HTMLElement {
-  if (t.type === 'sans-tuer' || t.type === 'reserve') {
-    const p = [...parcours.sansTuer, ...parcours.reserves].find((x) => x.id === t.id);
+  if (t.type === 'no-kill' || t.type === 'reserve') {
+    const p = [...parcours.noKill, ...parcours.reserves].find((x) => x.id === t.id);
     if (!p) return fiche('Cours d’eau', t.nom ?? t.id, '');
-    const sansTuer = t.type === 'sans-tuer';
-    return fiche(sansTuer ? 'Parcours sans tuer' : 'Réserve de pêche', p.cours, p.commune,
-      h('p', { class: 'fiche__regle' }, sansTuer
+    const noKill = t.type === 'no-kill';
+    return fiche(noKill ? 'Parcours no-kill' : 'Réserve de pêche', p.cours, p.commune,
+      h('p', { class: 'fiche__regle' }, noKill
         ? 'Toutes techniques, hameçons simples sans ardillon. Tout poisson est remis à l’eau aussitôt.'
         : 'Pêche interdite toute l’année.'),
       h('dl', { class: 'fiche__infos' },
