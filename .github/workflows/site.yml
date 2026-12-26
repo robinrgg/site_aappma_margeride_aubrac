@@ -1,6 +1,7 @@
 # Vérifie et construit le site à chaque modification. Depuis la branche main, il est
 # ensuite envoyé chez PlanetHoster, une fois la variable DEPLOIEMENT_ACTIF réglée sur
-# « true » et les secrets renseignés (voir docs/mise-en-ligne.md).
+# « true » et les secrets renseignés (voir docs/mise-en-ligne.md). D'ici là, un aperçu
+# est publié sur GitHub Pages.
 name: Site
 
 on:
@@ -56,6 +57,41 @@ jobs:
           path: dist
           include-hidden-files: true
           retention-days: 7
+
+  apercu:
+    name: Aperçu sur GitHub Pages
+    needs: construire
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOIEMENT_ACTIF != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm ci
+      # Sur GitHub Pages, le site est dans un sous-dossier : il faut le construire pour cette adresse.
+      - run: npm run build && npm run check:liens
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+      - id: publication
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   publier:
     name: Envoi chez PlanetHoster

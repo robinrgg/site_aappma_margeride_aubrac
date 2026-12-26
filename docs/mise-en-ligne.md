@@ -1,4 +1,14 @@
-# Mise en ligne chez PlanetHoster
+# Mise en ligne
+
+## Aperçu sur GitHub Pages
+
+Avant PlanetHoster, chaque modification de `main` met à jour un aperçu à l'adresse <https://robinrgg.github.io/site_aappma_margeride_aubrac/>.
+
+Réglage à faire une fois : **Settings**, **Pages**, **Source : GitHub Actions** (et non « Deploy from a branch », qui affiche le code au lieu du site).
+
+Les formulaires et les redirections de l'ancien site n'y fonctionnent pas : ils demandent PlanetHoster. L'aperçu n'est plus mis à jour quand `DEPLOIEMENT_ACTIF` vaut `true`. Pensez alors à le retirer dans **Settings**, **Pages**.
+
+# Chez PlanetHoster
 
 Faites d'abord l'essai sur un sous-domaine, par exemple `test.aappma-margeride-aubrac.org`.
 

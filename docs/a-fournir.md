@@ -26,8 +26,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 13 | Les 7 parcours sans tuer et 20 réserves, repris de l'arrêté 2026 |
 | 14 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
 | 15 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
-| 16 | Taille du brochet en première catégorie : 50 cm dans l'arrêté (retenu), 60 cm sur le site de la fédération : à trancher avec elle |
-| 17 | Durées de conservation des données et textes légaux |
+| 16 | Durées de conservation des données et textes légaux |
 
 ## En janvier 2027
 
