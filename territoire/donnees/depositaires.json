@@ -1,0 +1,15 @@
+{
+  "verifie": "2026-12-26",
+  "message": "Téléphonez avant de vous déplacer : les horaires changent avec la saison.",
+  "depositaires": [
+    { "commune": "Saint-Chély-d’Apcher", "nom": "Office de tourisme", "adresse": "48 rue Théophile Roussel, 48200", "telephone": "04 66 31 03 67", "horaires": "De novembre à mars : du lundi au vendredi, 9 h à 12 h et 14 h à 17 h", "lon": 3.2747, "lat": 44.8017 },
+    { "commune": "Le Malzieu-Ville", "nom": "Office de tourisme", "adresse": "48140 Le Malzieu-Ville", "telephone": "04 66 31 82 73", "horaires": "", "lon": 3.3338, "lat": 44.8553 },
+    { "commune": "Saint-Alban-sur-Limagnole", "nom": "Office de tourisme", "adresse": "Le Château, 48120", "telephone": "04 66 31 57 01", "horaires": "", "lon": 3.3885, "lat": 44.7815 },
+    { "commune": "Aumont-Aubrac", "nom": "Office de tourisme", "adresse": "Maison du Prieuré, 9 ter rue du Prieuré, 48130", "telephone": "04 66 42 88 70", "horaires": "", "lon": 3.2842, "lat": 44.7222 },
+    { "commune": "Aumont-Aubrac", "nom": "Aubrac Rando", "adresse": "3 avenue du Gévaudan, 48130", "telephone": "04 66 31 33 12", "horaires": "", "lon": 3.2856, "lat": 44.7206 },
+    { "commune": "Fournels", "nom": "Office de tourisme", "adresse": "2 place de la Mairie, 48310", "telephone": "04 66 45 31 42", "horaires": "", "lon": 3.1196, "lat": 44.8170 },
+    { "commune": "Nasbinals", "nom": "Supérette Astro Marché", "adresse": "Place de l’Église, 48260", "telephone": "04 66 32 50 52", "horaires": "", "lon": 3.0469, "lat": 44.6629 },
+    { "commune": "Nasbinals", "nom": "Bar-tabac L’Occitan", "adresse": "Place de la Mairie, 48260", "telephone": "04 66 32 98 35", "horaires": "", "lon": 3.0480, "lat": 44.6623 },
+    { "commune": "Serverette", "nom": "Épicerie", "adresse": "48700 Serverette", "telephone": "06 59 53 97 62", "horaires": "", "lon": 3.3868, "lat": 44.7037 }
+  ]
+}

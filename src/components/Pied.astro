@@ -1,0 +1,57 @@
+---
+import AFournir from './AFournir.astro';
+import { partenaires, reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+const emails = [['Contact général', reglages.emails.general], ['Jeunes et ateliers', reglages.emails.jeunes], ['Milieux aquatiques', reglages.emails.milieux]].filter(([, e]) => e);
+---
+<footer class="pied">
+  <div class="cadre pied__grille">
+    <div>
+      <p class="pied__nom">{reglages.nom}</p>
+      <p>Association agréée de pêche et de protection du milieu aquatique.</p>
+    </div>
+    <div>
+      <h2>Nous écrire</h2>
+      {emails.length ? <ul>{emails.map(([l, e]) => <li>{l} : <a href={`mailto:${e}`}>{e}</a></li>)}</ul> : <AFournir>adresses e-mail</AFournir>}
+      <p><a href={url('/contact/')}>Formulaire de contact</a></p>
+      {reglages.facebook && <p><a href={reglages.facebook} target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (nouvel onglet)</span></a></p>}
+    </div>
+    <div>
+      <h2>Pratique</h2>
+      <ul>
+        <li><a href={url('/pecher/depositaires/')}>Points de vente des cartes</a></li>
+        <li><a href={url('/pecher/reglementation/')}>Réglementation</a></li>
+        <li><a href={url('/ou-pecher/')}>Carte interactive</a></li>
+        <li><a href={url('/signaler-une-pollution/')}>Signaler une pollution</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Partenaires</h2>
+      <ul>
+        <li><a href={reglages.federation.url} target="_blank" rel="noopener noreferrer">{reglages.federation.nom}<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+        {partenaires.map((p) => <li>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.nom}<span class="visually-hidden"> (nouvel onglet)</span></a> : p.nom}</li>)}
+      </ul>
+      {partenaires.length === 0 && <AFournir>liste des partenaires</AFournir>}
+    </div>
+  </div>
+  <div class="cadre pied__bas">
+    <ul>
+      <li><a href={url('/mentions-legales/')}>Mentions légales</a></li>
+      <li><a href={url('/confidentialite/')}>Données personnelles</a></li>
+      <li><a href={url('/credits-photos/')}>Crédits photos</a></li>
+    </ul>
+    <span>Site réalisé par Anastomose</span>
+  </div>
+</footer>
+<style>
+  .pied { padding-block: 3rem 1.5rem; background: var(--principale); color: #fff; font-size: 1.0625rem; }
+  .pied a { color: #fff; }
+  .pied h2 { font-size: 1.25rem; color: #fff; }
+  .pied ul { margin: 0 0 var(--e2); padding: 0; list-style: none; }
+  .pied li { padding-block: 0.25rem; }
+  .pied__grille { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+  .pied__nom { font: 700 1.5rem/1.1 var(--titre); }
+  .pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.35); font-size: 1rem; }
+  .pied__bas ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
+  .pied__bas span { padding-block: 0.25rem; }
+</style>

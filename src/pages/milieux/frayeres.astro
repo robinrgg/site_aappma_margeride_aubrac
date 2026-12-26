@@ -1,0 +1,36 @@
+---
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import { photo, reglages } from '../../lib/territoire';
+import { url } from '../../lib/url';
+---
+<Page titre="Reconnaître une frayère" chapo="En hiver, un dôme de graviers plus clairs peut cacher des centaines d’œufs de truite. Apprenez à le voir depuis la berge." parent={{ href: '/milieux/', label: 'Milieux aquatiques' }}>
+  <p class="encart encart--important"><strong>Ne marchez pas dans le lit de la rivière.</strong> Le piétinement détruit les œufs enfouis dans les graviers.</p>
+  <div class="duo">
+    <Figure src={photo('truite-graviers')} alt="Truite fario entre les pierres et les graviers" />
+    <div>
+      <h2>Ce qu’il faut chercher</h2>
+      <ul>
+        <li><strong>Un creux suivi d’un dôme</strong>, allongés dans le sens du courant.</li>
+        <li><strong>Des graviers plus clairs</strong> que le reste du fond, car ils viennent d’être retournés.</li>
+        <li><strong>Des graviers de la taille d’un petit pois à celle d’un œuf de poule.</strong></li>
+        <li><strong>Une eau peu profonde qui accélère</strong>, souvent à la sortie d’un creux.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="texte">
+    <h2>Participer au recensement</h2>
+    <ol>
+      <li>Avancez lentement sur la berge, de préférence avec des lunettes polarisantes.</li>
+      <li>Relevez votre position et prenez une photo, sans entrer dans l’eau.</li>
+      <li>Estimez la longueur et la largeur du nid, puis envoyez l’observation.</li>
+    </ol>
+    <p>Chaque observation est vérifiée avant d’être ajoutée à la carte. Votre nom n’est pas publié.</p>
+    <div class="boutons">
+      <a class="bouton bouton--accent" href={reglages.frayeresUrl} target="_blank" rel="noopener noreferrer">Signaler une frayère<span class="visually-hidden"> (nouvel onglet)</span></a>
+      <a class="bouton bouton--vide" href={url('/actions/frayeres/')}>Pourquoi ce suivi</a>
+    </div>
+    <p class="note espace">L’outil de recensement a été développé par Anastomose.</p>
+  </div>
+</Page>
+<style>h2 { font-size: var(--t2); } .espace { margin-top: var(--e3); }</style>

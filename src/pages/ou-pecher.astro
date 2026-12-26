@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import Carte from '../components/Carte.astro';
+import AFournir from '../components/AFournir.astro';
+import { lieux, metres, parcours } from '../lib/territoire';
+import { url } from '../lib/url';
+const listes = [
+  { titre: 'Parcours sans tuer', id: 'sans-tuer', texte: 'Toutes techniques, avec mouches, leurres ou appâts sur hameçon simple sans ardillon. Tout poisson pris est remis à l’eau aussitôt.', lignes: parcours.sansTuer },
+  { titre: 'Réserves', id: 'reserves', texte: 'La pêche y est interdite toute l’année.', lignes: parcours.reserves },
+];
+---
+<Page large titre="Où pêcher" chapo="Choisissez une rivière, vérifiez les règles du tronçon, puis partez pêcher. Touchez un tracé pour lire sa fiche.">
+  <Carte couches={['sans-tuer', 'reserves']} />
+  <div class="cadre bas">
+    <p class="note">Tracés indicatifs, calculés d’après les limites de l’arrêté préfectoral. Sur place, les panneaux font foi. Certaines réserves ne sont pas encore dessinées : consultez aussi le tableau.</p>
+    <AFournir>tracés exacts des parcours et réserves (GeoJSON, GPX ou points GPS)</AFournir>
+    {listes.map((l) => (
+      <section id={l.id}>
+        <h2>{l.titre} <span>({l.lignes.length} en {parcours.annee})</span></h2>
+        <p>{l.texte}</p>
+        <table class="tableau">
+          <thead><tr><th scope="col">Cours d’eau</th><th scope="col">Commune</th><th scope="col">Longueur</th><th scope="col">Limite amont</th><th scope="col">Limite aval</th><th scope="col">Carte</th></tr></thead>
+          <tbody>{l.lignes.map((p) => (
+            <tr>
+              <th scope="row" data-l="Cours d’eau">{p.cours}</th><td data-l="Commune">{p.commune}</td><td class="num" data-l="Longueur">{metres(p.longueur)}</td>
+              <td data-l={p.aval ? 'Amont' : 'Lieu'} colspan={p.aval ? undefined : 2}>{p.amont}</td>{p.aval && <td data-l="Aval">{p.aval}</td>}
+              <td data-l={p.id ? 'Carte' : undefined}>{p.id && <button type="button" class="voir" data-troncon={p.id} aria-label={`Voir sur la carte : ${p.cours}, ${p.commune}`}>Voir</button>}</td>
+            </tr>))}</tbody>
+        </table>
+      </section>
+    ))}
+    <section>
+      <h2>Tables de pique-nique</h2>
+      <p>L’association a installé {lieux.tables.length} tables au bord de l’eau. Merci d’en prendre soin.</p>
+      <ul class="colonnes">{lieux.tables.map((t) => <li>{t.nom}</li>)}</ul>
+      <AFournir>position GPS des tables, pour les placer sur la carte</AFournir>
+    </section>
+    <section>
+      <h2>La Desges</h2>
+      <p>Une partie du bassin de la Desges, en Margeride, complète ce territoire.</p>
+      <AFournir>confirmation de la gestion de la Desges, contour et parcours. Sans réponse, ce paragraphe sera retiré.</AFournir>
+    </section>
+    <p class="note">Source : {parcours.source}. <a href={url('/pecher/reglementation/')}>Lire toute la réglementation</a>.</p>
+  </div>
+</Page>
+<style>
+  .bas { padding-block: var(--e3) var(--e5); }
+  section { margin-top: var(--e4); scroll-margin-top: 1rem; }
+  h2 { font-size: var(--t2); }
+  h2 span { font-weight: 600; color: var(--texte-doux); }
+  .voir { min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--principale); border-radius: 0.25rem; background: #fff; color: var(--principale); font: 700 1rem var(--corps); cursor: pointer; }
+  .voir:hover { background: var(--principale); color: #fff; }
+  .colonnes { columns: 2 18rem; }
+</style>

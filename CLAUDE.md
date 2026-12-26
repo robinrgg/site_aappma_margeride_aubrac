@@ -1,0 +1,11 @@
+# Consignes pour Claude
+
+- Site statique Astro, entièrement en français. Lire README.md avant de modifier.
+- Tout ce qui est propre à l'association va dans `territoire/`, lu uniquement par `src/lib/territoire.ts` (et par la carte).
+- Liens internes : toujours via `url()` de `src/lib/url.ts`.
+- Règles de pêche : seul l'arrêté préfectoral fait foi. Ne jamais compléter une règle de mémoire.
+- Information manquante : composant `AFournir` et ligne dans `docs/a-fournir.md`. Ne rien inventer.
+- Pas de nom, numéro ou adresse personnels de membres ou de propriétaires.
+- Photos réelles uniquement, avec l'auteur dans `src/data/credits.json`. Pas d'illustration générée.
+- Anastomose : mention discrète, le site reste celui de l'association.
+- Avant de pousser : `npm run check`, `npm test`, `npm run check:images`, `npm run build`, `npm run check:liens`.

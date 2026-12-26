@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import AFournir from '../components/AFournir.astro';
+import { reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+---
+<Page titre="L’association" chapo="Des pêcheurs bénévoles qui gèrent, surveillent et réparent les rivières du nord-ouest de la Lozère.">
+  <div class="texte">
+    <h2 class="premier">Qui nous sommes</h2>
+    <p>{reglages.nom} est une association loi 1901, agréée par le préfet. AAPPMA signifie « association agréée de pêche et de protection du milieu aquatique ».</p>
+    <p>Notre territoire couvre plus de 1 000 km², de la Margeride à l’Aubrac : la Truyère et ses affluents, le Bès lozérien, la Rimeize.</p>
+    <h2>Ce que nous faisons</h2>
+    <ul>
+      <li>Nous gérons les droits de pêche avec les propriétaires riverains.</li>
+      <li>Nous suivons les poissons et leurs frayères.</li>
+      <li>Nous restaurons des tronçons abîmés, avec la fédération et les communes.</li>
+      <li>Nous surveillons les cours d’eau et alertons en cas de pollution.</li>
+      <li>Nous apprenons aux jeunes à pêcher et à connaître la rivière.</li>
+    </ul>
+    <h2>Le bureau et le conseil d’administration</h2>
+    <p>L’association est dirigée par un bureau et un conseil d’administration bénévoles. Pour les joindre, passez par <a href={url('/contact/')}>la page Contact</a>.</p>
+    <AFournir>composition du nouveau bureau : prénom, nom et fonction, avec l’accord de chacun</AFournir>
+    <h2>Les gardes-pêche</h2>
+    <p>Des gardes-pêche particuliers, assermentés, parcourent le territoire. Ils renseignent les pêcheurs, contrôlent les cartes et relèvent les infractions. Merci de leur réserver un bon accueil.</p>
+    <h2>Nous rejoindre</h2>
+    <p>Une journée de chantier, une sortie de comptage de frayères, un samedi avec les jeunes : chaque coup de main compte, sans être expert.</p>
+    <div class="boutons">
+      <a class="bouton bouton--accent" href={url('/contact/')}>Devenir bénévole</a>
+      <a class="bouton bouton--vide" href={url('/pecher/carte-de-peche/')}>Adhérer en prenant sa carte</a>
+    </div>
+  </div>
+</Page>
+<style>.premier { margin-top: 0; }</style>

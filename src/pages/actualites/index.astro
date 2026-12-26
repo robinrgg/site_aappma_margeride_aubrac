@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import AFournir from '../../components/AFournir.astro';
+import { agenda } from '../../lib/territoire';
+import { formatDate } from '../../lib/date';
+import { url } from '../../lib/url';
+const actualites = (await getCollection('actualites', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Page titre="Actualités" chapo="La vie de l’association, les alertes et les rendez-vous.">
+  <div class="colonnes">
+    <div>
+      {actualites.map((a) => (
+        <article>
+          {a.data.image && <Figure src={a.data.image} alt={a.data.imageAlt ?? ''} />}
+          <h2><a href={url(`/actualites/${a.id}/`)}>{a.data.title}</a></h2>
+          <p class="note">{formatDate(a.data.date)}</p>
+          <p>{a.data.description}</p>
+        </article>
+      ))}
+    </div>
+    <aside>
+      <h2>Agenda</h2>
+      {agenda.evenements.length
+        ? <ul>{agenda.evenements.map((e) => <li><strong>{e.titre}</strong><br />{formatDate(new Date(e.date))}{e.horaires && `, ${e.horaires}`}{e.lieu && <><br />{e.lieu}</>}</li>)}</ul>
+        : <p>Les prochains rendez-vous seront annoncés ici. <a href={url('/jeunes-et-ateliers/')}>Voir les ateliers réguliers</a>.</p>}
+      {agenda.evenements.length === 0 && <AFournir>date de l’assemblée générale et des chantiers 2027</AFournir>}
+    </aside>
+  </div>
+</Page>
+<style>
+  .colonnes { display: grid; gap: var(--e4); }
+  @media (min-width: 60rem) { .colonnes { grid-template-columns: minmax(0, 40rem) 21rem; justify-content: space-between; } }
+  article { padding-bottom: var(--e3); margin-bottom: var(--e3); border-bottom: 1px solid var(--filet); }
+  h2 { margin: 0.75rem 0 0.25rem; font-size: var(--t2); } article a { color: inherit; text-decoration: none; } article a:hover { text-decoration: underline; }
+  .note { margin-bottom: 0.5rem; } aside h2 { margin-top: 0; } aside ul { padding: 0; list-style: none; } aside li { padding-block: 0.75rem; border-top: 1px solid var(--filet); }
+</style>

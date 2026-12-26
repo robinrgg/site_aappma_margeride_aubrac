@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+export async function getStaticPaths() {
+  return (await getCollection('projets', (p) => !p.data.draft)).map((p) => ({ params: { id: p.id }, props: { projet: p } }));
+}
+const { projet } = Astro.props;
+const { Content } = await render(projet);
+const d = projet.data;
+---
+<Page titre={d.title} description={d.description} chapo={d.description} parent={{ href: '/actions/', label: 'Nos actions' }}>
+  <div class="colonnes">
+    <div class="texte">
+      {d.avant && d.apres
+        ? <div class="avant-apres"><Figure src={d.avant} alt="La zone avant les travaux" legende="Avant" ratio="4 / 3" /><Figure src={d.apres} alt="La zone après les travaux" legende="Après" ratio="4 / 3" /></div>
+        : d.image && <Figure src={d.image} alt={d.imageAlt ?? ''} eager />}
+      <Content />
+      {d.lien && <p><a class="bouton bouton--accent" href={d.lien} target="_blank" rel="noopener noreferrer">{d.lienTexte ?? 'En savoir plus'}<span class="visually-hidden"> (nouvel onglet)</span></a></p>}
+    </div>
+    <aside>
+      <dl>
+        <dt>Type</dt><dd>{d.type}</dd><dt>Quand</dt><dd>{d.periode}</dd><dt>Où</dt><dd>{d.lieu}</dd>
+        {d.partenaires.length > 0 && <><dt>Avec</dt><dd>{d.partenaires.map((p) => <span>{p}</span>)}</dd></>}
+      </dl>
+    </aside>
+  </div>
+</Page>
+<style>
+  .colonnes { display: grid; gap: var(--e4); }
+  @media (min-width: 60rem) { .colonnes { grid-template-columns: minmax(0, 44rem) 18rem; justify-content: space-between; } }
+  .avant-apres { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+  aside dl { margin: 0; padding: 1.25rem 1.5rem; background: var(--fond); border-radius: 0.25rem; }
+  dt { color: var(--texte-doux); } dd { margin: 0 0 0.75rem; font-weight: 600; } dd span { display: block; }
+  .texte :global(figure) { margin-bottom: 1.25rem; }
+</style>

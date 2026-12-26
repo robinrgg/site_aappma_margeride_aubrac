@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+import { getImage } from 'astro:assets';
+import { photo, reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+
+interface Props { titre?: string; description?: string }
+const { titre, description = reglages.description } = Astro.props;
+const complet = titre ? `${titre} | ${reglages.nom}` : `${reglages.nom} | ${reglages.departement}`;
+const canonique = new URL(Astro.url.pathname, Astro.site);
+const partage = await getImage({ src: photo('accueil'), width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{complet}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="canonical" href={canonique} />
+    {reglages.brouillon && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={complet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={new URL(partage.src, Astro.site)} />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu"><slot /></main>
+    <Pied />
+  </body>
+</html>

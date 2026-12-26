@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import AFournir from '../components/AFournir.astro';
+import { reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+---
+<Page titre="Mentions légales">
+  <div class="texte">
+    <h2 class="premier">Éditeur</h2>
+    <p>{reglages.nomLong}, association loi 1901.</p>
+    {reglages.siege ? <p>Siège : {reglages.siege}</p> : <AFournir>adresse du siège de l’association</AFournir>}
+    {reglages.rna ? <p>Numéro RNA ou SIRET : {reglages.rna}</p> : <AFournir>numéro RNA ou SIRET</AFournir>}
+    {reglages.directeurPublication ? <p>Responsable de la publication : {reglages.directeurPublication}</p> : <AFournir>nom du responsable de la publication (le président)</AFournir>}
+    {reglages.emails.general && <p>Contact : <a href={`mailto:${reglages.emails.general}`}>{reglages.emails.general}</a></p>}
+    <h2>Hébergement</h2>
+    <p>PlanetHoster. <a href="https://www.planethoster.com/" target="_blank" rel="noopener noreferrer">www.planethoster.com<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+    <AFournir>adresse postale et téléphone de PlanetHoster, tels qu’ils figurent sur votre facture</AFournir>
+    <h2>Conception</h2>
+    <p>Anastomose.</p>
+    <h2>Données et photos</h2>
+    <p>Fonds de carte et cours d’eau : IGN. Débits et inventaires piscicoles : Hub’Eau. Ces données sont publiées sous Licence Ouverte Etalab 2.0. Auteurs des photos : <a href={url('/credits-photos/')}>crédits photos</a>.</p>
+    <h2>Réglementation</h2>
+    <p>Les règles de pêche et les tracés de la carte sont donnés à titre d’information. Seuls les arrêtés préfectoraux et les panneaux sur place font foi.</p>
+  </div>
+</Page>
+<style>.premier { margin-top: 0; }</style>

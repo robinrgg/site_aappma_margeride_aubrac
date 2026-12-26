@@ -1,0 +1,33 @@
+---
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import { photo } from '../../lib/territoire';
+import { url } from '../../lib/url';
+---
+<Page titre="Comprendre la rivière" chapo="Pourquoi nous préférons réparer une rivière plutôt que d’y déverser des poissons." parent={{ href: '/milieux/', label: 'Milieux aquatiques' }}>
+  <div class="texte">
+    <h2>Le sable, ennemi discret</h2>
+    <p>Une rivière à truites a un fond varié : blocs, pierres, graviers. Quand trop de sable arrive, il remplit les caches et bouche les espaces entre les graviers. L’eau ne passe plus, et les œufs manquent d’oxygène.</p>
+    <p>Le sable vient des berges piétinées, des pistes mal drainées et de certains chantiers. Un lit trop large le retient, car le courant y est trop faible.</p>
+    <h2>Remettre du courant et des abris</h2>
+    <p>Un déflecteur est un petit épi de pierres ou de bois posé contre la berge. Il resserre le courant, qui nettoie le fond et creuse une fosse. Des blocs isolés offrent un abri et une zone de repos.</p>
+    <p>C’est ce que nous avons fait sur <a href={url('/actions/galastre-2018/')}>le Galastre</a>. Toute intervention dans le lit doit être étudiée et peut demander une autorisation : parlez-nous-en avant de déplacer la moindre pierre.</p>
+  </div>
+  <div class="duo milieu">
+    <Figure src={photo('calopteryx-marchastel')} alt="Caloptéryx posé sur une tige au bord de l’eau, à Marchastel" legende="Un caloptéryx à Marchastel. Ses larves vivent dans l’eau courante." />
+    <div>
+      <h2>Laisser passer les poissons et les graviers</h2>
+      <p>La truite se déplace pour se nourrir, trouver de l’eau fraîche et se reproduire, souvent dans de petits affluents. Un seuil, une buse ou un vieux barrage peut lui barrer la route.</p>
+      <p>Ces ouvrages retiennent aussi les graviers, qui manquent alors plus bas. Les aménager ou les supprimer rend à la rivière son fonctionnement.</p>
+    </div>
+  </div>
+  <div class="texte">
+    <h2>Garder l’eau fraîche</h2>
+    <p>Entre 20 et 25 °C, la truite est en souffrance ; au-dessus, elle peut mourir. L’ombre des arbres, les zones humides et des débits suffisants l’aident à passer l’été.</p>
+    <p>En août 2026, le niveau très bas des rivières a conduit le préfet à interdire de garder toute truite fario en Lozère jusqu’à la fermeture.</p>
+    <h2>Pourquoi repeupler ne suffit pas</h2>
+    <p>Quand les frayères fonctionnent, la rivière produit elle-même des truites adaptées à son eau. Quand elles sont abîmées, les poissons déversés rencontrent les mêmes problèmes que les autres.</p>
+    <p>Nous cherchons donc d’abord la cause : fond ensablé, obstacle, manque d’eau, pollution. Restaurer le milieu profite à toutes les espèces, et pour longtemps.</p>
+  </div>
+</Page>
+<style>h2 { font-size: var(--t2); } .milieu { margin-block: var(--e4); }</style>

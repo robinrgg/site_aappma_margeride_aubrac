@@ -1,0 +1,7 @@
+{
+  "_lisez-moi": "Failles connues acceptées temporairement, faute de correctif. Chaque exception doit être justifiée et réexaminée avant sa date d'expiration ; passé cette date, la construction échoue à nouveau.",
+  "exceptions": [
+    { "avis": "GHSA-42h4-gpjh-8xhf", "raison": "domutils, utilisé par Astro (svgo) à la construction seulement, sur nos propres fichiers SVG. Aucun code livré aux visiteurs. Correctif attendu dans svgo.", "revoirAvant": "2027-04-01" },
+    { "avis": "GHSA-67qx-9g9r-35qr", "raison": "Même paquet ; la fonction visée (lecture de flux RSS) n'est pas utilisée.", "revoirAvant": "2027-04-01" }
+  ]
+}

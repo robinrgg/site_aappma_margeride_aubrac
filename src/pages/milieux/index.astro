@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { photo, reglages } from '../../lib/territoire';
+import { url } from '../../lib/url';
+const pages = [
+  ['/milieux/etat-des-rivieres/', 'État des rivières', 'Débits en direct et derniers inventaires de poissons, sur la carte.'],
+  ...(reglages.modules.frayeres ? [['/milieux/frayeres/', 'Reconnaître une frayère', 'Repérer les nids de truites sans les déranger, et participer au recensement.']] : []),
+  ['/milieux/especes/', 'Poissons et écrevisses', 'Dix espèces de nos rivières et de nos lacs, en photos.'],
+  ['/milieux/comprendre-la-riviere/', 'Comprendre la rivière', 'Sable, obstacles, chaleur, repeuplement : ce qui fait une rivière vivante.'],
+];
+---
+<Page large titre="Milieux aquatiques" chapo="Une rivière à truites se protège mieux quand on la connaît. Voici ce que nous savons des nôtres.">
+  <Image src={photo('rive-nasbinals')} alt="Plantes de rive au bord d’une eau calme, près de Nasbinals" widths={[640, 1000, 1500, 2048]} sizes="100vw" class="bandeau" />
+  <div class="cadre bande"><ul class="sommaire">{pages.map(([h, t, p]) => <li><a href={url(h)}><strong>{t}</strong>{p}</a></li>)}</ul></div>
+</Page>
+<style>:global(.bandeau) { width: 100%; height: clamp(12rem, 30vw, 24rem); object-fit: cover; object-position: 50% 60%; }</style>

@@ -1,0 +1,25 @@
+---
+import Page from '../../layouts/Page.astro';
+import { reglages, tarifs } from '../../lib/territoire';
+import { url } from '../../lib/url';
+---
+<Page titre="Carte de pêche et tarifs" chapo="La carte est obligatoire pour pêcher. En choisissant notre association, vous financez les actions menées sur nos rivières." parent={{ href: '/pecher/', label: 'Pêcher' }}>
+  <div class="texte">
+    <h2 class="premier">Acheter sa carte</h2>
+    <p><strong>En ligne :</strong> sur cartedepeche.fr, choisissez le département de la {reglages.departement}, puis « {reglages.nom} ».</p>
+    <p><strong>Sur place :</strong> chez un dépositaire, qui peut aussi vous conseiller.</p>
+    <div class="boutons">
+      <a class="bouton bouton--accent" href={reglages.cartePecheUrl} target="_blank" rel="noopener noreferrer">Acheter en ligne<span class="visually-hidden"> (nouvel onglet)</span></a>
+      <a class="bouton bouton--vide" href={url('/pecher/depositaires/')}>Voir les points de vente</a>
+    </div>
+  </div>
+  <h2 class="espace">Tarifs {tarifs.annee}</h2>
+  {tarifs.message && <p class="encart encart--important">{tarifs.message}</p>}
+  <table class="tableau">
+    <thead><tr><th scope="col">Carte</th><th scope="col">Prix</th><th scope="col">Si CPMA déjà payée</th><th scope="col">Pour qui, combien de temps</th></tr></thead>
+    <tbody>{tarifs.cartes.map((c) => <tr><th scope="row" data-l="Carte">{c.nom}</th><td class="num" data-l="Prix"><strong>{c.total}</strong></td><td class="num" data-l="CPMA payée">{c.cotisation}</td><td data-l="Pour qui">{c.pour}</td></tr>)}</tbody>
+  </table>
+  <ul class="espace">{tarifs.notes.map((n) => <li>{n}</li>)}</ul>
+  <p class="note">CPMA : cotisation pêche et milieux aquatiques, payée une seule fois par an. <a href={tarifs.source} target="_blank" rel="noopener noreferrer">Source : fédération de pêche<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+</Page>
+<style>.premier { margin-top: 0; } .espace { margin-top: var(--e4); }</style>

@@ -1,0 +1,10 @@
+code_station,libelle_station,libelle_cours_eau,libelle_commune,code_departement,latitude,longitude,module_m3s,q25_m3s,qmna5_m3s,nb_annees
+O754000201,Le Bès à Saint-Juéry [EDF],Le Bès,SAINT-JUERY,12,44.825775,3.087533,7.5975,1.542,0.656,68
+O720251001,La Truyère à Serverette,La Truyère,SERVERETTE,48,44.703254,3.385703,2.1508,0.457,0.146,71
+O723401001,La Rimeize à Rimeize,La Rimeize,RIMEIZE,48,44.766005,3.320972,1.7815,0.486,0.2,54
+O723403001,La Rimeize à Fau-de-Peyre [Vareilles],La Rimeize,FAU-DE-PEYRE,48,44.749103,3.23585,1.4486,0.419,0.17,55
+O724501001,Le Chapouillet à Rimeize [Chassignoles],Le Chapouillet,RIMEIZE,48,44.79178,3.295276,0.8007,0.23,0.091,54
+O726501001,La Limagnole à Fontans [Saint-Alban],La Limagnole,FONTANS,48,44.777259,3.359046,0.9958,0.322,0.123,55
+O730000201,[Source Saint Amans] à Estables - Saint Amans,,ESTABLES,48,44.677929,3.475985,,,,
+O737000201,La Truyère au Malzieu-Ville [QNR EDF - Le Soulier],La Truyère,MALZIEU-VILLE,48,44.834796,3.348608,7.5811,2.3,0.816,68
+O741040101,Le Bès à Marchastel [Pont de Marchastel],Le Bès,MARCHASTEL,48,44.654941,3.090055,2.3635,0.362,0.124,29

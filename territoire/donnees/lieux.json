@@ -1,0 +1,8 @@
+{
+  "_lisez-moi": "Tables de pique-nique et autres lieux utiles. Les positions sont à fournir : une table sans lon/lat est listée mais pas placée sur la carte.",
+  "tables": [
+    { "nom": "Lile, au bord de la Rimeize" }, { "nom": "Pont de Las Fedos, sur la Rimeize" }, { "nom": "Pont des Cayres, sur la Truyère" },
+    { "nom": "Parcours sans tuer du Malzieu" }, { "nom": "Saint-Léger-du-Malzieu" }, { "nom": "Brion, sur le Bès" }, { "nom": "Pont de la Roche, sur le Bès" },
+    { "nom": "Pont de Gournier, sur le Bès" }, { "nom": "Confluence de la Truyère et du Chambaron" }
+  ]
+}

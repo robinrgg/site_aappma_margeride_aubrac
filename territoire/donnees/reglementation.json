@@ -1,0 +1,47 @@
+{
+  "annee": 2026,
+  "message": "Règles de la saison 2026, données à titre de repère. La pêche en première catégorie est fermée depuis le 20 septembre 2026. Les règles 2027 seront publiées ici dès la parution de l’arrêté préfectoral.",
+  "document": "/documents/arrete-peche-lozere-2026.pdf",
+  "documentTitre": "Arrêté préfectoral 2026 (PDF, 3 Mo)",
+  "ouvertures": [
+    { "espece": "Truite fario", "premiere": "14 mars au 20 septembre", "deuxieme": "14 mars au 20 septembre" },
+    { "espece": "Ombre commun", "premiere": "16 mai au 20 septembre", "deuxieme": "" },
+    { "espece": "Brochet", "premiere": "25 avril au 20 septembre", "deuxieme": "1er au 25 janvier, puis 25 avril au 31 décembre" },
+    { "espece": "Grenouilles verte et rousse", "premiere": "19 juillet au 20 septembre", "deuxieme": "6 juin au 31 décembre" },
+    { "espece": "Autres poissons, écrevisse signal", "premiere": "14 mars au 20 septembre", "deuxieme": "Toute l’année" },
+    { "espece": "Écrevisse à pattes blanches", "premiere": "Pêche interdite", "deuxieme": "Pêche interdite" }
+  ],
+  "tailles": [
+    { "taille": 25, "ou": ["La Truyère, de la confluence avec la Rimeize à la limite du département"] },
+    { "taille": 23, "ou": ["La Truyère, de la confluence avec le Rieutortet (Serverette) à la confluence avec la Rimeize", "Le Bès, du pont de Marchastel (D900) à la limite du département", "La Rimeize, du pont du Chambon (Fau-de-Peyre) à la confluence avec la Truyère", "Le Chapouillet, du passage sous l’A75 à la confluence avec la Rimeize"] },
+    { "taille": 20, "ou": ["Tous les autres cours d’eau du territoire"] }
+  ],
+  "captures": [
+    "5 salmonidés par jour et par pêcheur.",
+    "Dans les lacs : 5 salmonidés, dont un seul de plus de 40 cm.",
+    "1 brochet par jour en première catégorie.",
+    "Aucune capture sur les parcours sans tuer : tout poisson est remis à l’eau aussitôt."
+  ],
+  "autresTailles": [
+    "Ombre commun : 38 cm.",
+    "Truite arc-en-ciel : 23 cm.",
+    "Brochet : 50 cm en première catégorie, 60 cm en deuxième. Lacs des Salhiens, de Saint-Andéol, de Born, de Souveyrols et gravière du Malzieu-Ville : entre 60 et 75 cm.",
+    "Écrevisse signal : pas de taille minimale, 6 balances au plus. Transport vivant interdit."
+  ],
+  "materiel": [
+    "Hameçons sans ardillon, ou ardillon écrasé, partout.",
+    "Une seule ligne, sur canne, près du pêcheur.",
+    "Deux hameçons ou trois mouches artificielles au plus.",
+    "Pas de poisson vivant comme appât en première catégorie.",
+    "Pas d’asticots ni d’œufs de poisson."
+  ],
+  "particularites": [
+    { "titre": "Rimeize : pas de pêche en marchant dans l’eau", "texte": "Toute l’année, entre le pont du Moulin de la Folle (Prinsuéjols-Malbouzon) et le pont des Moulins de Beauregard (Peyre-en-Aubrac). La traversée reste autorisée." },
+    { "titre": "Bès en deuxième catégorie", "texte": "En aval de l’usine hydroélectrique du Vergne, à Albaret-le-Comtal. Réserve temporaire du 1er mars au 13 juin pour protéger la reproduction du sandre et du brochet." },
+    { "titre": "Retenue de Grandval", "texte": "La réglementation du Cantal s’applique." }
+  ],
+  "heures": "D’une demi-heure avant le lever du soleil à une demi-heure après son coucher, à l’heure de Mende.",
+  "sources": [
+    { "titre": "Règles sur le site de la fédération", "url": "https://www.lozerepeche.com/proteger-et-preserver/tailles-legales-nombres-de-captures-et-interdictions-specifiques/" }
+  ]
+}

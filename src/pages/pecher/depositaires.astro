@@ -1,0 +1,25 @@
+---
+import Page from '../../layouts/Page.astro';
+import { depositaires, lienTel, reglages } from '../../lib/territoire';
+import { formatDate } from '../../lib/date';
+const communes = [...new Set(depositaires.depositaires.map((d) => d.commune))];
+---
+<Page titre="Points de vente" chapo="Achetez votre carte de pêche sur place, dans les offices de tourisme et commerces du territoire." parent={{ href: '/pecher/', label: 'Pêcher' }}>
+  <p class="encart">{depositaires.message}</p>
+  <div class="grille">
+    {communes.map((c) => (
+      <section>
+        <h2>{c}</h2>
+        {depositaires.depositaires.filter((d) => d.commune === c).map((d) => (
+          <address>
+            <strong>{d.nom}</strong><br />{d.adresse}<br />
+            <a href={lienTel(d.telephone)}>{d.telephone}</a>
+            {d.horaires && <><br />{d.horaires}</>}
+          </address>
+        ))}
+      </section>
+    ))}
+  </div>
+  <p class="note bas">Coordonnées vérifiées le {formatDate(new Date(depositaires.verifie))}. Vous pouvez aussi acheter votre carte en ligne sur <a href={reglages.cartePecheUrl} target="_blank" rel="noopener noreferrer">cartedepeche.fr<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+</Page>
+<style>h2 { margin-bottom: 0.5rem; padding-top: 1rem; border-top: 2px solid var(--principale); font-size: 1.5rem; } address { margin-bottom: 1rem; } .bas { margin-top: var(--e4); }</style>

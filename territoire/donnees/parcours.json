@@ -1,0 +1,35 @@
+{
+  "annee": 2026,
+  "source": "Arrêté préfectoral DDT-SEB-2025-351-0002 du 17 décembre 2025",
+  "sansTuer": [
+    { "id": "st-truyere-malzieu", "cours": "La Truyère", "commune": "Le Malzieu-Forain et Le Malzieu-Ville", "longueur": 2200, "amont": "300 m en aval du pont du Soulier", "aval": "Passerelle de la laiterie" },
+    { "id": "st-truyere-saint-leger", "cours": "La Truyère", "commune": "Saint-Léger-du-Malzieu", "longueur": 500, "amont": "Digue en amont du pont de la D75", "aval": "Confluence avec le Chambaron" },
+    { "id": "st-rimeize-lile", "cours": "La Rimeize", "commune": "Les Bessons", "longueur": 1500, "amont": "Au hameau de Lile", "aval": "" },
+    { "id": "st-bes-gournier", "cours": "Le Bès", "commune": "Recoules-d’Aubrac", "longueur": 920, "amont": "Pont de Gournier", "aval": "920 m en aval du pont" },
+    { "id": "st-bes-chaldette", "cours": "Le Bès", "commune": "Brion et Saint-Rémy-de-Chaudes-Aigues", "longueur": 800, "amont": "800 m en amont du pont", "aval": "Pont de la Chaldette (D12)" },
+    { "id": "st-bedaule-fournels", "cours": "La Bédaule", "commune": "Fournels", "longueur": 400, "amont": "Passerelle du tennis", "aval": "Pont de la Vachellerie" },
+    { "id": "st-nasbinals", "cours": "Le ruisseau de Nasbinals", "commune": "Nasbinals", "longueur": 600, "amont": "Traversée du village", "aval": "" }
+  ],
+  "reserves": [
+    { "id": "r-truyere-serverette", "cours": "La Truyère", "commune": "Serverette", "longueur": 350, "amont": "Passerelle du camping", "aval": "Digue de l’ancienne poste" },
+    { "id": "", "cours": "La Truyère", "commune": "Le Malzieu-Ville", "longueur": 100, "amont": "Barrage de la fabrique", "aval": "Sortie du canal de fuite" },
+    { "id": "r-galastre-moulinas", "cours": "Le Galastre", "commune": "Le Malzieu-Forain", "longueur": 900, "amont": "Confluence avec le ruisseau de Moulinas", "aval": "300 m en amont de Couffours-Méjols" },
+    { "id": "r-galastre-aval", "cours": "Le Galastre", "commune": "Le Malzieu-Ville", "longueur": 750, "amont": "Pont de Boutou", "aval": "Confluence avec la Truyère" },
+    { "id": "r-rimeize-malbouzon", "cours": "La Rimeize", "commune": "Malbouzon", "longueur": 950, "amont": "950 m en amont du pont", "aval": "Pont de la D987" },
+    { "id": "r-rimeize-chambon", "cours": "La Rimeize", "commune": "Rimeize", "longueur": 800, "amont": "300 m en amont du moulin du Chambon", "aval": "500 m en aval du moulin du Chambon" },
+    { "id": "r-bes-saint-juery", "cours": "Le Bès", "commune": "Saint-Juéry et Chauchailles", "longueur": 450, "amont": "Confluence avec le Rouanel", "aval": "400 m en aval du pont de la D989" },
+    { "id": "r-rouanel", "cours": "Le Rouanel", "commune": "Chauchailles et Saint-Juéry", "longueur": 280, "amont": "100 m en amont du pont de la D989", "aval": "Pont routier dans le village" },
+    { "id": "r-bernadel", "cours": "Le Bernadel", "commune": "Fournels", "longueur": 280, "amont": "Pont communal, D70", "aval": "Confluence avec la Bédaule" },
+    { "id": "r-chantagnes-aval", "cours": "Las Chantagnes", "commune": "Grandvals", "longueur": 800, "amont": "800 m en amont de la confluence", "aval": "Confluence avec le Bès" },
+    { "id": "", "cours": "Las Chantagnes", "commune": "Grandvals", "longueur": 300, "amont": "300 m en amont du pont", "aval": "Pont du chemin communal" },
+    { "id": "", "cours": "Le ruisseau de la Cabre", "commune": "Recoules-d’Aubrac", "longueur": 700, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
+    { "id": "r-place-naltes", "cours": "Le ruisseau de Place Naltes", "commune": "Nasbinals", "longueur": 3000, "amont": "Les sources", "aval": "Pont du Barthas" },
+    { "id": "r-pleches", "cours": "Le ruisseau des Plèches", "commune": "Marchastel et Nasbinals", "longueur": 500, "amont": "Pont des Nègres", "aval": "500 m en aval du pont" },
+    { "id": "", "cours": "Le ruisseau des Salhiens", "commune": "Nasbinals", "longueur": 1000, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
+    { "id": "", "cours": "Le ruisseau du Piourrat", "commune": "Nasbinals", "longueur": 800, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
+    { "id": "", "cours": "Le ruisseau de Chandaison", "commune": "Saint-Chély-d’Apcher", "longueur": 800, "amont": "Pont amont de Civergols", "aval": "Pont aval de Civergols" },
+    { "id": "", "cours": "Le ruisseau de Malagazagne", "commune": "Saint-Chély-d’Apcher", "longueur": 600, "amont": "Pont SNCF", "aval": "Limite de la parcelle 832" },
+    { "id": "", "cours": "Le ruisseau du Cros", "commune": "Saint-Chély-d’Apcher", "longueur": 25, "amont": "Pont de la D809", "aval": "Confluence avec le Chapouillet" },
+    { "id": "", "cours": "La Mézère", "commune": "Saint-Denis-en-Margeride", "longueur": 250, "amont": "Béal privé, voir l’arrêté", "aval": "" }
+  ]
+}

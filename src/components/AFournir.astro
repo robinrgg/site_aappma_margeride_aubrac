@@ -1,0 +1,6 @@
+---
+// Information attendue de l'association. Visible tant que "brouillon" vaut true
+// dans territoire/reglages.json ; rien n'est affiché sur le site publié.
+import { reglages } from '../lib/territoire';
+---
+{reglages.brouillon && <span class="a-fournir">À fournir : <slot /></span>}

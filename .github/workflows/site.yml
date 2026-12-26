@@ -1,0 +1,91 @@
+# Vérifie et construit le site à chaque modification. Depuis la branche main, il est
+# ensuite envoyé chez PlanetHoster, une fois la variable DEPLOIEMENT_ACTIF réglée sur
+# « true » et les secrets renseignés (voir docs/mise-en-ligne.md).
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1' # chaque lundi : textes saisonniers et stations à jour
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    name: Vérifications et construction
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Sécurité des dépendances
+        run: npm run audit
+      - name: Code
+        run: npm run check
+      - name: Tests
+        run: npm test
+      - name: Photos sans coordonnées GPS
+        run: npm run check:images
+      - name: Stations à jour (Hub'Eau)
+        if: github.event_name != 'pull_request'
+        continue-on-error: true # en cas de panne, les données enregistrées servent
+        run: npm run data
+      - name: Construction
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://www.aappma-margeride-aubrac.org' }}
+      - name: Liens internes
+        run: npm run check:liens
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 7
+
+  publier:
+    name: Envoi chez PlanetHoster
+    needs: construire
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOIEMENT_ACTIF == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: dist
+      - name: Connexion
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/cle
+          printf '%s\n' "$EMPREINTE" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/cle ~/.ssh/known_hosts
+        env:
+          CLE: ${{ secrets.DEPLOY_CLE }}
+          EMPREINTE: ${{ secrets.DEPLOY_EMPREINTE }}
+      - name: Envoi
+        # --delete-after retire du serveur les pages supprimées ; les fichiers du serveur sont protégés.
+        run: |
+          test -f dist/index.html && test -n "$DOSSIER"
+          rsync -rlz --delete-after --exclude='/.well-known/' --exclude='/cgi-bin/' \
+            -e "ssh -i ~/.ssh/cle -p $PORT -o IdentitiesOnly=yes" dist/ "$UTILISATEUR@$HOTE:$DOSSIER/"
+        env:
+          HOTE: ${{ secrets.DEPLOY_HOTE }}
+          UTILISATEUR: ${{ secrets.DEPLOY_UTILISATEUR }}
+          DOSSIER: ${{ secrets.DEPLOY_DOSSIER }}
+          PORT: ${{ vars.DEPLOY_PORT || '22' }}

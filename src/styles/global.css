@@ -1,0 +1,125 @@
+/* Styles communs. Les couleurs viennent de territoire/reglages.json (couleurs.css). */
+@import './couleurs.css';
+@import '@fontsource/zilla-slab/600.css';
+@import '@fontsource/zilla-slab/700.css';
+@import '@fontsource-variable/source-sans-3';
+
+:root {
+  --blanc: #fff;
+  --texte: #20271f;
+  --texte-doux: #51584d;
+  --filet: #cfc8b9;
+  --principale-clair: color-mix(in srgb, var(--principale) 10%, white);
+  --eau-clair: color-mix(in srgb, var(--eau) 12%, white);
+
+  --titre: 'Zilla Slab', Rockwell, Georgia, serif;
+  --corps: 'Source Sans 3 Variable', 'Segoe UI', Roboto, Arial, sans-serif;
+  --t-1: 1rem;
+  --t0: 1.125rem;
+  --t1: 1.375rem;
+  --t2: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --t3: clamp(2rem, 1.6rem + 1.8vw, 2.875rem);
+  --t4: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+
+  --e1: 0.5rem;
+  --e2: 1rem;
+  --e3: 1.5rem;
+  --e4: 2.5rem;
+  --e5: clamp(2.75rem, 2rem + 3vw, 4.75rem);
+  --largeur: 77rem;
+
+  /* Noms utilisés par la carte, reprise du site Anastomose. */
+  --color-navy-900: var(--principale);
+  --color-navy-700: var(--principale);
+  --color-steel-600: var(--eau);
+  --color-steel-400: #3f93ab;
+  --color-mist-300: #c4d6d8;
+  --color-foam-100: #eef3f2;
+  --color-sand-500: #d9a441;
+  --color-sand-700: var(--texte-doux);
+  --color-white: #fff;
+  --color-text-muted: var(--texte-doux);
+  --font-display: var(--titre);
+  --font-body: var(--corps);
+  --step--1: 1rem;
+  --step-1: 1.375rem;
+  --step-2: 1.75rem;
+  --step-3: 2.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --radius: 0.25rem;
+  --shadow: 0 2px 14px rgb(0 0 0 / 0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body { margin: 0; font: var(--t0) / 1.6 var(--corps); color: var(--texte); background: var(--blanc); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--eau); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { margin: 0 0 var(--e2); font-family: var(--titre); font-weight: 700; line-height: 1.1; color: var(--principale); text-wrap: balance; }
+h1 { font-size: var(--t4); }
+h2 { font-size: var(--t3); }
+h3 { font-size: var(--t1); }
+p, ul, ol, dl { margin: 0 0 var(--e2); }
+p { text-wrap: pretty; }
+address { font-style: normal; }
+
+.cadre { width: min(100% - 2rem, var(--largeur)); margin-inline: auto; }
+.bande { padding-block: var(--e5); }
+.bande--fond { background: var(--fond); }
+.bande--sombre { background: var(--principale); color: #fff; }
+.bande--sombre :is(h2, h3, a:not(.bouton)) { color: #fff; }
+.texte { max-width: 44rem; }
+.texte h2 { margin-top: var(--e4); font-size: var(--t2); }
+.chapo { max-width: 44rem; font-size: 1.25rem; line-height: 1.5; color: var(--texte-doux); }
+.note { font-size: var(--t-1); color: var(--texte-doux); }
+.bande--sombre .note { color: #dfe6df; }
+
+.grille { display: grid; gap: var(--e4) var(--e3); grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 18rem), 100%), 1fr)); }
+.duo { display: grid; gap: var(--e4); align-items: center; }
+@media (min-width: 56rem) { .duo { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.4rem; border: 2px solid var(--principale); border-radius: 0.25rem; background: var(--principale); color: #fff; font: 700 1.0625rem/1.2 var(--corps); text-decoration: none; cursor: pointer; }
+.bouton:hover { filter: brightness(1.18); }
+.bouton--accent { border-color: var(--accent); background: var(--accent); }
+.bouton--clair { border-color: #fff; background: #fff; color: var(--principale); }
+.bouton--vide { border-color: currentColor; background: transparent; color: inherit; }
+.boutons { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: var(--e3); }
+
+/* Listes de liens vers les sous-pages */
+.sommaire { display: grid; gap: 0 var(--e4); grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; }
+.sommaire a { display: block; height: 100%; padding: var(--e3) 0; border-top: 2px solid var(--principale); color: inherit; text-decoration: none; }
+.sommaire strong { display: block; margin-bottom: 0.25rem; font: 700 var(--t1) / 1.15 var(--titre); color: var(--principale); }
+.sommaire a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+
+/* Tableaux : lisibles aussi au téléphone, une fiche par ligne */
+.tableau { width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+.tableau caption { padding-bottom: var(--e1); text-align: left; font-weight: 600; }
+.tableau :is(th, td) { padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; }
+.tableau thead th { border-bottom: 2px solid var(--principale); color: var(--principale); }
+.tableau .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 44rem) {
+  .tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tableau tr { display: grid; padding-block: 0.75rem; border-bottom: 1px solid var(--filet); }
+  .tableau :is(td, tbody th) { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; padding: 0.2rem 0; border: 0; }
+  .tableau :is(td, tbody th)[data-l]::before { content: attr(data-l); font-weight: 400; color: var(--texte-doux); }
+  .tableau :is(td, tbody th):empty { display: none; }
+}
+
+.encart { margin: 0 0 var(--e3); padding: var(--e2) var(--e3); background: var(--fond); border-radius: 0.25rem; }
+.encart > :last-child { margin-bottom: 0; }
+.encart--important { background: color-mix(in srgb, var(--accent) 12%, white); }
+
+/* Repère visible en brouillon seulement : information attendue de l'association */
+.a-fournir { display: block; width: fit-content; max-width: 100%; margin: 0 0 var(--e2); padding: 0.35rem 0.75rem; border: 2px dashed #9a6a00; background: #fff6d6; color: #4d3500; font: 600 1rem/1.4 var(--corps); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement { position: absolute; left: 1rem; top: -5rem; z-index: 2000; padding: 0.75rem 1rem; background: #fff; color: var(--principale); }
+.evitement:focus { top: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+@media print { .entete, .pied, .alerte, .boutons { display: none; } }

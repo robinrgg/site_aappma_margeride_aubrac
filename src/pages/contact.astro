@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import Formulaire from '../components/Formulaire.astro';
+import AFournir from '../components/AFournir.astro';
+import { reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+const emails = [['Contact général', reglages.emails.general], ['Jeunes et ateliers', reglages.emails.jeunes], ['Milieux aquatiques', reglages.emails.milieux]].filter(([, e]) => e);
+---
+<Page titre="Contact" chapo="Une question sur la pêche, un coup de main à proposer, un problème sur un cours d’eau ? Écrivez-nous.">
+  <div class="colonnes">
+    <Formulaire type="contact" bouton="Envoyer le message">
+      <div class="paire">
+        <p class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required /></p>
+        <p class="champ"><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required /></p>
+      </div>
+      <p class="champ"><label for="sujet">Sujet</label>
+        <select id="sujet" name="sujet"><option>Question sur la pêche</option><option>Ateliers et jeunes</option><option>Devenir bénévole</option><option>Milieux aquatiques</option><option>Riverain ou propriétaire</option><option>Autre</option></select></p>
+      <p class="champ"><label for="message">Message</label><textarea id="message" name="message" maxlength="4000" required></textarea></p>
+    </Formulaire>
+    <aside>
+      <h2>Par e-mail</h2>
+      {emails.length ? <ul>{emails.map(([l, e]) => <li>{l}<br /><a href={`mailto:${e}`}>{e}</a></li>)}</ul> : <AFournir>adresses e-mail de l’association</AFournir>}
+      <h2>Urgence sur une rivière</h2>
+      <p>Pollution ou mortalité de poissons : <a href={url('/signaler-une-pollution/')}>la marche à suivre et les numéros</a>.</p>
+      <h2>Fédération de pêche</h2>
+      <address>{reglages.federation.adresse}<br />{reglages.federation.telephone}</address>
+    </aside>
+  </div>
+</Page>
+<style>
+  .colonnes { display: grid; gap: var(--e4) 4rem; }
+  @media (min-width: 60rem) { .colonnes { grid-template-columns: 1fr 20rem; } }
+  h2 { font-size: 1.5rem; } aside ul { padding: 0; list-style: none; } aside li { margin-bottom: 0.75rem; } address { margin-bottom: 1rem; }
+  .champ { margin: 0; }
+</style>
