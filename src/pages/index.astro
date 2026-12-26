@@ -37,7 +37,7 @@ const acces = [
   </nav>
 
   <section class="paysage">
-    <Image src={photo('aubrac-gentianes')} alt="Gentianes jaunes en fleurs devant les prairies de l’Aubrac" widths={[640, 1000, 1500, 2048]} sizes="100vw" class="paysage__photo" />
+    <Image src={photo('riviere-gorges')} alt="Vasque d’eau claire au pied d’un gros bloc, dans une gorge boisée" widths={[640, 1000, 1500, 2048]} sizes="100vw" class="paysage__photo" />
     <div class="cadre"><div class="paysage__carte">
       <h2>Le débit de nos rivières</h2>
       <p>Avant de partir, regardez le débit. La carte montre aussi les parcours, les réserves et les tailles légales.</p>
@@ -121,11 +121,11 @@ const acces = [
   @media (max-width: 40rem) { .acces li + li { border-top: 1px solid rgb(255 255 255 / 0.3); } .acces a { padding-block: 1rem; } }
 
   .paysage { position: relative; background: var(--fond); }
-  .paysage :global(.paysage__photo) { width: 100%; height: 16rem; object-fit: cover; object-position: 50% 30%; }
+  .paysage :global(.paysage__photo) { width: 100%; height: 18rem; object-fit: cover; object-position: 50% 62%; }
   .paysage__carte { padding-block: 2rem 2.5rem; }
   .paysage__carte h2 { font-size: var(--t2); }
   @media (min-width: 56rem) {
-    .paysage :global(.paysage__photo) { position: absolute; inset: 0; height: 100%; object-position: 50% 35%; }
+    .paysage :global(.paysage__photo) { position: absolute; inset: 0; height: 100%; object-position: 50% 58%; }
     .paysage > .cadre { position: relative; display: flex; padding-block: 4.5rem; }
     .paysage__carte { width: 28rem; padding: 2rem 2.25rem 2.25rem; background: #fff; border-radius: 0.25rem; }
   }

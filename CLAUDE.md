@@ -7,5 +7,6 @@
 - Information manquante : composant `AFournir` et ligne dans `docs/a-fournir.md`. Ne rien inventer.
 - Pas de nom, numéro ou adresse personnels de membres ou de propriétaires.
 - Photos réelles uniquement, avec l'auteur dans `src/data/credits.json`. Pas d'illustration générée.
+- Frayères : présenter le recensement et renvoyer vers l'outil d'Anastomose. Ne jamais afficher leur position sur ce site.
 - Anastomose : mention discrète, le site reste celui de l'association.
 - Avant de pousser : `npm run check`, `npm test`, `npm run check:images`, `npm run build`, `npm run check:liens`.

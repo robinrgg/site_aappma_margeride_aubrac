@@ -2,6 +2,7 @@
 // Les pages n'importent jamais ces fichiers directement : pour une autre
 // association, seul le contenu de territoire/ change.
 import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
 import reglages from '../../territoire/reglages.json';
 import alerte from '../../territoire/donnees/alerte.json';
 import tarifs from '../../territoire/donnees/tarifs.json';
@@ -46,6 +47,14 @@ export const navigation = [
   { href: '/actualites/', label: 'Actualités' },
   { href: '/contact/', label: 'Contact' },
 ] as const;
+
+/** Fiches des espèces présentes sur le territoire, dans l'ordre d'affichage. */
+export async function especesDuTerritoire() {
+  const fiches = await getCollection('especes');
+  const inconnue = reglages.especes.find((id) => !fiches.some((f) => f.id === id));
+  if (inconnue) throw new Error(`Espèce sans fiche dans src/content/especes/ : ${inconnue}`);
+  return fiches.filter((f) => reglages.especes.includes(f.id)).sort((a, b) => a.data.ordre - b.data.ordre);
+}
 
 /** Mètres écrits à la française : « 2 200 m ». */
 export const metres = (m: number) => `${m.toLocaleString('fr-FR')} m`;

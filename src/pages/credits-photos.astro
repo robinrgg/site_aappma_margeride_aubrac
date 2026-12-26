@@ -1,6 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
-import credits from '../data/credits.json';
+import tous from '../data/credits.json';
+import { reglages } from '../lib/territoire';
+// Une photo d'espèce n'est créditée que si sa fiche est publiée.
+const credits = (tous as { fichier: string; espece?: string; auteur: string; lieu: string; licence: string; source: string }[]).filter((c) => !c.espece || reglages.especes.includes(c.espece));
 ---
 <Page titre="Crédits photos" chapo="Merci aux photographes qui partagent leurs images. Elles ont été recadrées et allégées pour ce site.">
   <table class="tableau">

@@ -5,7 +5,6 @@
   "documentTitre": "Arrêté préfectoral 2026 (PDF, 3 Mo)",
   "ouvertures": [
     { "espece": "Truite fario", "premiere": "14 mars au 20 septembre", "deuxieme": "14 mars au 20 septembre" },
-    { "espece": "Ombre commun", "premiere": "16 mai au 20 septembre", "deuxieme": "" },
     { "espece": "Brochet", "premiere": "25 avril au 20 septembre", "deuxieme": "1er au 25 janvier, puis 25 avril au 31 décembre" },
     { "espece": "Grenouilles verte et rousse", "premiere": "19 juillet au 20 septembre", "deuxieme": "6 juin au 31 décembre" },
     { "espece": "Autres poissons, écrevisse signal", "premiere": "14 mars au 20 septembre", "deuxieme": "Toute l’année" },
@@ -23,7 +22,6 @@
     "Aucune capture sur les parcours sans tuer : tout poisson est remis à l’eau aussitôt."
   ],
   "autresTailles": [
-    "Ombre commun : 38 cm.",
     "Truite arc-en-ciel : 23 cm.",
     "Brochet : 50 cm en première catégorie, 60 cm en deuxième. Lacs des Salhiens, de Saint-Andéol, de Born, de Souveyrols et gravière du Malzieu-Ville : entre 60 et 75 cm.",
     "Écrevisse signal : pas de taille minimale, 6 balances au plus. Transport vivant interdit."

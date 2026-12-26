@@ -24,6 +24,7 @@
   "siege": "",
   "rna": "",
   "directeurPublication": "",
+  "especes": ["truite-fario", "vairon", "goujon", "loche-franche", "chevesne", "spirlin", "brochet", "ecrevisse-pattes-blanches", "ecrevisse-signal"],
   "modules": {
     "ateliersJeunes": true,
     "montageMouches": true,

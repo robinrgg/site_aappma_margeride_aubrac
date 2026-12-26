@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import Figure from '../../../components/Figure.astro';
+import { especesDuTerritoire } from '../../../lib/territoire';
 import { url } from '../../../lib/url';
-const especes = (await getCollection('especes')).sort((a, b) => a.data.ordre - b.data.ordre);
+const especes = await especesDuTerritoire();
 ---
 <Page titre="Poissons et écrevisses" chapo="Les espèces que vous pouvez croiser dans nos rivières et nos lacs." parent={{ href: '/milieux/', label: 'Milieux aquatiques' }}>
   <ul class="grille liste">

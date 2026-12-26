@@ -20,7 +20,7 @@ La truite a besoin de graviers propres et d’une eau courante pour se reproduir
 
 Les observateurs parcourent les berges et signalent deux choses : les **frayères actives**, avec leurs nids, et les **zones favorables**, qui ont le bon courant, la bonne profondeur et les bons graviers. Position, dimensions et photos sont saisies au téléphone.
 
-Chaque observation est vérifiée avant de rejoindre la carte. Les noms et adresses des observateurs ne sont jamais publiés.
+Chaque observation est vérifiée dans l’outil, développé par Anastomose. Les noms et adresses des observateurs ne sont jamais publiés. Les frayères ne sont pas localisées sur ce site.
 
 ## Participer
 

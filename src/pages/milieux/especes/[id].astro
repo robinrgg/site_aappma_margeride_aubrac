@@ -1,9 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import Figure from '../../../components/Figure.astro';
+import { especesDuTerritoire } from '../../../lib/territoire';
 export async function getStaticPaths() {
-  return (await getCollection('especes')).map((e) => ({ params: { id: e.id }, props: { espece: e } }));
+  return (await especesDuTerritoire()).map((e) => ({ params: { id: e.id }, props: { espece: e } }));
 }
 const { espece } = Astro.props;
 const { Content } = await render(espece);

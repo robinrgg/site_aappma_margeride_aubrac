@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { especesDuTerritoire } from '../lib/territoire';
 import { url } from '../lib/url';
 
 const EXCLUES = new Set(['/404/', '/message-envoye/', '/message-non-envoye/']);
@@ -12,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const publies = <T extends { id: string; data: { draft: boolean } }>(l: T[], base: string) => l.filter((e) => !e.data.draft).map((e) => `${base}${e.id}/`);
   const pages = [
     ...fixes,
-    ...(await getCollection('especes')).map((e) => `/milieux/especes/${e.id}/`),
+    ...(await especesDuTerritoire()).map((e) => `/milieux/especes/${e.id}/`),
     ...publies(await getCollection('projets'), '/actions/'),
     ...publies(await getCollection('actualites'), '/actualites/'),
   ].sort();
