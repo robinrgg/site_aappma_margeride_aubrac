@@ -36,7 +36,8 @@
   "particularites": [
     { "titre": "Rimeize : pas de pêche en marchant dans l’eau", "texte": "Toute l’année, entre le pont du Moulin de la Folle (Prinsuéjols-Malbouzon) et le pont des Moulins de Beauregard (Peyre-en-Aubrac). La traversée reste autorisée." },
     { "titre": "Bès en deuxième catégorie", "texte": "En aval de l’usine hydroélectrique du Vergne, à Albaret-le-Comtal. Réserve temporaire du 1er mars au 13 juin pour protéger la reproduction du sandre et du brochet." },
-    { "titre": "Retenue de Grandval", "texte": "La réglementation du Cantal s’applique." }
+    { "titre": "Retenue de Grandval", "texte": "La réglementation du Cantal s’applique." },
+    { "titre": "Rivières à la limite de deux départements", "texte": "Sur les cours d’eau mitoyens, comme une partie du Bès, ce sont les règles les moins strictes des deux départements qui s’appliquent, sauf dans la retenue de Grandval." }
   ],
   "heures": "D’une demi-heure avant le lever du soleil à une demi-heure après son coucher, à l’heure de Mende.",
   "sources": [
