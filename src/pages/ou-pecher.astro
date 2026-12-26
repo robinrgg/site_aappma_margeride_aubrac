@@ -35,11 +35,6 @@ const listes = [
       <ul class="colonnes">{lieux.tables.map((t) => <li>{t.nom}</li>)}</ul>
       <AFournir>position GPS des tables, pour les placer sur la carte</AFournir>
     </section>
-    <section>
-      <h2>La Desges</h2>
-      <p>Une partie du bassin de la Desges, en Margeride, complète ce territoire.</p>
-      <AFournir>confirmation de la gestion de la Desges, contour et parcours. Sans réponse, ce paragraphe sera retiré.</AFournir>
-    </section>
     <p class="note">Source : {parcours.source}. <a href={url('/pecher/reglementation/')}>Lire toute la réglementation</a>.</p>
   </div>
 </Page>
