@@ -4,9 +4,9 @@ import './carte.css';
 import type { Feature, FeatureCollection, LineString } from 'geojson';
 import { url } from '../../lib/url';
 import { chargerHydro, chargerPoissons } from './donnees';
-import { COULEUR_HYDRO, couleurIpr } from './couleurs';
+import { COULEUR_HYDRO, ETATS, couleurIpr } from './couleurs';
 import { ficheHydro, fichePoisson } from './fiches';
-import { ficheDepositaire, ficheTable, ficheTroncon, type Troncon } from './fiches-peche';
+import { etatDe, ficheDepositaire, ficheTable, ficheTroncon, type Troncon } from './fiches-peche';
 import territoireBrut from '../../../territoire/carte/territoire.geojson?raw';
 import depositaires from '../../../territoire/donnees/depositaires.json';
 import lieux from '../../../territoire/donnees/lieux.json';
@@ -104,7 +104,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
 
   // ---------------------------------------------------------------- Couches
   const couches = new Map<string, L.LayerGroup>();
-  for (const nom of ['tailles', 'no-kill', 'reserves', 'depositaires', 'tables', 'debits', 'poissons']) couches.set(nom, L.layerGroup());
+  for (const nom of ['diagnostic', 'tailles', 'no-kill', 'reserves', 'depositaires', 'tables', 'debits', 'poissons']) couches.set(nom, L.layerGroup());
 
   function point(couche: string, lat: number, lon: number, nom: string, couleur: string, construire: Construire, carre = false) {
     const taille = 18;
@@ -132,13 +132,14 @@ if (conteneur && panneau && contenu && fermer && etat) {
     'taille-23': { color: '#2f7fb5', weight: 5 },
     'categorie-2': { color: '#1b1b1b', weight: 5 },
     'marche-interdite': { color: '#e0a100', weight: 4, dashArray: '2 8' },
+    ...Object.fromEntries(Object.entries(ETATS).map(([etat, e]) => [`diagnostic-${etat}`, { color: e.couleur, weight: 6 }])),
   };
-  const COUCHE: Record<string, string> = { 'no-kill': 'no-kill', reserve: 'reserves', taille: 'tailles', 'categorie-2': 'tailles', 'marche-interdite': 'tailles' };
+  const COUCHE: Record<string, string> = { 'no-kill': 'no-kill', reserve: 'reserves', taille: 'tailles', 'categorie-2': 'tailles', 'marche-interdite': 'tailles', diagnostic: 'diagnostic' };
   const troncons = new Map<string, { bornes: L.LatLngBounds; couche: string; ouvrir: () => void }>();
 
   function ajouterTroncon(f: Feature<LineString, Troncon>) {
     const p = f.properties;
-    const style = STYLES[p.type === 'taille' ? `taille-${p.taille}` : p.type];
+    const style = STYLES[p.type === 'taille' ? `taille-${p.taille}` : p.type === 'diagnostic' ? `diagnostic-${etatDe(p.id)}` : p.type];
     const couche = couches.get(COUCHE[p.type])!;
     const ligne = f.geometry.coordinates.map(([x, y]) => [y, x] as L.LatLngTuple);
     const net = p.type === 'no-kill' || p.type === 'reserve';

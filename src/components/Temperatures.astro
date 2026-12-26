@@ -1,0 +1,32 @@
+---
+// Barres des températures estivales, avec le seuil de confort de la truite.
+import { diagnostic } from '../lib/territoire';
+const t = diagnostic.temperatures;
+const max = 24;
+const nombre = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits: 1 });
+---
+<figure>
+  <figcaption><strong>{t.legende}, {t.annee}</strong></figcaption>
+  <ul>
+    {t.stations.map((s) => (
+      <li>
+        <span class="nom">{s.nom}</span>
+        <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="100" height="10" class="fond" /><rect width={(s.valeur / max) * 100} height="10" class={s.valeur > t.seuil ? 'chaud' : 'frais'} />
+          <rect x={(t.seuil / max) * 100 - 0.2} width="0.4" height="10" class="seuil" />
+        </svg>
+        <span class="valeur">{nombre(s.valeur)} °C</span>
+      </li>
+    ))}
+  </ul>
+  <p class="note">Trait vertical : {t.seuil} °C, au-delà la truite est en difficulté. Source : <a href={diagnostic.plan.url} target="_blank" rel="noopener noreferrer">plan départemental 2024-2029<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+</figure>
+<style>
+  figure { margin: 0 0 var(--e3); }
+  ul { margin: 0.75rem 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 17rem 1fr 4.5rem; gap: 0.2rem 1rem; align-items: center; padding-block: 0.4rem; }
+  svg { width: 100%; height: 1.4rem; }
+  .fond { fill: var(--fond); } .frais { fill: var(--eau); } .chaud { fill: #b3261e; } .seuil { fill: var(--texte); }
+  .valeur { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 44rem) { li { grid-template-columns: 1fr 4.5rem; } .nom { grid-column: 1 / -1; } }
+</style>

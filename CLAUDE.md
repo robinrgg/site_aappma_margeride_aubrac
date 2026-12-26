@@ -7,6 +7,8 @@
 - Information manquante : composant `AFournir` et ligne dans `docs/a-fournir.md`. Ne rien inventer.
 - Pas de nom, numéro ou adresse personnels de membres ou de propriétaires.
 - Photos réelles uniquement, avec l'auteur dans `src/data/credits.json`. Pas d'illustration générée.
+- Les deux missions, « Pêcher » et « Gestion des milieux », restent à égalité dans le menu et sur l'accueil.
+- Diagnostic des secteurs : uniquement le plan départemental. Ne pas nommer d'entreprise ni de commune comme cause d'une pollution. Ne jamais localiser les espèces protégées.
 - Vocabulaire : « parcours no-kill », jamais « sans tuer ».
 - Frayères : présenter le recensement et renvoyer vers l'outil d'Anastomose. Ne jamais afficher leur position sur ce site.
 - Anastomose : mention discrète, le site reste celui de l'association.

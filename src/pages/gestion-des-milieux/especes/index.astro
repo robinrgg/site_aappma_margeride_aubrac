@@ -5,10 +5,10 @@ import { especesDuTerritoire } from '../../../lib/territoire';
 import { url } from '../../../lib/url';
 const especes = await especesDuTerritoire();
 ---
-<Page titre="Poissons et écrevisses" chapo="Les espèces que vous pouvez croiser dans nos rivières et nos lacs." parent={{ href: '/milieux/', label: 'Milieux aquatiques' }}>
+<Page titre="Poissons et écrevisses" chapo="Les espèces que vous pouvez croiser dans nos rivières et nos lacs." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
   <ul class="grille liste">
     {especes.map((e) => (
-      <li><a href={url(`/milieux/especes/${e.id}/`)}>
+      <li><a href={url(`/gestion-des-milieux/especes/${e.id}/`)}>
         <Figure src={e.data.image} alt={e.data.imageAlt} sizes="(min-width: 60rem) 25rem, 100vw" />
         <h2>{e.data.nom}</h2></a>
         <p>{e.data.resume}</p>

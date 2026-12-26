@@ -4,7 +4,7 @@ import Figure from '../../components/Figure.astro';
 import { photo, reglages } from '../../lib/territoire';
 import { url } from '../../lib/url';
 ---
-<Page titre="Reconnaître une frayère" chapo="En hiver, un dôme de graviers plus clairs peut cacher des centaines d’œufs de truite. Apprenez à le voir depuis la berge." parent={{ href: '/milieux/', label: 'Milieux aquatiques' }}>
+<Page titre="Reconnaître une frayère" chapo="En hiver, un dôme de graviers plus clairs peut cacher des centaines d’œufs de truite. Apprenez à le voir depuis la berge." parent={{ href: '/gestion-des-milieux/suivis/', label: 'Suivis' }}>
   <p class="encart encart--important"><strong>Ne marchez pas dans le lit de la rivière.</strong> Le piétinement détruit les œufs enfouis dans les graviers.</p>
   <div class="duo">
     <Figure src={photo('truite-graviers')} alt="Truite fario entre les pierres et les graviers" />
@@ -28,7 +28,7 @@ import { url } from '../../lib/url';
     <p>Vos observations arrivent dans l’outil de recensement d’Anastomose, où elles sont vérifiées. Les frayères ne sont pas localisées sur ce site.</p>
     <div class="boutons">
       <a class="bouton bouton--accent" href={reglages.frayeresUrl} target="_blank" rel="noopener noreferrer">Signaler une frayère<span class="visually-hidden"> (nouvel onglet)</span></a>
-      <a class="bouton bouton--vide" href={url('/actions/frayeres/')}>Pourquoi ce suivi</a>
+      <a class="bouton bouton--vide" href={url('/gestion-des-milieux/actions/frayeres/')}>Pourquoi ce suivi</a>
     </div>
     <p class="note espace">L’outil de recensement a été développé par Anastomose.</p>
   </div>

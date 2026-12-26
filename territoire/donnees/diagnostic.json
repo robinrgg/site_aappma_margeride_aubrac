@@ -1,0 +1,192 @@
+{
+  "plan": {
+    "titre": "Plan départemental pour la protection des milieux aquatiques et la gestion des ressources piscicoles 2024-2029",
+    "approuve": "16 juillet 2025",
+    "url": "https://www.lozere.gouv.fr/contenu/telechargement/32265/276401/file/Document%20de%20Synth%C3%A8se%202024%202029.pdf",
+    "arrete": "https://www.lozere.gouv.fr/contenu/telechargement/33225/283035/file/Ap_pdpg-vdf%20mention%20signe.pdf",
+    "fiches": "https://www.lozere.gouv.fr/Actions-de-l-Etat/Environnement-Risques-naturels-et-technologiques/Biodiversite/Peche2/Plan-departemental-pour-protection-des-milieux-aquatiques-et-la-gestion-des-ressources-piscicoles",
+    "anneeFiches": 2017
+  },
+  "_lisez-moi": "État : plan 2024-2029 (figure 35 du document de synthèse). Causes et priorités : fiches de secteur de juin 2017, seules publiques à ce jour ; à remplacer par celles de 2024-2029. Ne pas nommer d'entreprise ni de commune.",
+  "secteurs": [
+    {
+      "id": "bes-amont",
+      "nom": "Le Bès amont",
+      "ou": "Des sources au ruisseau de la Cabre",
+      "etat": "tres-perturbe",
+      "causes": [
+        "Eau qui se réchauffe, tronçons à sec en été",
+        "Berges abîmées, avec peu d’arbres",
+        "Sable qui recouvre les graviers"
+      ],
+      "priorites": [
+        "Abreuver le bétail hors du lit",
+        "Laisser repousser les arbres des berges",
+        "Limiter les apports de sable"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20034/152150/file/contexte_4803_bes_amont.pdf"
+    },
+    {
+      "id": "bes-aval",
+      "nom": "Le Bès aval",
+      "ou": "Du ruisseau de la Cabre à la retenue de Grandval",
+      "etat": "peu-perturbe",
+      "causes": [
+        "Berges piétinées, avec peu d’arbres",
+        "Sable, surtout près de la retenue de Saint-Juéry"
+      ],
+      "priorites": [
+        "Restaurer le lit et les berges"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20032/152142/file/contexte_1523_bes_aval.pdf"
+    },
+    {
+      "id": "rimeize",
+      "nom": "La Rimeize",
+      "ou": "Tout le bassin",
+      "etat": "peu-perturbe",
+      "causes": [
+        "Sable venu des petits affluents",
+        "Eaux usées et ruissellement",
+        "Zones humides en recul",
+        "Seuils infranchissables"
+      ],
+      "priorites": [
+        "Limiter l’ensablement",
+        "Maintenir les zones humides et des bandes enherbées",
+        "Améliorer la qualité de l’eau"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20038/152166/file/contexte_4841_rimeize.pdf"
+    },
+    {
+      "id": "truyere-aval",
+      "nom": "La Truyère aval",
+      "ou": "De la Rimeize à la limite du Cantal, avec la Limagnole",
+      "etat": "peu-perturbe",
+      "causes": [
+        "Qualité de l’eau",
+        "Seuils qui bloquent les poissons et réchauffent l’eau",
+        "Sable dans les petits affluents"
+      ],
+      "priorites": [
+        "Rouvrir le passage aux poissons et aux graviers",
+        "Améliorer la qualité de l’eau"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20035/152154/file/contexte_4838_truyere_aval.pdf"
+    },
+    {
+      "id": "truyere-amont",
+      "nom": "La Truyère amont",
+      "ou": "Des sources à la Rimeize",
+      "etat": "peu-perturbe",
+      "causes": [
+        "Sable et matières organiques",
+        "Obstacles infranchissables",
+        "Dérivations d’eau"
+      ],
+      "priorites": [
+        "Limiter l’ensablement",
+        "Restaurer le lit",
+        "Rétablir la continuité"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20033/152146/file/contexte_4802_truyere_amont.pdf"
+    },
+    {
+      "id": "chapouillet",
+      "nom": "Le Chapouillet",
+      "ou": "Tout le bassin",
+      "etat": "peu-perturbe",
+      "causes": [
+        "Sable",
+        "Rejets domestiques et industriels",
+        "Nombreux seuils"
+      ],
+      "priorites": [
+        "Limiter l’ensablement",
+        "Mieux collecter et traiter les eaux usées"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20036/152158/file/contexte_4839_chapouillet.pdf"
+    },
+    {
+      "id": "triboulin",
+      "nom": "Le Triboulin",
+      "ou": "Affluent de la Truyère amont",
+      "etat": "peu-perturbe",
+      "causes": [
+        "Débit modifié par une dérivation d’eau",
+        "Obstacles infranchissables",
+        "Sable"
+      ],
+      "priorites": [
+        "Limiter l’ensablement",
+        "Rétablir la continuité"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20033/152146/file/contexte_4802_truyere_amont.pdf"
+    },
+    {
+      "id": "bedaule",
+      "nom": "La Bédaule",
+      "ou": "Tout le bassin",
+      "etat": "conforme",
+      "causes": [
+        "Un obstacle près du Bès",
+        "Du sable dans les secteurs de plateau"
+      ],
+      "priorites": [
+        "Mieux connaître la rivière et ses espèces"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20037/152162/file/contexte_4840_bedaule.pdf"
+    },
+    {
+      "id": "affluents-truyere",
+      "nom": "La Mézère et les affluents de rive droite",
+      "ou": "Rive droite de la Truyère amont",
+      "etat": "conforme",
+      "causes": [
+        "Des obstacles sur les petits cours d’eau"
+      ],
+      "priorites": [
+        "Préserver l’existant"
+      ],
+      "fiche": "https://www.lozere.gouv.fr/content/download/20033/152146/file/contexte_4802_truyere_amont.pdf"
+    },
+    {
+      "id": "lacs",
+      "nom": "Les lacs de l’Aubrac",
+      "ou": "Born, Saint-Andéol, Salhiens, Souveyrols",
+      "etat": "conforme",
+      "causes": [],
+      "priorites": [
+        "Préserver l’existant"
+      ],
+      "fiche": ""
+    }
+  ],
+  "temperatures": {
+    "annee": 2023,
+    "seuil": 20,
+    "legende": "Température maximale moyenne des 30 jours les plus chauds de l’été",
+    "stations": [
+      {
+        "nom": "La Truyère à Saint-Léger-du-Malzieu",
+        "valeur": 20.4
+      },
+      {
+        "nom": "Le Bès à Saint-Juéry",
+        "valeur": 20.2
+      },
+      {
+        "nom": "La Gambaïse en amont de Nasbinals",
+        "valeur": 18.5
+      },
+      {
+        "nom": "La Rimeize à Rimeize",
+        "valeur": 18.2
+      },
+      {
+        "nom": "La Bédaule à Fournels",
+        "valeur": 16.3
+      }
+    ]
+  }
+}

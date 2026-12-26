@@ -1,0 +1,27 @@
+---
+import Page from '../../layouts/Page.astro';
+import AFournir from '../../components/AFournir.astro';
+import { diagnostic } from '../../lib/territoire';
+import { url } from '../../lib/url';
+const plan = diagnostic.plan;
+---
+<Page titre="Plan de gestion" chapo="Le département a son diagnostic. À nous de le traduire en actions sur nos rivières, puis d’en rendre compte." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
+  <div class="texte">
+    <h2 class="premier">Du plan départemental au plan de l’association</h2>
+    <p>En Lozère, un <a href={plan.url} target="_blank" rel="noopener noreferrer">plan départemental 2024-2029<span class="visually-hidden"> (nouvel onglet)</span></a> fixe le cap pour la protection des milieux aquatiques et la gestion des poissons. Il demande ensuite à chaque AAPPMA d’établir son <strong>plan de gestion piscicole</strong> : la liste des actions qu’elle mènera en cinq ans.</p>
+    <p>L’association veut établir le sien sans attendre, avec l’appui technique d’Anastomose.</p>
+    <AFournir>accord du bureau sur cet engagement, et calendrier</AFournir>
+    <h2>Comment nous voulons le construire</h2>
+    <ol class="etapes">
+      <li><strong>Partir du diagnostic officiel.</strong> Il classe {diagnostic.secteurs.length} secteurs et désigne le Bès amont comme le plus touché.</li>
+      <li><strong>Le compléter sur le terrain.</strong> Frayères, températures, obstacles : nos <a href={url('/gestion-des-milieux/suivis/')}>suivis</a> précisent où agir.</li>
+      <li><strong>Choisir ensemble.</strong> Avec la fédération, les communes, le Parc naturel régional de l’Aubrac, les éleveurs et les propriétaires riverains.</li>
+      <li><strong>Chiffrer et planifier.</strong> Pour chaque action : un lieu, un coût, un responsable, une date.</li>
+      <li><strong>Rendre compte.</strong> Un bilan chaque année sur ce site : ce qui est fait, ce qui ne l’est pas, et ce que les mesures montrent.</li>
+    </ol>
+    <h2>Ce que ce plan changera</h2>
+    <p>Les chantiers seront choisis là où ils comptent le plus, et non au fil des occasions. Un programme écrit aide aussi à obtenir des financements et à travailler dans la durée avec les communes.</p>
+    <p>Vous êtes élu, propriétaire riverain ou éleveur ? <a href={url('/contact/')}>Prenez contact avec nous</a> pour y participer.</p>
+  </div>
+</Page>
+<style>.premier { margin-top: 0; } .etapes { padding-left: 1.4rem; } .etapes li { padding: 0.35rem 0 0.35rem 0.3rem; } .etapes li::marker { font: 700 1.2rem var(--titre); color: var(--accent); }</style>
