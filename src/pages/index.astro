@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import AFournir from '../components/AFournir.astro';
+import Debits from '../components/Debits.astro';
+import { agenda, parcours, photo, reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+import { formatDate } from '../lib/date';
+
+const projets = (await getCollection('projets', (p) => !p.data.draft)).sort((a, b) => +b.data.ordre - +a.data.ordre).slice(0, 3);
+const actualites = (await getCollection('actualites', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
+// « La Truyère, le Bès, la Rimeize » : seul le premier nom garde sa majuscule.
+const rivieres = reglages.rivieresPrincipales.map((r, i) => (i ? r.charAt(0).toLowerCase() + r.slice(1) : r)).join(', ');
+// Le site est reconstruit chaque semaine : le texte suit la saison du frai.
+const frai = [10, 11, 0].includes(new Date().getMonth());
+const acces = [
+  ['/pecher/carte-de-peche/', 'Carte de pêche', 'Tarifs, achat en ligne et points de vente'],
+  ['/pecher/reglementation/', 'Réglementation', 'Dates, tailles et nombre de prises'],
+  ['/ou-pecher/', 'Où pêcher', `${parcours.sansTuer.length} parcours sans tuer et ${parcours.reserves.length} réserves`],
+  ['/milieux/etat-des-rivieres/', 'État des rivières', 'Débits du jour et poissons présents'],
+];
+---
+<Base>
+  <section class="accueil">
+    <Image src={photo('accueil')} alt="Tête de truite fario sortant de sa cache, au fond d’une rivière de Lozère" widths={[640, 1000, 1500, 2048]} sizes="(min-width: 56rem) 78vw, 100vw" loading="eager" fetchpriority="high" class="accueil__photo" />
+    <div class="cadre accueil__texte">
+      <h1>{reglages.accroche}</h1>
+      <p>{rivieres} et leurs affluents, au nord-ouest de la Lozère.</p>
+      <div class="boutons"><a class="bouton bouton--clair" href={url('/ou-pecher/')}>Voir où pêcher</a></div>
+    </div>
+  </section>
+
+  <nav class="acces" aria-label="Accès rapides">
+    <ul class="cadre">{acces.map(([h, t, p]) => <li><a href={url(h)}><strong>{t}</strong><span>{p}</span></a></li>)}</ul>
+  </nav>
+
+  <section class="paysage">
+    <Image src={photo('riviere-gorges')} alt="Vasque d’eau claire au pied d’un gros bloc, dans une gorge boisée" widths={[640, 1000, 1500, 2048]} sizes="100vw" class="paysage__photo" />
+    <div class="cadre"><div class="paysage__carte">
+      <h2>Le débit de nos rivières</h2>
+      <p>Avant de partir, regardez le débit. La carte montre aussi les parcours, les réserves et les tailles légales.</p>
+      <Debits />
+      <a class="bouton" href={url('/milieux/etat-des-rivieres/')}>Toutes les stations</a>
+    </div></div>
+  </section>
+
+  {reglages.modules.frayeres && (
+    <section class="bande">
+      <div class="cadre duo">
+        <Figure src={photo('truite-adulte')} alt="Truite fario adulte près du fond, photographiée en Lozère" />
+        <div>
+          <h2>Aidez-nous à trouver les frayères</h2>
+          <p class="chapo">{frai ? 'Les truites se reproduisent en ce moment.' : 'Les truites se reproduisent de novembre à janvier.'} Depuis la berge, repérez leurs nids dans les graviers et signalez-les avec votre téléphone.</p>
+          <div class="boutons">
+            <a class="bouton bouton--accent" href={reglages.frayeresUrl} target="_blank" rel="noopener noreferrer">Signaler une frayère<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a class="bouton bouton--vide" href={url('/milieux/frayeres/')}>Apprendre à les reconnaître</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="bande bande--fond">
+    <div class="cadre">
+      <h2>Ce que nous faisons pour les rivières</h2>
+      <div class="grille">
+        {projets.map((p) => (
+          <article class="vignette">
+            <a href={url(`/actions/${p.id}/`)}>
+              {p.data.image && <Figure src={p.data.image} alt={p.data.imageAlt ?? ''} sizes="(min-width: 60rem) 25rem, 100vw" />}
+              <h3>{p.data.title}</h3>
+            </a>
+            <p>{p.data.description}</p>
+          </article>
+        ))}
+      </div>
+      <p><a href={url('/actions/')}>Toutes nos actions</a></p>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="cadre grille">
+      <div>
+        <h2 class="moyen">Apprendre à pêcher</h2>
+        <p>{agenda.ateliersJeunes.presentation}</p>
+        {agenda.ateliersJeunes.dates.length === 0 && <AFournir>dates 2027 de l’Atelier Pêche Nature</AFournir>}
+        <a class="bouton" href={url('/jeunes-et-ateliers/')}>Ateliers et inscription</a>
+      </div>
+      <div>
+        <h2 class="moyen">Actualités</h2>
+        <ul class="nouvelles">
+          {actualites.map((a) => (
+            <li><a href={url(`/actualites/${a.id}/`)}>{a.data.title}</a><time datetime={a.data.date.toISOString().slice(0, 10)}>{formatDate(a.data.date)}</time><p>{a.data.description}</p></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .accueil { position: relative; overflow: hidden; background: #120c07; color: #fff; }
+  .accueil :global(.accueil__photo) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .accueil__texte { padding-block: 1.75rem 2.5rem; }
+  .accueil h1 { margin-bottom: 0.75rem; max-width: 15ch; color: #fff; }
+  .accueil p { max-width: 30rem; margin: 0; font-size: 1.3125rem; line-height: 1.45; }
+  @media (min-width: 56rem) {
+    .accueil { display: grid; align-items: center; min-height: min(42rem, 78vh); }
+    .accueil :global(.accueil__photo) { position: absolute; inset: 0 0 0 auto; width: 78%; height: 100%; aspect-ratio: auto; object-position: 50% 45%; }
+    .accueil::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #120c07 22%, rgb(18 12 7 / 0.72) 40%, rgb(18 12 7 / 0) 62%); }
+    .accueil__texte { position: relative; z-index: 1; padding-block: 4rem; }
+  }
+
+  .acces { background: var(--principale); }
+  .acces ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); margin-block: 0; padding: 0; list-style: none; }
+  .acces a { display: block; height: 100%; padding: 1.4rem 1.5rem 1.5rem 0; color: #fff; text-decoration: none; }
+  .acces strong { display: block; font: 700 1.5rem/1.15 var(--titre); }
+  .acces span { font-size: 1.0625rem; }
+  .acces a:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
+  @media (max-width: 40rem) { .acces li + li { border-top: 1px solid rgb(255 255 255 / 0.3); } .acces a { padding-block: 1rem; } }
+
+  .paysage { position: relative; background: var(--fond); }
+  .paysage :global(.paysage__photo) { width: 100%; height: 18rem; object-fit: cover; object-position: 50% 62%; }
+  .paysage__carte { padding-block: 2rem 2.5rem; }
+  .paysage__carte h2 { font-size: var(--t2); }
+  @media (min-width: 56rem) {
+    .paysage :global(.paysage__photo) { position: absolute; inset: 0; height: 100%; object-position: 50% 58%; }
+    .paysage > .cadre { position: relative; display: flex; padding-block: 4.5rem; }
+    .paysage__carte { width: 28rem; padding: 2rem 2.25rem 2.25rem; background: #fff; border-radius: 0.25rem; }
+  }
+
+  .vignette a { color: inherit; text-decoration: none; }
+  .vignette h3 { margin: 1rem 0 0.35rem; }
+  .vignette a:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+  .moyen { font-size: var(--t2); }
+  .nouvelles { padding: 0; list-style: none; }
+  .nouvelles li { padding-block: 0.9rem; border-top: 1px solid var(--filet); }
+  .nouvelles a { font: 700 1.25rem/1.2 var(--titre); }
+  .nouvelles time { display: block; font-size: 1rem; color: var(--texte-doux); }
+  .nouvelles p { margin: 0.25rem 0 0; }
+</style>

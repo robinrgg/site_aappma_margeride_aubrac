@@ -1,0 +1,15 @@
+---
+nom: "Chevesne"
+latin: "Squalius cephalus"
+ordre: 6
+statut: "Présent dans les grands cours d’eau"
+taille: "30 à 50 cm"
+reproduction: "Avril à juin"
+resume: "Robuste et méfiant, il mange de tout. On le croise dans les parties basses et plus chaudes."
+image: ../../assets/especes/chevesne.jpg
+imageAlt: "Chevesne en aquarium"
+---
+
+Le chevesne, ou cabot, a un corps cylindrique, une large bouche et de grandes écailles bordées de sombre. Il se nourrit d’insectes, de fruits, de végétaux et de petits poissons.
+
+Il supporte des eaux plus chaudes que la truite. Son avancée vers l’amont peut signaler un réchauffement de la rivière.

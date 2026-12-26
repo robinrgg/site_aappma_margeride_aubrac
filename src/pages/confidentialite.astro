@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import AFournir from '../components/AFournir.astro';
+import { reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+---
+<Page titre="Données personnelles" chapo="Ce site ne dépose aucun cookie et ne mesure pas votre navigation.">
+  <div class="texte">
+    <h2 class="premier">Les formulaires</h2>
+    <p>Les informations que vous envoyez arrivent par e-mail à l’association, qui en est responsable. Elles ne sont pas enregistrées sur le site, ni vendues, ni transmises à d’autres, sauf si votre signalement doit l’être aux services de l’État ou à la fédération de pêche.</p>
+    <ul>
+      <li><strong>Contact :</strong> pour vous répondre. Conservé un an au plus.</li>
+      <li><strong>Signalement de pollution :</strong> pour intervenir et documenter les faits. Conservé le temps du dossier.</li>
+      <li><strong>Atelier Pêche Nature :</strong> pour organiser les séances. Conservé jusqu’à la fin de la saison. Le formulaire est réservé au responsable légal.</li>
+    </ul>
+    <p>Ces traitements reposent sur votre accord, que vous pouvez retirer à tout moment.</p>
+    <h2>La carte et les débits</h2>
+    <p>Pour les afficher, votre navigateur interroge directement les services publics de l’IGN (data.geopf.fr) et de Hub’Eau (hubeau.eaufrance.fr), qui reçoivent votre adresse IP.</p>
+    <h2>L’outil de recensement des frayères</h2>
+    <p>C’est un site distinct, qui a <a href={`${reglages.frayeresUrl}#donnees-personnelles`} target="_blank" rel="noopener noreferrer">ses propres règles<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander à voir, corriger ou effacer vos données par <a href={url('/contact/')}>la page Contact</a>. En cas de désaccord, vous pouvez saisir la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+    <AFournir>validation de ces durées de conservation par le bureau</AFournir>
+  </div>
+</Page>
+<style>.premier { margin-top: 0; }</style>

@@ -1,0 +1,21 @@
+---
+import Page from '../../layouts/Page.astro';
+import Formulaire from '../../components/Formulaire.astro';
+---
+<Page titre="Inscription à l’Atelier Pêche Nature" chapo="Ce formulaire est une demande : nous vous répondons pour confirmer la place et vous envoyer le dossier à signer." parent={{ href: '/jeunes-et-ateliers/', label: 'Jeunes et ateliers' }}>
+  <p class="encart">À remplir par un parent ou responsable légal. L’autorisation, l’attestation d’assurance et les informations de santé se donnent directement à l’association, pas sur ce site.</p>
+  <Formulaire type="apn" bouton="Envoyer la demande">
+    <div class="paire">
+      <p class="champ"><label for="nom">Nom du responsable légal</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required /></p>
+      <p class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="30" required /></p>
+    </div>
+    <p class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required /></p>
+    <div class="paire">
+      <p class="champ"><label for="enfant">Prénom de l’enfant</label><input id="enfant" name="enfant" maxlength="60" autocomplete="off" required /></p>
+      <p class="champ"><label for="age">Âge</label><input id="age" name="age" type="number" min="8" max="17" inputmode="numeric" required /></p>
+    </div>
+    <p class="champ"><label for="niveau">A-t-il déjà pêché ?</label><select id="niveau" name="niveau"><option>Jamais</option><option>Quelques fois</option><option>Régulièrement</option></select></p>
+    <p class="champ"><label for="message">Une question ? <span class="aide">(facultatif)</span></label><textarea id="message" name="message" maxlength="2000"></textarea></p>
+  </Formulaire>
+</Page>
+<style>.champ { margin: 0; }</style>

@@ -1,0 +1,24 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Figure from '../../../components/Figure.astro';
+import { especesDuTerritoire } from '../../../lib/territoire';
+import { url } from '../../../lib/url';
+const especes = await especesDuTerritoire();
+---
+<Page titre="Poissons et écrevisses" chapo="Les espèces que vous pouvez croiser dans nos rivières et nos lacs." parent={{ href: '/milieux/', label: 'Milieux aquatiques' }}>
+  <ul class="grille liste">
+    {especes.map((e) => (
+      <li><a href={url(`/milieux/especes/${e.id}/`)}>
+        <Figure src={e.data.image} alt={e.data.imageAlt} sizes="(min-width: 60rem) 25rem, 100vw" />
+        <h2>{e.data.nom}</h2></a>
+        <p>{e.data.resume}</p>
+      </li>
+    ))}
+  </ul>
+</Page>
+<style>
+  .liste { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  h2 { margin: 1rem 0 0.35rem; font-size: 1.625rem; }
+  a:hover h2 { text-decoration: underline; text-underline-offset: 0.15em; }
+</style>

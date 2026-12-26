@@ -1,0 +1,146 @@
+# Interface d'édition (Sveltia CMS). Chaque enregistrement crée une modification
+# dans GitHub, puis le site est vérifié et republié automatiquement.
+backend:
+  name: github
+  repo: robinrgg/site_aappma_margeride_aubrac
+  branch: main
+locale: fr
+site_url: https://www.aappma-margeride-aubrac.org
+media_folder: territoire/photos
+public_folder: /territoire/photos
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      transformations:
+        # Allège les photos et retire leurs données GPS avant l'envoi.
+        raster_image: { format: webp, quality: 85, width: 2048, height: 2048 }
+
+collections:
+  - name: actualites
+    label: Actualités
+    label_singular: actualité
+    folder: territoire/actualites
+    path: '{{slug}}/index'
+    slug: '{{year}}-{{month}}-{{slug}}'
+    media_folder: ''
+    public_folder: '.'
+    create: true
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    fields:
+      - { name: title, label: Titre, widget: string, pattern: ['^.{3,120}$', 'Entre 3 et 120 caractères'] }
+      - { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: description, label: Résumé, widget: text, hint: 'Une ou deux phrases, 300 caractères au plus', pattern: ['^[\s\S]{10,300}$', 'Entre 10 et 300 caractères'] }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: imageAlt, label: Description de la photo, widget: string, required: false, hint: 'Obligatoire s’il y a une photo : ce que l’on voit, en une phrase' }
+      - { name: draft, label: Brouillon (non publié), widget: boolean, default: false, required: false }
+      - { name: body, label: Texte, widget: markdown }
+
+  - name: projets
+    label: Nos actions
+    label_singular: action
+    folder: territoire/projets
+    path: '{{slug}}/index'
+    slug: '{{slug}}'
+    media_folder: ''
+    public_folder: '.'
+    create: true
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: type, label: Type, widget: select, options: [Suivi, Restauration, Sauvetage, Aménagement, Animation] }
+      - { name: periode, label: Période affichée, widget: string, hint: 'Exemple : Septembre 2027' }
+      - { name: ordre, label: Date de classement, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: lieu, label: Lieu, widget: string }
+      - { name: partenaires, label: Partenaires, widget: list, required: false }
+      - { name: description, label: Résumé, widget: text }
+      - { name: image, label: Photo principale, widget: image, required: false }
+      - { name: imageAlt, label: Description de la photo, widget: string, required: false }
+      - { name: avant, label: Photo avant, widget: image, required: false }
+      - { name: apres, label: Photo après, widget: image, required: false }
+      - { name: lien, label: Lien vers un outil, widget: string, required: false }
+      - { name: lienTexte, label: Texte du lien, widget: string, required: false }
+      - { name: draft, label: Brouillon (non publié), widget: boolean, default: false, required: false }
+      - { name: body, label: Texte, widget: markdown }
+
+  - name: infos
+    label: Infos pratiques
+    files:
+      - name: alerte
+        label: Bandeau en haut du site
+        file: territoire/donnees/alerte.json
+        fields:
+          - { name: active, label: Afficher le bandeau, widget: boolean }
+          - { name: niveau, label: Niveau, widget: select, options: [{ label: Information, value: info }, { label: Important, value: important }] }
+          - { name: texte, label: Texte, widget: text }
+          - { name: lien, label: Page liée, widget: string, required: false, hint: 'Exemple : /pecher/reglementation/' }
+          - { name: lienTexte, label: Texte du lien, widget: string, required: false }
+      - name: agenda
+        label: Ateliers et agenda
+        file: territoire/donnees/agenda.json
+        fields:
+          - name: ateliersJeunes
+            label: Atelier Pêche Nature
+            widget: object
+            fields:
+              - { name: presentation, label: Présentation, widget: text }
+              - { name: lieu, label: Lieu, widget: string }
+              - { name: places, label: Places, widget: number, value_type: int }
+              - { name: dates, label: Dates, widget: list, field: { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD } }
+          - name: montageMouches
+            label: Montage de mouches
+            widget: object
+            fields:
+              - { name: presentation, label: Présentation, widget: text }
+              - { name: lieu, label: Lieu, widget: string, required: false }
+              - { name: dates, label: Dates, widget: list, field: { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD } }
+          - name: evenements
+            label: Événements
+            widget: list
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { name: horaires, label: Horaires, widget: string, required: false }
+              - { name: lieu, label: Lieu, widget: string, required: false }
+      - name: tarifs
+        label: Tarifs des cartes
+        file: territoire/donnees/tarifs.json
+        fields:
+          - { name: annee, label: Année, widget: number, value_type: int }
+          - { name: message, label: Message, widget: text, required: false }
+          - name: cartes
+            label: Cartes
+            widget: list
+            fields:
+              - { name: nom, label: Carte, widget: string }
+              - { name: total, label: Prix, widget: string }
+              - { name: cotisation, label: Prix si CPMA déjà payée, widget: string }
+              - { name: pour, label: Pour qui, widget: string }
+          - { name: notes, label: Notes, widget: list, field: { name: note, label: Note, widget: text } }
+          - { name: source, label: Source, widget: string }
+      - name: depositaires
+        label: Points de vente
+        file: territoire/donnees/depositaires.json
+        fields:
+          - { name: verifie, label: Date de vérification, widget: datetime, time_format: false, format: YYYY-MM-DD }
+          - { name: message, label: Message, widget: string }
+          - name: depositaires
+            label: Points de vente
+            widget: list
+            fields:
+              - { name: commune, label: Commune, widget: string }
+              - { name: nom, label: Nom, widget: string }
+              - { name: adresse, label: Adresse, widget: string }
+              - { name: telephone, label: Téléphone, widget: string }
+              - { name: horaires, label: Horaires, widget: string, required: false }
+              - { name: lon, label: Longitude, widget: number, value_type: float }
+              - { name: lat, label: Latitude, widget: number, value_type: float }
+      - name: partenaires
+        label: Partenaires
+        file: territoire/donnees/partenaires.json
+        fields:
+          - name: partenaires
+            label: Partenaires
+            widget: list
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: url, label: Site, widget: string, required: false }

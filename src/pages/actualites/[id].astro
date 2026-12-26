@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import { formatDate } from '../../lib/date';
+export async function getStaticPaths() {
+  return (await getCollection('actualites', (a) => !a.data.draft)).map((a) => ({ params: { id: a.id }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+<Page titre={article.data.title} description={article.data.description} parent={{ href: '/actualites/', label: 'Actualités' }}>
+  <div class="texte">
+    <p class="note">{formatDate(article.data.date)}</p>
+    {article.data.image && <Figure src={article.data.image} alt={article.data.imageAlt ?? ''} eager />}
+    <div class="corps"><Content /></div>
+  </div>
+</Page>
+<style>.corps { margin-top: 1.25rem; }</style>

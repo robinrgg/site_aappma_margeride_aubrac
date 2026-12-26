@@ -1,0 +1,44 @@
+---
+// Carte interactive. "couches" : celles affichées à l'ouverture.
+import { CLASSES_IPR } from '../scripts/carte/couleurs';
+import { lieux } from '../lib/territoire';
+interface Props { couches: string[] }
+const { couches } = Astro.props;
+if (!Astro.csp) throw new Error('La politique de sécurité (CSP) doit être activée.');
+// Exceptions limitées aux pages avec carte : fonds IGN et données Hub'Eau.
+Astro.csp.insertDirective("img-src 'self' data: https://data.geopf.fr");
+Astro.csp.insertDirective("connect-src 'self' https://hubeau.eaufrance.fr");
+const tables = (lieux.tables as { lon?: number }[]).some((t) => t.lon);
+const coche = (c: string) => couches.includes(c);
+---
+<div class="carte-wrap">
+  <div id="carte" class="carte" tabindex="0" role="region" aria-label="Carte du territoire de pêche"></div>
+  <div class="legende">
+    <fieldset>
+      <legend class="visually-hidden">Informations affichées sur la carte</legend>
+      <p class="legende__groupe">Pêcher</p>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="sans-tuer" checked={coche('sans-tuer')} /><span><i class="trait trait--sans-tuer"></i>Parcours sans tuer</span></label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="reserves" checked={coche('reserves')} /><span><i class="trait trait--reserve"></i>Réserves (pêche interdite)</span></label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="tailles" checked={coche('tailles')} /><span>Tailles et règles</span></label>
+      <ul class="legende__classes">
+        <li><i class="trait trait--t25"></i>25 cm</li><li><i class="trait trait--t23"></i>23 cm</li>
+        <li><i class="trait trait--c2"></i>2e catégorie</li><li><i class="trait trait--marche"></i>Marche interdite</li>
+      </ul>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="depositaires" checked={coche('depositaires')} /><span><i class="pastille pastille--depositaire"></i>Points de vente</span></label>
+      {tables && <label class="legende__couche"><input type="checkbox" name="couche" value="tables" checked={coche('tables')} /><span>Tables de pique-nique</span></label>}
+      <p class="legende__groupe">État des rivières</p>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="debits" checked={coche('debits')} /><span><i class="pastille pastille--hydro"></i>Débits en direct</span></label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="poissons" checked={coche('poissons')} /><span>Inventaires de poissons</span></label>
+      <ul class="legende__classes">{CLASSES_IPR.map((c) => <li><i class={`pastille pastille--ipr-${c.code}`}></i>{c.libelle}</li>)}</ul>
+    </fieldset>
+    <p id="carte-etat" class="legende__etat" role="status">Chargement de la carte…</p>
+  </div>
+  <aside id="fiche" class="fiche-panneau" hidden aria-label="Détail de l’élément choisi">
+    <button id="fiche-fermer" class="fiche-panneau__fermer" type="button">Fermer</button>
+    <div id="fiche-contenu"></div>
+  </aside>
+  <noscript><p class="carte-noscript">La carte nécessite JavaScript. Les parcours et réserves sont listés dans les tableaux.</p></noscript>
+</div>
+<script>
+  import '../scripts/carte/main';
+</script>

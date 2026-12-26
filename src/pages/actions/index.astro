@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import AFournir from '../../components/AFournir.astro';
+import { url } from '../../lib/url';
+const projets = (await getCollection('projets', (p) => !p.data.draft)).sort((a, b) => +b.data.ordre - +a.data.ordre);
+---
+<Page titre="Nos actions" chapo="Suivre les poissons, réparer les ruisseaux, intervenir quand il le faut : ce que votre carte de pêche permet de faire.">
+  <div class="projets">
+    {projets.map((p) => (
+      <article>
+        {p.data.image && <Figure src={p.data.image} alt={p.data.imageAlt ?? ''} />}
+        <div>
+          <p class="note">{p.data.type}, {p.data.periode.charAt(0).toLowerCase() + p.data.periode.slice(1)}, {p.data.lieu}</p>
+          <h2><a href={url(`/actions/${p.id}/`)}>{p.data.title}</a></h2>
+          <p>{p.data.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <AFournir>autres projets à présenter, avec photos en grand format, résultats et partenaires</AFournir>
+</Page>
+<style>
+  article { display: grid; gap: 1rem 2.5rem; padding-block: var(--e3); border-top: 1px solid var(--filet); }
+  article:first-child { padding-top: 0; border: 0; }
+  @media (min-width: 48rem) { article { grid-template-columns: 22rem 1fr; align-items: center; } }
+  h2 { margin-bottom: 0.5rem; font-size: var(--t2); } h2 a { color: inherit; text-decoration: none; } h2 a:hover { text-decoration: underline; }
+  .note { margin-bottom: 0.25rem; }
+</style>

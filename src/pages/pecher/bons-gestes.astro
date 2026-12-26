@@ -1,0 +1,50 @@
+---
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import { photo } from '../../lib/territoire';
+import { url } from '../../lib/url';
+---
+<Page titre="Bons gestes" chapo="Quelques habitudes simples pour pêcher en sécurité, ménager les poissons et garder l’accès aux rivières." parent={{ href: '/pecher/', label: 'Pêcher' }}>
+  <div class="duo">
+    <div>
+      <h2>Avec les poissons</h2>
+      <ul>
+        <li>Écrasez l’ardillon : c’est obligatoire, et le poisson se décroche mieux.</li>
+        <li>Mouillez-vous les mains et gardez le poisson dans l’eau.</li>
+        <li>Quand l’eau dépasse 20 °C, laissez les truites tranquilles.</li>
+        <li>En hiver, ne marchez pas dans les graviers : les œufs s’y trouvent.</li>
+      </ul>
+    </div>
+    <Figure src={photo('prairie-nasbinals')} alt="Prairie de l’Aubrac près de Nasbinals" />
+  </div>
+  <div class="grille suite">
+    <section>
+      <h2>Avec les riverains</h2>
+      <ul>
+        <li>Refermez les clôtures et contournez les récoltes.</li>
+        <li>Garez-vous sans bloquer un chemin ou une entrée de pré.</li>
+        <li>Remportez vos déchets, surtout le fil de pêche.</li>
+      </ul>
+      <p>Nous pêchons souvent sur des terrains privés : l’accès dépend de la confiance des propriétaires.</p>
+    </section>
+    <section>
+      <h2>Avec la rivière</h2>
+      <ul>
+        <li>Nettoyez, désinfectez et séchez bottes et matériel entre deux rivières.</li>
+        <li>Ne déplacez jamais un poisson ou une écrevisse d’un cours d’eau à l’autre.</li>
+        <li>Laissez les pierres du lit en place : elles abritent larves et petits poissons.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Pour votre sécurité</h2>
+      <ul>
+        <li>Consultez la météo et les débits avant de partir.</li>
+        <li>Méfiez-vous des montées d’eau en aval des barrages.</li>
+        <li>Tenez la canne loin des lignes électriques : le courant peut passer sans contact.</li>
+        <li>Prévenez un proche de votre lieu de pêche.</li>
+      </ul>
+    </section>
+  </div>
+  <p class="encart">Poissons morts, eau colorée, odeur anormale ? <a href={url('/signaler-une-pollution/')}>Signalez-le tout de suite</a>.</p>
+</Page>
+<style>h2 { font-size: var(--t2); } .suite { margin-block: var(--e4); }</style>

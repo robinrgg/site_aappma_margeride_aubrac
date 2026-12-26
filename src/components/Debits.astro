@@ -1,0 +1,55 @@
+---
+// Débits du moment aux stations du territoire, demandés à Hub'Eau par le navigateur.
+import { readFileSync } from 'node:fs';
+const donnees = JSON.parse(readFileSync('public/data/carte/hydrometrie.json', 'utf8'));
+interface Props { max?: number }
+const { max = 3 } = Astro.props;
+if (!Astro.csp) throw new Error('La politique de sécurité (CSP) doit être activée.');
+Astro.csp.insertDirective("connect-src 'self' https://hubeau.eaufrance.fr");
+type Ligne = [string, number, number, string, string | null, string | null, number | null];
+// Une station par cours d'eau, les plus grandes rivières d'abord.
+const vues = new Set<string>();
+const stations = (donnees.stations as unknown as Ligne[])
+  .filter((s) => s[4] && s[6]).sort((a, b) => b[6]! - a[6]!)
+  .filter((s) => !vues.has(s[4]!) && vues.add(s[4]!)).slice(0, max);
+const lieu = (nom: string) => nom.replace(/^.*? (à|au) /, '$1 ').replace(/ \[.*| - .*/, '');
+---
+<dl class="debits" id="debits">
+  {stations.map((s) => <div data-station={s[0]}><dt>{s[4]} <span>{lieu(s[3])}</span></dt><dd>…</dd></div>)}
+</dl>
+<p class="note" id="debits-note">Débits en m³/s. Source : Hub’Eau, données brutes.</p>
+<script>
+  const liste = document.getElementById('debits');
+  const note = document.getElementById('debits-note');
+  const nombre = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 3 });
+  const heure = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
+  if (liste && note) {
+    const lignes = [...liste.querySelectorAll<HTMLElement>('[data-station]')];
+    Promise.all(lignes.map(async (ligne) => {
+      const dd = ligne.querySelector('dd')!;
+      try {
+        const p = new URLSearchParams({ code_entite: ligne.dataset.station!, grandeur_hydro: 'Q', size: '1', sort: 'desc' });
+        const r = await fetch(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?${p}`, { signal: AbortSignal.timeout(20_000) });
+        const m = (await r.json()).data?.[0];
+        if (m?.resultat_obs == null) throw new Error('vide');
+        dd.textContent = `${nombre.format(m.resultat_obs / 1000)} m³/s`;
+        return new Date(m.date_obs);
+      } catch {
+        dd.textContent = 'indisponible';
+        return null;
+      }
+    })).then((dates) => {
+      const connues = dates.filter((d): d is Date => d !== null);
+      note.textContent = connues.length
+        ? `Mesures du ${heure.format(new Date(Math.min(...connues.map(Number))))} ou plus récentes. Source : Hub’Eau, données brutes.`
+        : 'Le service Hub’Eau ne répond pas pour le moment.';
+    });
+  }
+</script>
+<style>
+  .debits { margin-bottom: 0.75rem; }
+  .debits div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--filet); }
+  .debits dt { font-weight: 600; }
+  .debits dt span { font-weight: 400; color: var(--texte-doux); }
+  .debits dd { margin: 0; font: 700 1.5rem/1 var(--titre); color: var(--eau); white-space: nowrap; }
+</style>

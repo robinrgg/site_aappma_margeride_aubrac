@@ -1,0 +1,32 @@
+{
+  "_lisez-moi": "Limites relevées dans l'arrêté préfectoral DDT-SEB-2025-351-0002 (pêche 2026). Après modification : npm run data:troncons. Tracés indicatifs, à remplacer par les relevés de terrain.",
+  "troncons": [
+    { "id": "st-bedaule-fournels", "type": "sans-tuer", "cours": "la Bédaule", "amont": [3.1175, 44.8176], "longueur": 400 },
+    { "id": "st-bes-chaldette", "type": "sans-tuer", "cours": "le Bès", "aval": [3.0437, 44.772], "longueur": 800 },
+    { "id": "st-bes-gournier", "type": "sans-tuer", "cours": "le Bès", "amont": [3.03518, 44.694131], "longueur": 920 },
+    { "id": "st-rimeize-lile", "type": "sans-tuer", "cours": "la Rimeize", "amont": [3.266094, 44.757527], "decalage": -750, "longueur": 1500 },
+    { "id": "st-truyere-saint-leger", "type": "sans-tuer", "cours": "la Truyère", "aval": { "confluence": "Ruisseau de Chambaron" }, "longueur": 500 },
+    { "id": "st-truyere-malzieu", "type": "sans-tuer", "cours": "la Truyère", "amont": [3.349875, 44.839354], "decalage": 300, "longueur": 2200 },
+    { "id": "st-nasbinals", "type": "sans-tuer", "cours": "Ruisseau de Nasbinals", "amont": [3.0475, 44.6633], "decalage": -300, "longueur": 600 },
+
+    { "id": "r-rouanel", "type": "reserve", "cours": "le Rouanel", "amont": [3.083535, 44.824974], "decalage": -100, "longueur": 280 },
+    { "id": "r-bernadel", "type": "reserve", "cours": "le Bernadel", "aval": { "confluence": "la Bédaule" }, "longueur": 280 },
+    { "id": "r-bes-saint-juery", "type": "reserve", "cours": "le Bès", "amont": { "confluence": "le Rouanel" }, "longueur": 450 },
+    { "id": "r-chantagnes-aval", "type": "reserve", "cours": "las Chantagnes", "aval": { "confluence": "le Bès" }, "longueur": 800 },
+    { "id": "r-rimeize-chambon", "type": "reserve", "cours": "la Rimeize", "amont": [3.336339, 44.771988], "decalage": -300, "longueur": 800 },
+    { "id": "r-pleches", "type": "reserve", "cours": "Ruisseau le Gambaïse", "amont": [3.070067, 44.62329], "longueur": 500 },
+    { "id": "r-truyere-serverette", "type": "reserve", "cours": "la Truyère", "amont": [3.389189, 44.700851], "longueur": 350 },
+    { "id": "r-galastre-moulinas", "type": "reserve", "cours": "Ruisseau de Galastre", "amont": { "confluence": "Ruisseau de Moulinas" }, "longueur": 900 },
+    { "id": "r-galastre-aval", "type": "reserve", "cours": "Ruisseau de Galastre", "aval": { "confluence": "la Truyère" }, "longueur": 750 },
+    { "id": "r-rimeize-malbouzon", "type": "reserve", "cours": "la Rimeize", "aval": [3.143261, 44.702517], "longueur": 950 },
+    { "id": "r-place-naltes", "type": "reserve", "cours": "Ruisseau de Place Naltes", "amont": { "source": true }, "longueur": 3000 },
+
+    { "id": "t-truyere-25", "type": "taille", "taille": 25, "cours": "la Truyère", "nom": "La Truyère, en aval de la Rimeize", "amont": { "confluence": "la Rimeize" }, "aval": [3.249459, 44.938746] },
+    { "id": "t-truyere-23", "type": "taille", "taille": 23, "cours": "la Truyère", "nom": "La Truyère, du Rieutortet à la Rimeize", "amont": { "confluence": "le Rieutortet" }, "aval": { "confluence": "la Rimeize" } },
+    { "id": "t-rimeize-23", "type": "taille", "taille": 23, "cours": "la Rimeize", "nom": "La Rimeize, en aval du pont du Chambon", "amont": [3.249949, 44.749813], "aval": { "confluence": "la Truyère" } },
+    { "id": "t-chapouillet-23", "type": "taille", "taille": 23, "cours": "le Chapouillet", "nom": "Le Chapouillet, en aval de l’A75", "amont": [3.2936, 44.792025], "aval": { "confluence": "la Rimeize" } },
+    { "id": "t-bes-23", "type": "taille", "taille": 23, "cours": "le Bès", "nom": "Le Bès, en aval du pont de Marchastel", "amont": [3.089963, 44.655092], "aval": [3.1052, 44.869] },
+    { "id": "c2-bes", "type": "categorie-2", "taille": 23, "cours": "le Bès", "nom": "Le Bès, en aval de l’usine du Vergne", "amont": [3.1052, 44.869], "aval": [3.12799, 44.903444] },
+    { "id": "m-rimeize", "type": "marche-interdite", "cours": "la Rimeize", "nom": "La Rimeize, entre deux ponts", "amont": [3.163437, 44.702927], "aval": [3.226352, 44.728055] }
+  ]
+}

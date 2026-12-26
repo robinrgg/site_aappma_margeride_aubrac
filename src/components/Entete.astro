@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { alerte, logo, navigation, reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+const ici = Astro.url.pathname;
+---
+{alerte.active && (
+  <div class:list={['alerte', `alerte--${alerte.niveau}`]}>
+    <p class="cadre">{alerte.texte} {alerte.lien && <a href={url(alerte.lien)}>{alerte.lienTexte}</a>}</p>
+  </div>
+)}
+<header class="entete">
+  <div class="cadre entete__haut">
+    <a class="marque" href={url('/')} aria-label={`${reglages.nom}, accueil`}>
+      {logo ? <Image src={logo} alt="" height={72} class="marque__logo" loading="eager" /> : (
+        <>
+          {reglages.brouillon && <span class="marque__vide" aria-hidden="true">Logo</span>}
+          <span class="marque__nom"><strong>{reglages.nomCourt}</strong><span>Association de pêche agréée</span></span>
+        </>
+      )}
+    </a>
+    <a class="pollution" href={url('/signaler-une-pollution/')}>Signaler une pollution</a>
+    <a class="bouton bouton--accent" href={url('/pecher/carte-de-peche/')}>Prendre ma carte</a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav id="menu" class="menu" aria-label="Menu principal">
+    <ul class="cadre">
+      {navigation.map((n) => <li><a href={url(n.href)} aria-current={ici.startsWith(url(n.href)) ? 'page' : undefined}>{n.label}</a></li>)}
+      <li class="menu__mobile"><a href={url('/signaler-une-pollution/')}>Signaler une pollution</a></li>
+    </ul>
+  </nav>
+</header>
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('.menu-bouton');
+  const menu = document.getElementById('menu');
+  if (bouton && menu) {
+    document.documentElement.classList.add('js');
+    bouton.addEventListener('click', () => {
+      const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+      bouton.setAttribute('aria-expanded', String(!ouvert));
+      menu.classList.toggle('est-ouvert', !ouvert);
+    });
+  }
+</script>
+<style>
+  .alerte { background: var(--principale); color: #fff; font-size: 1.0625rem; }
+  .alerte--important { background: var(--accent); }
+  .alerte p { margin-block: 0; padding-block: 0.5rem; }
+  .alerte a { color: #fff; font-weight: 700; }
+  .entete { background: #fff; border-bottom: 1px solid var(--filet); }
+  .entete__haut { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-block: 0.75rem; }
+  .marque { display: flex; align-items: center; gap: 0.9rem; margin-right: auto; color: var(--principale); text-decoration: none; }
+  .marque__logo { height: 4.5rem; width: auto; }
+  .marque__vide { display: grid; place-items: center; flex: none; width: 3.75rem; height: 3.75rem; border: 2px dashed #9a6a00; background: #fff6d6; color: #4d3500; font-size: 1rem; font-weight: 600; }
+  .marque__nom { display: grid; line-height: 1.2; }
+  .marque__nom strong { font: 700 clamp(1.375rem, 1rem + 1.6vw, 1.75rem) / 1.05 var(--titre); }
+  .marque__nom span { font-size: 1rem; color: var(--texte-doux); }
+  .pollution { font-weight: 600; color: var(--texte); line-height: 3rem; }
+  .menu ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-block: 0; padding: 0; list-style: none; }
+  .menu a { display: block; padding: 0.6rem 0 0.7rem; border-bottom: 3px solid transparent; color: var(--texte); font-weight: 600; text-decoration: none; }
+  .menu a:hover, .menu a[aria-current] { border-color: var(--accent); }
+  .menu__mobile, .menu-bouton { display: none; }
+  @media (max-width: 62rem) {
+    .pollution { display: none; }
+    :global(.js) .menu-bouton { display: block; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--principale); border-radius: 0.25rem; background: #fff; color: var(--principale); font: 700 1.0625rem var(--corps); cursor: pointer; }
+    :global(.js) .menu:not(.est-ouvert) { display: none; }
+    .menu ul { display: block; padding-bottom: 0.75rem; }
+    .menu li { border-top: 1px solid var(--filet); }
+    .menu a { padding: 0.75rem 0; border: 0; }
+    .menu a[aria-current] { color: var(--accent); }
+    .menu__mobile { display: block; }
+  }
+  @media (max-width: 30rem) { .marque { flex-basis: 100%; } .entete__haut .bouton { flex: 1; } }
+</style>

@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+import Formulaire from '../components/Formulaire.astro';
+import { lienTel, reglages } from '../lib/territoire';
+const f = reglages.federation;
+---
+<Page titre="Signaler une pollution" chapo="Eau colorée, odeur forte, mousse, poissons morts : chaque minute compte. Appelez d’abord, écrivez ensuite.">
+  <div class="colonnes">
+    <section>
+      <h2>1. Appelez</h2>
+      <ul class="numeros">
+        <li><a href={lienTel(f.telephonePollution)}>{f.telephonePollution}</a> {f.nom}, portable</li>
+        <li><a href={lienTel(f.telephone)}>{f.telephone}</a> {f.nom}, bureau, en semaine</li>
+        <li><a href="tel:17">17</a> Gendarmerie, si personne ne répond</li>
+        <li><a href="tel:112">112</a> Danger pour des personnes</li>
+      </ul>
+      <h2>2. Notez et photographiez</h2>
+      <ul>
+        <li>Le lieu exact et l’heure.</li>
+        <li>L’aspect de l’eau, l’odeur, les poissons touchés.</li>
+        <li>L’endroit où la pollution commence, si vous le voyez.</li>
+      </ul>
+      <p>Ne touchez pas l’eau ni les poissons, et n’entrez pas sur une propriété privée.</p>
+    </section>
+    <section>
+      <h2>3. Prévenez l’association</h2>
+      <Formulaire type="pollution" bouton="Envoyer le signalement" fichiers>
+        <p class="champ"><label for="lieu">Lieu <span class="aide">(rivière, commune, pont ou lieu-dit)</span></label><input id="lieu" name="lieu" maxlength="200" required /></p>
+        <div class="paire">
+          <p class="champ"><label for="date">Date et heure</label><input id="date" name="date" type="datetime-local" required /></p>
+          <p class="champ"><label for="gps">Position GPS <span class="aide">(facultatif)</span></label><input id="gps" name="gps" maxlength="60" placeholder="44.8017, 3.2747" /></p>
+        </div>
+        <p class="champ"><label for="message">Ce que vous avez vu</label><textarea id="message" name="message" maxlength="4000" required></textarea></p>
+        <p class="champ"><label for="photos">Photos <span class="aide">(3 au plus, JPEG ou PNG, 5 Mo chacune)</span></label><input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png" multiple /></p>
+        <div class="paire">
+          <p class="champ"><label for="nom">Votre nom <span class="aide">(facultatif)</span></label><input id="nom" name="nom" autocomplete="name" maxlength="100" /></p>
+          <p class="champ"><label for="telephone">Votre téléphone <span class="aide">(facultatif)</span></label><input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="30" /></p>
+        </div>
+        <p class="champ"><label for="email">Votre e-mail <span class="aide">(facultatif)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" /></p>
+      </Formulaire>
+    </section>
+  </div>
+</Page>
+<style>
+  .colonnes { display: grid; gap: var(--e4) 4rem; }
+  @media (min-width: 60rem) { .colonnes { grid-template-columns: 24rem 1fr; } }
+  h2 { font-size: var(--t2); } .champ { margin: 0; }
+  .numeros { padding: 0; list-style: none; } .numeros li { padding-block: 0.6rem; border-top: 1px solid var(--filet); }
+  .numeros a { display: block; font: 700 1.75rem/1.15 var(--titre); color: var(--accent); }
+</style>

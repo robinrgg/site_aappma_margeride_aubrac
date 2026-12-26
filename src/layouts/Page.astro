@@ -1,0 +1,24 @@
+---
+// Page intérieure : fil d'Ariane, titre, chapô, puis contenu.
+import Base from './Base.astro';
+import { url } from '../lib/url';
+interface Props { titre: string; description?: string; chapo?: string; parent?: { href: string; label: string }; large?: boolean }
+const { titre, description, chapo, parent, large } = Astro.props;
+---
+<Base titre={titre} description={description ?? chapo}>
+  <div class="tete">
+    <div class="cadre">
+      {parent && <p class="ariane"><a href={url(parent.href)}>{parent.label}</a></p>}
+      <h1>{titre}</h1>
+      {chapo && <p class="chapo">{chapo}</p>}
+    </div>
+  </div>
+  {large ? <slot /> : <div class="cadre page"><slot /></div>}
+</Base>
+<style>
+  .tete { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); background: var(--fond); }
+  .tete h1 { margin-bottom: 0.5rem; font-size: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem); }
+  .tete .chapo { margin: 0; }
+  .ariane { margin-bottom: 0.25rem; font-weight: 600; }
+  .page { padding-block: var(--e4) var(--e5); }
+</style>

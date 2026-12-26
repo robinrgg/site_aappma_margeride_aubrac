@@ -1,0 +1,51 @@
+# Réglages du serveur (PlanetHoster, LiteSpeed/Apache).
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Une seule adresse : https et www (sauf sous-domaine de test)
+RewriteCond %{HTTP_HOST} ^aappma-margeride-aubrac\.org$ [NC]
+RewriteRule ^ https://www.aappma-margeride-aubrac.org%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Adresses de l'ancien site (Joomla), pour garder les liens et le référencement
+RewriteRule ^index\.php/lassociation(/.*)?$ /association/ [L,R=301]
+RewriteRule ^index\.php/informations/depositaires.*$ /pecher/depositaires/ [L,R=301]
+RewriteRule ^index\.php/informations/tarif.*$ /pecher/carte-de-peche/ [L,R=301]
+RewriteRule ^index\.php/informations/charte.*$ /pecher/bons-gestes/ [L,R=301]
+RewriteRule ^index\.php/informations/hebergements.*$ /pecher/hebergements/ [L,R=301]
+RewriteRule ^index\.php/informations/montage.*$ /jeunes-et-ateliers/ [L,R=301]
+RewriteRule ^index\.php/informations/gardes.*$ /association/ [L,R=301]
+RewriteRule ^index\.php/informations/(territoire|reserves|parcours).*$ /ou-pecher/ [L,R=301]
+RewriteRule ^index\.php/informations.*$ /pecher/ [L,R=301]
+RewriteRule ^index\.php/reglementation.*$ /pecher/reglementation/ [L,R=301]
+RewriteRule ^index\.php/actualite/peche-de-sauvetage.*$ /actions/saint-juery-2022/ [L,R=301]
+RewriteRule ^index\.php/actualite.*$ /actualites/ [L,R=301]
+RewriteRule ^index\.php/actions/renaturation-du-galastre.*$ /actions/galastre-2013/ [L,R=301]
+RewriteRule ^index\.php/actions/desensablement.*$ /actions/galastre-2018/ [L,R=301]
+RewriteRule ^index\.php/actions/les-frayeres.*$ /milieux/frayeres/ [L,R=301]
+RewriteRule ^index\.php/actions/.+$ /milieux/comprendre-la-riviere/ [L,R=301]
+RewriteRule ^index\.php/actions/?$ /actions/ [L,R=301]
+RewriteRule ^index\.php/les-poissons/la-truite.*$ /milieux/especes/truite-fario/ [L,R=301]
+RewriteRule ^index\.php/les-poissons/lombre.*$ /milieux/especes/ [L,R=301]
+RewriteRule ^index\.php/les-poissons/le-(chevesne|vairon|goujon|spirlin)$ /milieux/especes/$1/ [L,R=301]
+RewriteRule ^index\.php/les-poissons.*$ /milieux/especes/ [L,R=301]
+RewriteRule ^index\.php/atelier.*$ /jeunes-et-ateliers/ [L,R=301]
+RewriteRule ^index\.php/contact.*$ /contact/ [L,R=301]
+RewriteRule ^index\.php(/.*)?$ / [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always unset X-Powered-By
+  # Activer une fois le HTTPS confirmé sur le domaine :
+  # Header always set Strict-Transport-Security "max-age=31536000"
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

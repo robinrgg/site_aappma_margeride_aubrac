@@ -1,0 +1,10 @@
+---
+import Page from '../../layouts/Page.astro';
+import { hebergements, lienTel } from '../../lib/territoire';
+---
+<Page titre="Hébergements" chapo="Quelques adresses près des rivières. Contactez directement les établissements pour réserver." parent={{ href: '/pecher/', label: 'Pêcher' }}>
+  <table class="tableau">
+    <thead><tr><th scope="col">Établissement</th><th scope="col">Commune</th><th scope="col">Téléphone</th><th scope="col">Site</th></tr></thead>
+    <tbody>{hebergements.hebergements.map((h) => <tr><th scope="row" data-l="Établissement">{h.nom}</th><td data-l="Commune">{h.commune}</td><td class="num" data-l="Téléphone"><a href={lienTel(h.telephone)}>{h.telephone}</a></td><td data-l={h.url ? 'Site' : undefined}>{h.url && <a href={h.url} target="_blank" rel="noopener noreferrer">{new URL(h.url).hostname.replace('www.', '')}<span class="visually-hidden"> (nouvel onglet)</span></a>}</td></tr>)}</tbody>
+  </table>
+</Page>

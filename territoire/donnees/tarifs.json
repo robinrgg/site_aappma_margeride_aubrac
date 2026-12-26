@@ -1,0 +1,17 @@
+{
+  "annee": 2026,
+  "message": "Tarifs 2026 de la fédération de la Lozère. Les tarifs 2027 seront affichés ici en janvier ; les cartes 2027 sont déjà en vente en ligne.",
+  "cartes": [
+    { "nom": "Personne majeure", "total": "92 €", "cotisation": "50,20 €", "pour": "Toute la saison, toutes les techniques autorisées." },
+    { "nom": "Découverte femme", "total": "42 €", "cotisation": "22,40 €", "pour": "Toute la saison, toutes les techniques autorisées." },
+    { "nom": "Personne mineure", "total": "21 €", "cotisation": "14,60 €", "pour": "Moins de 18 ans au 1er janvier 2026." },
+    { "nom": "Découverte moins de 12 ans", "total": "8 €", "cotisation": "7 €", "pour": "Moins de 12 ans au 1er janvier 2026." },
+    { "nom": "Hebdomadaire", "total": "36,50 €", "cotisation": "22,10 €", "pour": "Sept jours consécutifs." },
+    { "nom": "Journalière", "total": "15 €", "cotisation": "9,80 €", "pour": "Une journée, dans tout le département." }
+  ],
+  "notes": [
+    "Vous avez déjà une carte d’un autre département, avec la cotisation nationale (CPMA) payée : seule la cotisation Lozère reste due.",
+    "Option Ardèche-Lozère : 30 € de plus sur la carte majeure pour pêcher dans les deux départements."
+  ],
+  "source": "https://www.lozerepeche.com/pecher-en-lozere/tarifs-cartes-de-peche/"
+}

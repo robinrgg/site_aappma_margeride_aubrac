@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import tous from '../data/credits.json';
+import { reglages } from '../lib/territoire';
+// Une photo d'espèce n'est créditée que si sa fiche est publiée.
+const credits = (tous as { fichier: string; espece?: string; auteur: string; lieu: string; licence: string; source: string }[]).filter((c) => !c.espece || reglages.especes.includes(c.espece));
+---
+<Page titre="Crédits photos" chapo="Merci aux photographes qui partagent leurs images. Elles ont été recadrées et allégées pour ce site.">
+  <table class="tableau">
+    <thead><tr><th scope="col">Photo</th><th scope="col">Auteur</th><th scope="col">Lieu</th><th scope="col">Licence</th></tr></thead>
+    <tbody>{credits.map((c) => <tr><th scope="row" data-l="Photo">{c.fichier}</th><td data-l="Auteur">{c.auteur}</td><td data-l={c.lieu ? 'Lieu' : undefined}>{c.lieu}</td><td data-l="Licence">{c.source ? <a href={c.source} target="_blank" rel="noopener noreferrer">{c.licence}, iNaturalist<span class="visually-hidden"> (nouvel onglet)</span></a> : c.licence}</td></tr>)}</tbody>
+  </table>
+  <p class="note bas">CC BY : <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">licence Creative Commons Attribution<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+</Page>
+<style>.bas { margin-top: var(--e3); }</style>
