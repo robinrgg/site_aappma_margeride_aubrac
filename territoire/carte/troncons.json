@@ -10,9 +10,9 @@
     { "id": "st-nasbinals", "type": "no-kill", "cours": "Ruisseau de Nasbinals", "aval": [3.049793, 44.663521], "longueur": 600 },
 
     { "id": "r-rouanel", "type": "reserve", "cours": "le Rouanel", "amont": [3.083535, 44.824974], "decalage": -100, "aval": [3.085336, 44.825818], "longueur": 280, "verifie": "2026-12" },
-    { "id": "r-bernadel", "type": "reserve", "cours": "le Bernadel", "amont": [3.124514, 44.818202], "aval": { "confluence": "la Bédaule" }, "longueur": 280 },
+    { "id": "r-bernadel", "type": "reserve", "cours": "le Bernadel", "amont": [3.124514, 44.818202], "aval": { "confluence": "la Bédaule" }, "longueur": 280, "verifie": "2026-12" },
     { "id": "r-bes-saint-juery", "type": "reserve", "cours": "le Bès", "amont": { "confluence": "le Rouanel" }, "longueur": 450, "verifie": "2026-12" },
-    { "id": "r-chantagnes-aval", "type": "reserve", "cours": "las Chantagnes", "aval": { "confluence": "le Bès" }, "longueur": 800 },
+    { "id": "r-chantagnes-aval", "type": "reserve", "cours": "las Chantagnes", "aval": { "confluence": "le Bès" }, "longueur": 800, "verifie": "2026-12" },
     { "id": "r-rimeize-chambon", "type": "reserve", "cours": "la Rimeize", "amont": [3.336339, 44.771988], "decalage": -300, "longueur": 800, "verifie": "2026-12" },
     { "id": "r-pleches", "type": "reserve", "cours": "Ruisseau le Gambaïse", "amont": [3.070067, 44.62329], "longueur": 500 },
     { "id": "r-truyere-serverette", "type": "reserve", "cours": "la Truyère", "amont": [3.388416, 44.702573], "longueur": 350, "verifie": "2026-12" },
