@@ -12,7 +12,7 @@
   ],
   "reserves": [
     { "id": "r-truyere-serverette", "cours": "La Truyère", "commune": "Serverette", "longueur": 350, "amont": "Passerelle du camping", "aval": "Digue de l’ancienne poste" },
-    { "id": "", "cours": "La Truyère", "commune": "Le Malzieu-Ville", "longueur": 100, "amont": "Barrage de la fabrique", "aval": "Sortie du canal de fuite" },
+    { "id": "r-truyere-fabrique", "cours": "La Truyère", "commune": "Le Malzieu-Ville", "longueur": 100, "amont": "Barrage de la fabrique", "aval": "Sortie du canal de fuite" },
     { "id": "r-galastre-moulinas", "cours": "Le Galastre", "commune": "Le Malzieu-Forain", "longueur": 900, "amont": "Confluence avec le ruisseau de Moulinas", "aval": "300 m en amont de Couffours-Méjols" },
     { "id": "r-galastre-aval", "cours": "Le Galastre", "commune": "Le Malzieu-Ville", "longueur": 750, "amont": "Pont de Boutou", "aval": "Confluence avec la Truyère" },
     { "id": "r-rimeize-malbouzon", "cours": "La Rimeize", "commune": "Malbouzon", "longueur": 950, "amont": "950 m en amont du pont", "aval": "Pont de la D987" },

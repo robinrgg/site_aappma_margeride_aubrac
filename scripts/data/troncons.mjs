@@ -15,7 +15,7 @@
 //
 // Usage : npm run data:troncons
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { chemin, confluence, distance, graphe, plusProche, avancer } from './reseau.mjs';
+import { chemin, confluence, distance, graphe, inserer, plusProche, avancer } from './reseau.mjs';
 
 const WFS = 'https://data.geopf.fr/wfs/ows';
 const territoire = JSON.parse(await readFile('territoire/carte/territoire.geojson', 'utf8'));
@@ -57,7 +57,13 @@ for (const f of features) {
 const reseaux = new Map();
 function reseau(nom) {
   if (!lignes.has(nom)) throw new Error(`Cours d'eau introuvable dans la BD TOPO : « ${nom} »`);
-  if (!reseaux.has(nom)) reseaux.set(nom, graphe(lignes.get(nom).traits, lignes.get(nom).poids));
+  if (!reseaux.has(nom)) {
+    const { traits, poids } = lignes.get(nom);
+    for (const t of troncons.filter((x) => x.cours === nom)) {
+      for (const l of [t.amont, t.aval]) if (Array.isArray(l)) inserer(traits, l);
+    }
+    reseaux.set(nom, graphe(traits, poids));
+  }
   return reseaux.get(nom);
 }
 

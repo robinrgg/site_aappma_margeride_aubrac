@@ -15,9 +15,10 @@
     { "id": "r-chantagnes-aval", "type": "reserve", "cours": "las Chantagnes", "aval": { "confluence": "le Bès" }, "longueur": 800 },
     { "id": "r-rimeize-chambon", "type": "reserve", "cours": "la Rimeize", "amont": [3.336339, 44.771988], "decalage": -300, "longueur": 800 },
     { "id": "r-pleches", "type": "reserve", "cours": "Ruisseau le Gambaïse", "amont": [3.070067, 44.62329], "longueur": 500 },
-    { "id": "r-truyere-serverette", "type": "reserve", "cours": "la Truyère", "amont": [3.389189, 44.700851], "longueur": 350 },
+    { "id": "r-truyere-serverette", "type": "reserve", "cours": "la Truyère", "amont": [3.388416, 44.702573], "longueur": 350, "verifie": "2026-12" },
+    { "id": "r-truyere-fabrique", "type": "reserve", "cours": "la Truyère", "amont": [3.325683, 44.854974], "aval": [3.324991, 44.856093], "longueur": 100, "verifie": "2026-12" },
     { "id": "r-galastre-moulinas", "type": "reserve", "cours": "Ruisseau de Galastre", "amont": { "confluence": "Ruisseau de Moulinas" }, "longueur": 900 },
-    { "id": "r-galastre-aval", "type": "reserve", "cours": "Ruisseau de Galastre", "aval": { "confluence": "la Truyère" }, "longueur": 750 },
+    { "id": "r-galastre-aval", "type": "reserve", "cours": "Ruisseau de Galastre", "amont": [3.333212, 44.858865], "aval": { "confluence": "la Truyère" }, "longueur": 750 },
     { "id": "r-rimeize-malbouzon", "type": "reserve", "cours": "la Rimeize", "aval": [3.143261, 44.702517], "longueur": 950 },
     { "id": "r-place-naltes", "type": "reserve", "cours": "Ruisseau de Place Naltes", "amont": { "source": true }, "longueur": 3000 },
 
