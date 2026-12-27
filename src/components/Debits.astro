@@ -48,8 +48,8 @@ const lieu = (nom: string) => nom.replace(/^.*? (à|au) /, '$1 ').replace(/ \[.*
 </script>
 <style>
   .debits { margin-bottom: 0.75rem; }
-  .debits div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--filet); }
-  .debits dt { font-weight: 600; }
+  .debits div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--filet); }
+  .debits dt { font-size: 1.1875rem; font-weight: 500; }
   .debits dt span { font-weight: 400; color: var(--texte-doux); }
-  .debits dd { margin: 0; font: 700 1.5rem/1 var(--titre); color: var(--eau); white-space: nowrap; }
+  .debits dd { margin: 0; font: 400 clamp(2.25rem, 4.4vw, 3.75rem) / 1 var(--titre); white-space: nowrap; }
 </style>

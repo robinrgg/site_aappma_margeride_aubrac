@@ -9,10 +9,10 @@
   "rivieresPrincipales": ["La Truyère", "Le Bès", "La Rimeize"],
   "brouillon": true,
   "couleurs": {
-    "principale": "#1f3b2d",
-    "eau": "#1d6072",
-    "accent": "#a04a12",
-    "fond": "#efebe2"
+    "fond": "#07120f",
+    "panneau": "#12261f",
+    "accent": "#ff6a4a",
+    "eau": "#8fd3dc"
   },
   "emails": {
     "general": "",

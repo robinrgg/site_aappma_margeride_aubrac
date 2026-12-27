@@ -5,9 +5,9 @@ import { url } from '../../lib/url';
 ---
 <Page titre="Réglementation" chapo={`L’essentiel des règles ${r.annee} sur notre territoire. En cas de doute, l’arrêté préfectoral fait foi.`} parent={{ href: '/pecher/', label: 'Pêcher' }}>
   {r.message && <p class="encart encart--important">{r.message}</p>}
-  <div class="boutons haut">
+  <div class="boutons debut">
     <a class="bouton" href={url(r.document)}>{r.documentTitre}</a>
-    <a class="bouton bouton--vide" href={url('/pecher/ou-pecher/')}>Voir les règles sur la carte</a>
+    <a class="bouton" href={url('/pecher/ou-pecher/')}>Voir les règles sur la carte</a>
   </div>
 
   <h2>Dates d’ouverture {r.annee}</h2>
@@ -33,11 +33,11 @@ import { url } from '../../lib/url';
 </Page>
 <style>
   h2 { margin-top: var(--e4); font-size: var(--t2); }
-  .haut { margin-top: 0; }
+  .debut { margin-top: 0; }
   .sous { margin-top: 0.75rem; }
   .tailles { margin: 0; }
-  .tailles div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--filet); }
-  .tailles dt { font: 700 2.25rem/1 var(--titre); color: var(--accent); }
+  .tailles div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--filet); }
+  .tailles dt { font: 400 3.25rem/1 var(--titre); color: var(--accent); }
   .tailles dd { margin: 0; }
   .tailles ul { margin: 0; padding-left: 1.1rem; }
   @media (max-width: 36rem) { .tailles div { grid-template-columns: 1fr; gap: 0.25rem; } }

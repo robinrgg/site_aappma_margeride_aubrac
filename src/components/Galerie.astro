@@ -1,0 +1,57 @@
+---
+// Galerie qui défile, au doigt ou avec les flèches. Photos : territoire/donnees/photos-accueil.json.
+import { Image } from 'astro:assets';
+import { galerie } from '../lib/territoire';
+interface Props { titre: string }
+const { titre } = Astro.props;
+---
+<section class="galerie" data-galerie>
+  <div class="cadre galerie__tete">
+    <h2>{titre}</h2>
+    <div class="fleches">
+      <button type="button" class="rond" data-sens="-1" aria-label="Photos précédentes"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg></button>
+      <button type="button" class="rond" data-sens="1" aria-label="Photos suivantes"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg></button>
+    </div>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label={`${titre}, galerie de photos`}>
+    {galerie.map((g) => (
+      <figure class:list={[g.large && 'large']}>
+        <div><Image src={g.photo} alt={g.alt} widths={[500, 800, 1200]} sizes={g.large ? '(min-width: 60rem) 45rem, 80vw' : '(min-width: 60rem) 25rem, 76vw'} class={`photo cadrage-${g.cadrage}`} /></div>
+        <figcaption><strong>{g.titre}</strong>{g.texte}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<script>
+  for (const g of document.querySelectorAll('[data-galerie]')) {
+    const rail = g.querySelector<HTMLElement>('.rail')!;
+    const fleches = [...g.querySelectorAll<HTMLButtonElement>('[data-sens]')];
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+    const bornes = () => {
+      fleches[0].disabled = rail.scrollLeft < 8;
+      fleches[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+    };
+    for (const f of fleches) f.addEventListener('click', () => {
+      rail.scrollBy({ left: Number(f.dataset.sens) * Math.min(rail.clientWidth * 0.75, 720), behavior: reduit.matches ? 'auto' : 'smooth' });
+    });
+    rail.addEventListener('scroll', bornes, { passive: true });
+    addEventListener('resize', bornes);
+    bornes();
+  }
+</script>
+<style>
+  .galerie { padding-bottom: var(--e5); }
+  .galerie__tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.25rem; }
+  .galerie__tete h2 { margin: 0; }
+  .fleches { display: flex; gap: 0.75rem; }
+  .rond:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--texte); }
+  .rail { --marge: max(var(--bord), calc((100vw - var(--largeur)) / 2)); display: flex; gap: 1.25rem; overflow-x: auto; padding-inline: var(--marge); scroll-padding-inline: var(--marge); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  figure { flex: none; width: min(76vw, 25rem); margin: 0; scroll-snap-align: start; }
+  figure.large { width: min(82vw, 45rem); }
+  figure > div { height: clamp(20rem, 46vw, 32rem); overflow: hidden; }
+  figure :global(img) { transition: transform 1s ease; }
+  figure:hover :global(img) { transform: scale(1.035); }
+  figcaption { padding-top: 0.9rem; max-width: 26rem; color: var(--texte-doux); }
+  figcaption strong { display: block; font: 400 1.875rem/1.2 var(--titre); color: var(--texte); }
+</style>

@@ -7,7 +7,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | N° | Quoi | Où ça va |
 |---|---|---|
 | 1 | Logo d'origine (SVG, AI, PDF ou grand PNG) | `territoire/logo.svg` ou `.png` |
-| 2 | Photos en grand format, pour remplacer aussi `riviere-gorges.jpg` et `passe-a-poissons.jpg`, prises hors du territoire : rivières, chantiers, ateliers, avec l'accord des auteurs et des personnes | `territoire/photos/` |
+| 2 | Photos horizontales, larges d'au moins 2 000 pixels, avec l'accord des auteurs et des personnes : rivières du territoire, pêcheurs, ateliers, chantiers. À remplacer en premier, car prises hors du territoire : `riviere-gorges`, `riviere-foret`, `passe-a-poissons`, `foret-automne`, `tourbiere` | `territoire/photos/` |
 | 3 | Adresses e-mail, et qui reçoit contact, pollutions et inscriptions | `reglages.json`, puis réglages du serveur |
 | 4 | Tracés exacts des parcours et réserves (GeoJSON, GPX ou points) | `territoire/carte/` |
 | 5 | Dates 2027 : ateliers jeunes, montage de mouches (et lieu), assemblée générale, chantiers | `donnees/agenda.json` |

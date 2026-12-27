@@ -21,7 +21,7 @@
 .carte {
   height: min(78vh, 52rem);
   min-height: 26rem;
-  background: var(--color-foam-100);
+  background: #dfe5dd;
 }
 
 /* Sur téléphone, la carte laisse dépasser la page pour qu'on puisse toujours la faire défiler. */
@@ -67,7 +67,7 @@
 
 .legende {
   padding: var(--space-4);
-  background: var(--color-white);
+  background: var(--panneau);
   font-size: var(--step--1);
 }
 
@@ -173,7 +173,7 @@
   max-height: 75vh;
   overflow-y: auto;
   padding: var(--space-4);
-  background: var(--color-white);
+  background: var(--panneau);
   border-radius: var(--radius) var(--radius) 0 0;
   box-shadow: 0 -8px 32px rgb(20 40 30 / 0.25);
 }
@@ -196,10 +196,11 @@
 
 .fiche-panneau__fermer {
   float: right;
-  padding: 0.3em 0.8em;
-  border: 1px solid var(--color-mist-300);
+  min-height: 2.75rem;
+  padding: 0.3em 1.1em;
+  border: 1.5px solid var(--texte);
   border-radius: 999px;
-  background: var(--color-white);
+  background: transparent;
   font: inherit;
   font-size: var(--step--1);
   font-weight: 600;
@@ -272,7 +273,7 @@
 .fiche__erreur {
   padding: var(--space-2) var(--space-3);
   border-left: 3px solid var(--ipr-5);
-  background: #fdf0ee;
+  background: rgb(214 58 47 / 0.2);
   font-size: var(--step--1);
 }
 
@@ -466,7 +467,7 @@
 
 .graph__seuil--module { stroke: var(--color-navy-700); }
 .graph__seuil--q25 { stroke: var(--color-steel-400); }
-.graph__seuil--qmna5 { stroke: #c0502a; }
+.graph__seuil--qmna5 { stroke: #ff9a7c; }
 
 .graph__seuil-label {
   font-family: var(--font-body);
@@ -477,7 +478,7 @@
 
 .graph__seuil-label--module { fill: var(--color-navy-700); }
 .graph__seuil-label--q25 { fill: var(--color-steel-600); }
-.graph__seuil-label--qmna5 { fill: #c0502a; }
+.graph__seuil-label--qmna5 { fill: #ff9a7c; }
 
 /* Fond « relief et rivières » : plan IGN adouci, relief et cours d'eau par-dessus */
 .fond-plan {
@@ -502,30 +503,41 @@
   font-family: var(--font-body);
 }
 
+/* Le fond de carte reste clair : ses repères gardent un texte sombre. */
+.leaflet-tooltip,
+.leaflet-bar a,
+.leaflet-control-scale-line,
+.leaflet-control-layers {
+  color: #07120f;
+}
+
+.leaflet-container a {
+  color: #1d6072;
+}
+
 .leaflet-tooltip {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-navy-700);
 }
 
 /* ---------- Ajouts AAPPMA ---------- */
-.legende__couche input[type='checkbox'] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--color-navy-700); }
-.legende__couche { min-height: 2.25rem; margin-top: 0; }
+.legende__couche input[type='checkbox'] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
+.legende__couche { min-height: 2.1rem; margin-top: 0; }
 .legende__groupe { margin: 0.75rem 0 0; font-weight: 700; color: var(--texte); }
 .legende__groupe:first-of-type { margin-top: 0; }
-.legende__classes { font-size: 1rem; margin-left: 1.8rem; }
-.trait { display: inline-block; flex: none; width: 1.5rem; height: 0.4rem; border-radius: 0.2rem; }
+.legende__classes { grid-template-columns: auto auto; justify-content: start; gap: 0.1rem 1.25rem; margin: 0.1rem 0 0.35rem 1.8rem; font-size: 1rem; }
+.trait { display: inline-block; flex: none; width: 1.5rem; height: 0.4rem; border-radius: 0.2rem; box-shadow: 0 0 0 1.5px #fff; }
 .trait--no-kill { background: #c2410c; }
 .trait--reserve { background: repeating-linear-gradient(90deg, #7a1230 0 5px, #fff 5px 8px); }
 .trait--t25 { background: #5b2a86; }
 .trait--t23 { background: #2f7fb5; }
 .trait--c2 { background: #1b1b1b; }
 .trait--marche { background: #e0a100; }
-.pastille--depositaire { border-radius: 2px; background: #1f3b2d; }
+.pastille--depositaire { border-radius: 2px; background: #1f3b2d; border-color: #fff; }
 .pastille--hydro { background: #1565c0; }
 .fiche-panneau .bouton { margin-top: 0.75rem; }
 .fiche__regle { padding: 0.6rem 0.9rem; background: var(--color-foam-100); }
-@media (min-width: 56rem) { .legende { width: 18.5rem; max-height: calc(100% - 2rem); overflow-y: auto; } }
+@media (min-width: 56rem) { .legende { width: 23rem; padding: 1rem 1.25rem; max-height: calc(100% - 2rem); overflow-y: auto; } }
 
 .trait--conforme { background: #2f7d4f; }
 .trait--peu-perturbe { background: #d98200; }
@@ -534,3 +546,6 @@
 
 /* La règle globale « svg { max-width: 100% } » masquerait les tracés : les calques Leaflet ont une largeur nulle. */
 .leaflet-pane svg { max-width: none; }
+
+.fiche-panneau .fiche__titre { font-size: 2.25rem; }
+.fiche-panneau h3 { letter-spacing: 0; font-weight: 600; }

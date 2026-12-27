@@ -9,6 +9,8 @@
 - Photos réelles uniquement, avec l'auteur dans `src/data/credits.json`. Pas d'illustration générée.
 - Les deux missions, « Pêcher » et « Gestion des milieux », restent à égalité dans le menu et sur l'accueil.
 - Diagnostic des secteurs : uniquement le plan départemental. Ne pas nommer d'entreprise ni de commune comme cause d'une pollution. Ne jamais localiser les espèces protégées.
+- Apparence « Sous la surface » : fond sombre, grandes photos, Instrument Serif et Instrument Sans. Couleurs dans `reglages.json`, photos d'accueil et d'en-tête dans `territoire/donnees/`. Pas de style en ligne (`style=`) : la politique de sécurité le bloque.
+- Mouvement : toujours désactivé si le visiteur a réduit les animations.
 - Vocabulaire : « parcours no-kill », jamais « sans tuer ».
 - Frayères : présenter le recensement et renvoyer vers l'outil d'Anastomose. Ne jamais afficher leur position sur ce site.
 - Anastomose : mention discrète, le site reste celui de l'association.

@@ -1,0 +1,84 @@
+{
+  "diaporama": [
+    {
+      "photo": "/territoire/photos/accueil.jpg",
+      "alt": "Tête de truite fario sortant de sa cache, au fond d’une rivière",
+      "legende": "Truite fario",
+      "cadrage": "gauche"
+    },
+    {
+      "photo": "/territoire/photos/truitelle.jpg",
+      "alt": "Truitelle nageant au-dessus des pierres",
+      "legende": "Truitelle",
+      "cadrage": "gauche"
+    },
+    {
+      "photo": "/territoire/photos/riviere-gorges.jpg",
+      "alt": "Vasque d’eau claire au pied d’un gros bloc, dans une gorge boisée",
+      "legende": "Vasque en gorge",
+      "cadrage": "bas"
+    },
+    {
+      "photo": "/territoire/photos/martin-pecheur.jpg",
+      "alt": "Martin-pêcheur, une aile ouverte, sur une branche",
+      "legende": "Martin-pêcheur",
+      "cadrage": "centre"
+    },
+    {
+      "photo": "/territoire/photos/truite-adulte.jpg",
+      "alt": "Truite fario adulte posée sur le sable",
+      "legende": "Truite adulte",
+      "cadrage": "centre"
+    }
+  ],
+  "galerie": [
+    {
+      "photo": "/territoire/photos/calopteryx.jpg",
+      "alt": "Caloptéryx vierge, demoiselle aux ailes cuivrées, posé sur une fougère",
+      "titre": "Caloptéryx vierge",
+      "texte": "Sa larve grandit dans les eaux courantes et fraîches.",
+      "large": true,
+      "cadrage": "centre"
+    },
+    {
+      "photo": "/territoire/photos/cincle-plongeur.jpg",
+      "alt": "Cincle plongeur sur un rocher moussu",
+      "titre": "Cincle plongeur",
+      "texte": "Il marche au fond de l’eau pour se nourrir.",
+      "large": false,
+      "cadrage": "centre"
+    },
+    {
+      "photo": "/territoire/photos/truite-abri.jpg",
+      "alt": "Truite à l’abri d’un rocher",
+      "titre": "Un abri, un courant",
+      "texte": "Sans pierres ni racines, une rivière garde peu de truites.",
+      "large": true,
+      "cadrage": "gauche"
+    },
+    {
+      "photo": "/territoire/photos/drosera.jpg",
+      "alt": "Feuilles rouges et collantes du droséra",
+      "titre": "Droséra",
+      "texte": "Il pousse dans les tourbières, qui gardent l’eau pour l’été.",
+      "large": false,
+      "cadrage": "centre"
+    },
+    {
+      "photo": "/territoire/photos/heron.jpg",
+      "alt": "Héron cendré dans la brume",
+      "titre": "Héron cendré",
+      "texte": "Il pêche à l’affût, immobile au bord de l’eau.",
+      "large": false,
+      "cadrage": "centre"
+    },
+    {
+      "photo": "/territoire/photos/ephemere.jpg",
+      "alt": "Éphémère posé sur une feuille",
+      "titre": "Éphémère",
+      "texte": "La truite s’en régale, et les pêcheurs l’imitent avec leurs mouches.",
+      "large": true,
+      "cadrage": "centre"
+    }
+  ]
+}

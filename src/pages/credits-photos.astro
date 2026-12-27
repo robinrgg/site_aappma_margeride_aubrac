@@ -5,7 +5,7 @@ import { reglages } from '../lib/territoire';
 // Une photo d'espèce n'est créditée que si sa fiche est publiée.
 const credits = (tous as { fichier: string; espece?: string; auteur: string; lieu: string; licence: string; source: string }[]).filter((c) => !c.espece || reglages.especes.includes(c.espece));
 ---
-<Page titre="Crédits photos" chapo="Merci aux photographes qui partagent leurs images. Elles ont été recadrées et allégées pour ce site.">
+<Page titre="Crédits photos" chapo="Merci aux photographes qui partagent leurs images. Elles ont été recadrées, allégées, et leur lumière parfois ajustée.">
   <table class="tableau">
     <thead><tr><th scope="col">Photo</th><th scope="col">Auteur</th><th scope="col">Lieu</th><th scope="col">Licence</th></tr></thead>
     <tbody>{credits.map((c) => <tr><th scope="row" data-l="Photo">{c.fichier}</th><td data-l="Auteur">{c.auteur}</td><td data-l={c.lieu ? 'Lieu' : undefined}>{c.lieu}</td><td data-l="Licence">{c.source ? <a href={c.source} target="_blank" rel="noopener noreferrer">{c.licence}, iNaturalist<span class="visually-hidden"> (nouvel onglet)</span></a> : c.licence}</td></tr>)}</tbody>

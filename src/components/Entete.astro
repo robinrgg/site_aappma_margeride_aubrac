@@ -1,74 +1,97 @@
 ---
+// Bandeau d'information et menu. Sur les pages avec photo, le menu se pose dessus.
 import { Image } from 'astro:assets';
 import { alerte, logo, navigation, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
+interface Props { surPhoto?: boolean }
+const { surPhoto } = Astro.props;
 const ici = Astro.url.pathname;
 ---
-{alerte.active && (
-  <div class:list={['alerte', `alerte--${alerte.niveau}`]}>
-    <p class="cadre">{alerte.texte} {alerte.lien && <a href={url(alerte.lien)}>{alerte.lienTexte}</a>}</p>
+<div class:list={['alerte', alerte.active && `alerte--${alerte.niveau}`]}>
+  <div class="cadre">
+    <p>{alerte.active ? <>{alerte.texte} {alerte.lien && <a href={url(alerte.lien)}>{alerte.lienTexte}</a>}</> : reglages.lieux}</p>
+    <a class="alerte__pollution" href={url('/signaler-une-pollution/')}>Signaler une pollution</a>
   </div>
-)}
-<header class="entete">
-  <div class="cadre entete__haut">
+</div>
+<header class:list={['entete', surPhoto && 'entete--photo']}>
+  <div class="cadre">
     <a class="marque" href={url('/')} aria-label={`${reglages.nom}, accueil`}>
-      {logo ? <Image src={logo} alt="" height={72} class="marque__logo" loading="eager" /> : (
-        <>
-          {reglages.brouillon && <span class="marque__vide" aria-hidden="true">Logo</span>}
-          <span class="marque__nom"><strong>{reglages.nomCourt}</strong><span>Association de pêche agréée</span></span>
-        </>
-      )}
+      {logo ? <Image src={logo} alt="" height={72} class="marque__logo" loading="eager" /> : <><strong>{reglages.nomCourt}</strong><span>Association de pêche agréée</span></>}
     </a>
-    <a class="pollution" href={url('/signaler-une-pollution/')}>Signaler une pollution</a>
-    <a class="bouton bouton--accent" href={url('/pecher/carte-de-peche/')}>Prendre ma carte</a>
+    <nav id="menu" class="menu" aria-label="Menu principal">
+      <ul>
+        {navigation.map((n) => <li><a href={url(n.href)} aria-current={ici.startsWith(url(n.href)) ? 'page' : undefined}>{n.label}</a></li>)}
+        <li class="menu__mobile"><a href={url('/signaler-une-pollution/')}>Signaler une pollution</a></li>
+      </ul>
+    </nav>
+    <a class="bouton bouton--accent entete__carte" href={url('/pecher/carte-de-peche/')}>Prendre ma carte</a>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
-  <nav id="menu" class="menu" aria-label="Menu principal">
-    <ul class="cadre">
-      {navigation.map((n) => <li><a href={url(n.href)} aria-current={ici.startsWith(url(n.href)) ? 'page' : undefined}>{n.label}</a></li>)}
-      <li class="menu__mobile"><a href={url('/signaler-une-pollution/')}>Signaler une pollution</a></li>
-    </ul>
-  </nav>
 </header>
 <script>
   const bouton = document.querySelector<HTMLButtonElement>('.menu-bouton');
   const menu = document.getElementById('menu');
   if (bouton && menu) {
+    const basculer = (ouvert: boolean) => {
+      bouton.setAttribute('aria-expanded', String(ouvert));
+      bouton.textContent = ouvert ? 'Fermer' : 'Menu';
+      menu.classList.toggle('est-ouvert', ouvert);
+      document.documentElement.classList.toggle('menu-ouvert', ouvert);
+    };
     document.documentElement.classList.add('js');
-    bouton.addEventListener('click', () => {
-      const ouvert = bouton.getAttribute('aria-expanded') === 'true';
-      bouton.setAttribute('aria-expanded', String(!ouvert));
-      menu.classList.toggle('est-ouvert', !ouvert);
+    bouton.addEventListener('click', () => basculer(bouton.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('est-ouvert')) { basculer(false); bouton.focus(); }
     });
   }
 </script>
 <style>
-  .alerte { background: var(--principale); color: #fff; font-size: 1.0625rem; }
-  .alerte--important { background: var(--accent); }
-  .alerte p { margin-block: 0; padding-block: 0.5rem; }
-  .alerte a { color: #fff; font-weight: 700; }
-  .entete { background: #fff; border-bottom: 1px solid var(--filet); }
-  .entete__haut { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-block: 0.75rem; }
-  .marque { display: flex; align-items: center; gap: 0.9rem; margin-right: auto; color: var(--principale); text-decoration: none; }
-  .marque__logo { height: 4.5rem; width: auto; }
-  .marque__vide { display: grid; place-items: center; flex: none; width: 3.75rem; height: 3.75rem; border: 2px dashed #9a6a00; background: #fff6d6; color: #4d3500; font-size: 1rem; font-weight: 600; }
-  .marque__nom { display: grid; line-height: 1.2; }
-  .marque__nom strong { font: 700 clamp(1.375rem, 1rem + 1.6vw, 1.75rem) / 1.05 var(--titre); }
-  .marque__nom span { font-size: 1rem; color: var(--texte-doux); }
-  .pollution { font-weight: 600; color: var(--texte); line-height: 3rem; }
-  .menu ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-block: 0; padding: 0; list-style: none; }
-  .menu a { display: block; padding: 0.6rem 0 0.7rem; border-bottom: 3px solid transparent; color: var(--texte); font-weight: 600; text-decoration: none; }
-  .menu a:hover, .menu a[aria-current] { border-color: var(--accent); }
+  .alerte { position: relative; z-index: 21; background: var(--panneau); font-size: 1rem; }
+  .alerte--important { background: var(--accent); color: var(--fond); }
+  .alerte .cadre { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; }
+  .alerte p { margin: 0; padding-block: 0.6rem; line-height: 1.4; }
+  .alerte a { color: inherit; font-weight: 600; }
+  .alerte__pollution { flex: none; padding-block: 0.6rem; }
+
+  .entete { position: relative; z-index: 20; padding-block: 1.1rem; }
+  .entete--photo { position: absolute; left: 0; right: 0; }
+  .entete > .cadre { display: flex; align-items: center; gap: 1rem 2rem; }
+  .marque { display: grid; flex: none; margin-right: auto; color: var(--texte); text-decoration: none; line-height: 1.25; }
+  .marque strong { font: 400 1.875rem/1 var(--titre); }
+  .marque span { font-size: 1rem; }
+  .marque :global(.marque__logo) { height: 4.25rem; width: auto; }
+  .menu ul { display: flex; gap: 0 clamp(1rem, 1.9vw, 1.9rem); margin: 0; padding: 0; list-style: none; }
+  .menu a { display: block; padding-block: 0.65rem; border-bottom: 2px solid transparent; color: var(--texte); font-weight: 500; white-space: nowrap; text-decoration: none; }
+  .menu a:hover { border-color: var(--texte); }
+  .menu a[aria-current] { border-color: var(--accent); }
+  .entete__carte { flex: none; }
   .menu__mobile, .menu-bouton { display: none; }
-  @media (max-width: 62rem) {
-    .pollution { display: none; }
-    :global(.js) .menu-bouton { display: block; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--principale); border-radius: 0.25rem; background: #fff; color: var(--principale); font: 700 1.0625rem var(--corps); cursor: pointer; }
-    :global(.js) .menu:not(.est-ouvert) { display: none; }
-    .menu ul { display: block; padding-bottom: 0.75rem; }
-    .menu li { border-top: 1px solid var(--filet); }
-    .menu a { padding: 0.75rem 0; border: 0; }
-    .menu a[aria-current] { color: var(--accent); }
+
+  @media (max-width: 75rem) {
+    .alerte__pollution { display: none; }
+    .entete:not(.entete--photo) { padding-bottom: 0.5rem; }
+    .entete > .cadre { gap: 0.75rem; }
+    :global(html:not(.js)) .entete > .cadre { flex-wrap: wrap; }
+    :global(html:not(.js)) .menu { order: 5; flex-basis: 100%; }
+    :global(html:not(.js)) .menu ul { flex-wrap: wrap; }
+    :global(.js) .menu-bouton { display: block; flex: none; min-width: 5.6rem; min-height: 3.25rem; padding: 0 1.1rem; border: 1.5px solid var(--texte); border-radius: 99rem; background: transparent; color: var(--texte); font: 600 1.0625rem var(--corps); cursor: pointer; }
+    :global(.js) .menu { display: none; }
+    :global(.js) .menu.est-ouvert { display: block; position: fixed; inset: 0; z-index: -1; overflow-y: auto; padding: 10.5rem var(--bord) 2rem; background: var(--fond); }
+    :global(.js) .est-ouvert ul { display: block; }
+    :global(.js) .est-ouvert li { border-top: 1px solid var(--filet); }
+    :global(.js) .est-ouvert a { padding: 0.7rem 0; border: 0; font: 400 clamp(1.875rem, 7.5vw, 2.5rem) / 1.15 var(--titre); }
+    :global(.js) .est-ouvert a[aria-current] { color: var(--accent); }
     .menu__mobile { display: block; }
+    :global(.menu-ouvert) { overflow: hidden; }
+    :global(.menu-ouvert) .entete { z-index: 30; }
+    :global(.menu-ouvert) .alerte { z-index: 31; }
   }
-  @media (max-width: 30rem) { .marque { flex-basis: 100%; } .entete__haut .bouton { flex: 1; } }
+  @media (max-width: 34rem) {
+    .marque strong { font-size: 1.5rem; }
+    .marque span { display: none; }
+    .entete__carte { padding-inline: 1.1rem; min-height: 3rem; font-size: 1rem; white-space: nowrap; }
+    :global(.js) .menu-bouton { min-height: 3rem; min-width: 0; padding-inline: 0.9rem; font-size: 1rem; }
+    .marque { flex: 0 1 auto; }
+    :global(.menu-ouvert) .entete__carte { display: none; }
+  }
 </style>

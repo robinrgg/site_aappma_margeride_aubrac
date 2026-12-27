@@ -26,7 +26,7 @@ const nombre = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits:
   ul { margin: 0.75rem 0; padding: 0; list-style: none; }
   li { display: grid; grid-template-columns: 17rem 1fr 4.5rem; gap: 0.2rem 1rem; align-items: center; padding-block: 0.4rem; }
   svg { width: 100%; height: 1.4rem; }
-  .fond { fill: var(--fond); } .frais { fill: var(--eau); } .chaud { fill: #b3261e; } .seuil { fill: var(--texte); }
-  .valeur { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .fond { fill: var(--panneau); } .frais { fill: var(--eau); } .chaud { fill: var(--tres-perturbe); } .seuil { fill: var(--texte); }
+  .valeur { font: 400 1.625rem/1 var(--titre); text-align: right; font-variant-numeric: tabular-nums; }
   @media (max-width: 44rem) { li { grid-template-columns: 1fr 4.5rem; } .nom { grid-column: 1 / -1; } }
 </style>

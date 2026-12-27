@@ -14,6 +14,8 @@ import hebergements from '../../territoire/donnees/hebergements.json';
 import lieux from '../../territoire/donnees/lieux.json';
 import diagnosticBrut from '../../territoire/donnees/diagnostic.json';
 import type { Etat } from '../scripts/carte/couleurs';
+import entetes from '../../territoire/donnees/entetes.json';
+import photosAccueil from '../../territoire/donnees/photos-accueil.json';
 import partenairesBruts from '../../territoire/donnees/partenaires.json';
 
 export interface Evenement { titre: string; date: string; horaires?: string; lieu?: string }
@@ -31,11 +33,22 @@ const diagnostic = diagnosticBrut as Omit<typeof diagnosticBrut, 'secteurs'> & {
 export { reglages, diagnostic, alerte, tarifs, depositaires, parcours, reglementation, agenda, hebergements, lieux, partenaires };
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('/territoire/photos/*.{jpg,jpeg,png,webp}', { eager: true });
-/** Photo du territoire, par son nom de fichier sans extension. */
-export function photo(nom: string): ImageMetadata {
-  const trouvee = Object.entries(photos).find(([chemin]) => chemin.split('/').at(-1)!.replace(/\.\w+$/, '') === nom);
+/** Photo du territoire, par son nom de fichier (avec ou sans dossier et extension). */
+export function photo(chemin: string): ImageMetadata {
+  const nom = chemin.split('/').at(-1)!.replace(/\.\w+$/, '');
+  const trouvee = Object.entries(photos).find(([fichier]) => fichier.split('/').at(-1)!.replace(/\.\w+$/, '') === nom);
   if (!trouvee) throw new Error(`Photo introuvable : territoire/photos/${nom}`);
   return trouvee[1].default;
+}
+
+/** Photos du diaporama et de la galerie de l'accueil. */
+export const diaporama = photosAccueil.diaporama.map((d) => ({ ...d, photo: photo(d.photo) }));
+export const galerie = photosAccueil.galerie.map((g) => ({ ...g, photo: photo(g.photo) }));
+
+/** Photo d'en-tête d'une page : la sienne, sinon celle de sa rubrique, sinon aucune. */
+export function entete(page: string): { image: ImageMetadata; cadrage: string } | undefined {
+  const trouvee = entetes.entetes.filter((e) => page.startsWith(e.page)).sort((a, b) => b.page.length - a.page.length)[0];
+  return trouvee && { image: photo(trouvee.photo), cadrage: trouvee.cadrage };
 }
 
 const logos = import.meta.glob<{ default: ImageMetadata }>('/territoire/logo.{svg,png,jpg,webp}', { eager: true });

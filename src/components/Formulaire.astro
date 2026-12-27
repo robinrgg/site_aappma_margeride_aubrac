@@ -27,11 +27,11 @@ const actif = reglages.formulairesActifs;
   .formulaire .paire { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
   .formulaire label { font-weight: 600; }
   .formulaire .aide { font-weight: 400; color: var(--texte-doux); font-size: 1rem; }
-  .formulaire :is(input:not([type='checkbox'], [type='file']), select, textarea) { width: 100%; min-height: 3rem; padding: 0.6rem 0.8rem; border: 1px solid #80867b; border-radius: 0.25rem; background: #fff; color: var(--texte); font: 1.0625rem/1.4 var(--corps); }
+  .formulaire :is(input:not([type='checkbox'], [type='file']), select, textarea) { width: 100%; min-height: 3rem; padding: 0.6rem 0.8rem; border: 1px solid #8fa399; border-radius: 0.25rem; background: #0c1c17; color: var(--texte); font: 1.0625rem/1.4 var(--corps); }
   .formulaire textarea { min-height: 9rem; resize: vertical; }
   .formulaire .case { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; font-weight: 400; }
-  .formulaire .case input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; accent-color: var(--principale); }
+  .formulaire .case input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; accent-color: var(--accent); }
   .formulaire .bouton { justify-self: start; }
-  .formulaire .bouton:disabled { border-color: #6b6f67; background: #6b6f67; cursor: not-allowed; filter: none; }
+  .formulaire .bouton:disabled { border-color: #8fa399; background: transparent; color: #b9c8bf; cursor: not-allowed; }
   .formulaire .piege { position: absolute; left: -100vw; }
 </style>
