@@ -20,6 +20,6 @@ import { url } from '../../lib/url';
     <tbody>{tarifs.cartes.map((c) => <tr><th scope="row" data-l="Carte">{c.nom}</th><td class="num" data-l="Prix"><strong>{c.total}</strong></td><td class="num" data-l="CPMA payée">{c.cotisation}</td><td data-l="Pour qui">{c.pour}</td></tr>)}</tbody>
   </table>
   <ul class="espace">{tarifs.notes.map((n) => <li>{n}</li>)}</ul>
-  <p class="note">CPMA : cotisation pêche et milieux aquatiques, payée une seule fois par an. <a href={tarifs.source} target="_blank" rel="noopener noreferrer">Source : fédération de pêche<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+  <p class="note">CPMA : cotisation pêche et milieux aquatiques, payée une seule fois par an.</p>
 </Page>
 <style>.premier { margin-top: 0; } .espace { margin-top: var(--e4); }</style>

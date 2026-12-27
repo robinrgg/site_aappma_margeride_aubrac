@@ -32,7 +32,6 @@ const taille = `${Math.round(statSync(`public${r.document}`).size / 1e6)} Mo`;
   <h2>Règles propres à nos rivières</h2>
   <div class="grille">{r.particularites.map((p) => <section><h3>{p.titre}</h3><p>{p.texte}</p></section>)}</div>
   <p>{parcours.noKill.length} parcours no-kill et {parcours.reserves.length} réserves sont listés sur la page <a href={url('/pecher/ou-pecher/')}>Où pêcher</a>.</p>
-  <p class="note">Sources : {parcours.source}, et {r.sources.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.titre.charAt(0).toLowerCase() + s.titre.slice(1)}<span class="visually-hidden"> (nouvel onglet)</span></a>)}.</p>
 </Page>
 <style>
   h2 { margin-top: var(--e4); font-size: var(--t2); }

@@ -26,8 +26,7 @@ function ficheSecteur(t: Troncon): HTMLElement {
   const gestion = diagnostic.gestions[s.gestion as keyof typeof diagnostic.gestions];
   return fiche('Diagnostic officiel', s.nom, s.ou,
     h('p', { class: `etat etat--${s.etat}` }, etat.libelle), h('p', { class: 'fiche__regle' }, etat.sens),
-    h('h3', { class: 'fiche__section' }, gestion.libelle), h('p', {}, gestion.sens), 'precision' in s ? h('p', {}, String(s.precision)) : null,
-    h('p', { class: 'fiche__source' }, 'État et mode de gestion : plan départemental 2024-2029.'));
+    h('h3', { class: 'fiche__section' }, gestion.libelle), h('p', {}, gestion.sens), 'precision' in s ? h('p', {}, String(s.precision)) : null);
 }
 
 export function ficheTroncon(t: Troncon): HTMLElement {

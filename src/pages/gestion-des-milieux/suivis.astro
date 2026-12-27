@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro';
 import ListeActions from '../../components/ListeActions.astro';
 import Temperatures from '../../components/Temperatures.astro';
 import AFournir from '../../components/AFournir.astro';
+import { reglages } from '../../lib/territoire';
 import { url } from '../../lib/url';
 ---
 <Page titre="Suivis" chapo="On protège mieux ce que l’on mesure. Voici ce qui est suivi sur nos rivières, et ce que cela nous apprend." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
@@ -10,7 +11,20 @@ import { url } from '../../lib/url';
     <h2>Les frayères</h2>
     <p class="texte">Où les truites se reproduisent-elles encore ? Un recensement ouvert à tous y répond, hiver après hiver.</p>
     <ListeActions href="/gestion-des-milieux/suivis/" />
-    <p><a href={url('/gestion-des-milieux/frayeres/')}>Apprendre à reconnaître une frayère</a></p>
+    <div class="texte participer">
+      <h3>Participer au recensement</h3>
+      <ol>
+        <li>Avancez lentement sur la berge, de préférence avec des lunettes polarisantes.</li>
+        <li>Relevez votre position et prenez une photo, sans entrer dans l’eau.</li>
+        <li>Estimez la longueur et la largeur du nid, puis envoyez l’observation.</li>
+      </ol>
+      <p>Vos observations arrivent dans l’outil de recensement d’Anastomose, où elles sont vérifiées. Les frayères ne sont pas localisées sur ce site.</p>
+      <div class="boutons">
+        <a class="bouton bouton--accent" href={reglages.frayeresUrl} target="_blank" rel="noopener noreferrer">Signaler une frayère<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a class="bouton" href={url('/gestion-des-milieux/actions/frayeres/')}>Pourquoi ce suivi</a>
+      </div>
+      <p class="note">L’outil de recensement a été développé par Anastomose.</p>
+    </div>
   </section>
   <section>
     <h2>La température de l’eau</h2>
@@ -27,4 +41,4 @@ import { url } from '../../lib/url';
     <p>Ces espèces sont fragiles et protégées : nous ne publions jamais leur position.</p>
   </section>
 </Page>
-<style>section + section { margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--filet); } h2 { font-size: var(--t2); } section.texte h2:first-child { margin-top: 0; }</style>
+<style>section + section { margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--filet); } h2 { font-size: var(--t2); } .participer { margin-top: var(--e2); } .participer h3 { margin-bottom: 0.75rem; font-size: var(--t2); } .participer .note { margin-top: var(--e3); } section.texte h2:first-child { margin-top: 0; }</style>

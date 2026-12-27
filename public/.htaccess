@@ -25,7 +25,7 @@ RewriteRule ^index\.php/actualite/peche-de-sauvetage.*$ /gestion-des-milieux/act
 RewriteRule ^index\.php/actualite.*$ /actualites/ [L,R=301]
 RewriteRule ^index\.php/actions/renaturation-du-galastre.*$ /gestion-des-milieux/actions/galastre-2013/ [L,R=301]
 RewriteRule ^index\.php/actions/desensablement.*$ /gestion-des-milieux/actions/galastre-2018/ [L,R=301]
-RewriteRule ^index\.php/actions/les-frayeres.*$ /gestion-des-milieux/frayeres/ [L,R=301]
+RewriteRule ^index\.php/actions/les-frayeres.*$ /gestion-des-milieux/suivis/ [L,R=301]
 RewriteRule ^index\.php/actions/.+$ /gestion-des-milieux/comprendre-la-riviere/ [L,R=301]
 RewriteRule ^index\.php/actions/?$ /gestion-des-milieux/restauration/ [L,R=301]
 RewriteRule ^index\.php/les-poissons/la-truite.*$ /gestion-des-milieux/especes/truite-fario/ [L,R=301]

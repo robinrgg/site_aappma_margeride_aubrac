@@ -200,7 +200,6 @@ export function fichePoisson(station: StationPoisson, signal: AbortSignal): HTML
     ),
     titreEspeces,
     especes,
-    h('p', { class: 'fiche__source' }, naiades ? 'Source : Hub’Eau · Naïades' : 'Source : Hub’Eau · OFB'),
   );
 
   // Liste exhaustive des espèces capturées sur les 10 dernières années ; à défaut
@@ -248,7 +247,7 @@ export function ficheHydro(station: StationHydro, signal: AbortSignal): HTMLElem
   const fiche = h('article', { class: 'fiche', 'aria-labelledby': 'fiche-titre' },
     entete('Débits en temps réel', station.nom, lieu),
     contenu,
-    h('p', { class: 'fiche__source' }, 'Source : Hub’Eau · données brutes, non validées'),
+    h('p', { class: 'fiche__source' }, 'Données brutes, non validées.'),
   );
 
   Promise.all([
