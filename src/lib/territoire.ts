@@ -95,10 +95,9 @@ export const rubriqueAction: Record<string, { href: string; label: string }> = {
   Animation: { href: '/gestion-des-milieux/suivis/', label: 'Suivis' },
   Restauration: { href: '/gestion-des-milieux/restauration/', label: 'Restauration' },
   Aménagement: { href: '/gestion-des-milieux/restauration/', label: 'Restauration' },
-  Sauvetage: { href: '/gestion-des-milieux/veille/', label: 'Veille' },
 };
 
-/** Actions publiées d'une page (Suivis, Restauration ou Veille), de la plus récente à la plus ancienne. */
+/** Actions publiées d'une page (Suivis ou Restauration), de la plus récente à la plus ancienne. */
 export async function actionsDe(href?: string) {
   return (await getCollection('projets', (p) => !p.data.draft && (!href || rubriqueAction[p.data.type].href === href)))
     .sort((a, b) => +b.data.ordre - +a.data.ordre);

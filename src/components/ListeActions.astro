@@ -1,26 +1,32 @@
 ---
-// Actions d'une page, avec leur photo. "href" : page Suivis, Restauration ou Veille.
+// Actions d'une page, avec leur photo. "href" : page Suivis ou Restauration.
 import Figure from './Figure.astro';
+import Fleche from './Fleche.astro';
 import { actionsDe } from '../lib/territoire';
 import { url } from '../lib/url';
 interface Props { href: string }
 const actions = await actionsDe(Astro.props.href);
 ---
 <div class="actions">
-  {actions.map((a) => (
+  {actions.map((a) => {
+    // Une action avec un outil en ligne ouvre l'outil ; les autres, leur page.
+    const vers = a.data.lien ? { href: a.data.lien, target: '_blank', rel: 'noopener noreferrer' } : { href: url(`/gestion-des-milieux/actions/${a.id}/`) };
+    return (
     <article>
-      {a.data.image && <Figure src={a.data.image} alt={a.data.imageAlt ?? ''} />}
+      {a.data.image && <a {...vers} class="image" tabindex="-1" aria-hidden="true"><Figure src={a.data.image} alt={a.data.imageAlt ?? ''} /></a>}
       <div>
         <p class="note">{a.data.lieu}, {a.data.periode.charAt(0).toLowerCase() + a.data.periode.slice(1)}</p>
-        <h3><a href={url(`/gestion-des-milieux/actions/${a.id}/`)}>{a.data.title}</a></h3>
+        <h3><a {...vers}>{a.data.title}{a.data.lien && <><Fleche /><span class="visually-hidden"> (nouvel onglet)</span></>}</a></h3>
         <p>{a.data.description}</p>
       </div>
     </article>
-  ))}
+    );
+  })}
 </div>
 <style>
   article { display: grid; gap: 1rem 2.5rem; padding-block: var(--e3); border-top: 1px solid var(--filet); }
   @media (min-width: 48rem) { article { grid-template-columns: 26rem 1fr; align-items: center; } }
   h3 { margin-bottom: 0.4rem; font-size: var(--t2); } h3 a { color: inherit; text-decoration: none; } h3 a:hover { text-decoration: underline; }
   .note { margin-bottom: 0.25rem; }
+  .image { display: block; }
 </style>
