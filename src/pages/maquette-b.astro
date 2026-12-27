@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Debits from '../components/Debits.astro';
+import Diaporama from '../components/Diaporama.astro';
+import Figure from '../components/Figure.astro';
+import Galerie from '../components/Galerie.astro';
+import MaquetteFrayeres from '../components/MaquetteFrayeres.astro';
+import Portes from '../components/Portes.astro';
+import Secteurs from '../components/Secteurs.astro';
+import { actionsDe, diagnostic, parcours, photo, reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+import { formatDate } from '../lib/date';
+
+// En vedette : le chantier dont la photo est la plus grande. Les frayères ont déjà leur bloc.
+const chantiers = (await actionsDe()).filter((a) => a.data.type !== 'Suivi');
+const vedette = [...chantiers].sort((a, b) => (b.data.image?.width ?? 0) - (a.data.image?.width ?? 0))[0];
+const autres = chantiers.filter((a) => a !== vedette).slice(0, 3);
+const actualites = (await getCollection('actualites', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+// « La Truyère, le Bès, la Rimeize » : seul le premier nom garde sa majuscule.
+const rivieres = reglages.rivieresPrincipales.map((r, i) => (i ? r.charAt(0).toLowerCase() + r.slice(1) : r)).join(', ');
+// Le site est reconstruit chaque semaine : le texte suit la saison du frai.
+const frai = [10, 11, 0].includes(new Date().getMonth());
+// Les deux missions de l'association, présentées à égalité.
+const missions = [
+  { titre: 'Pêcher', href: '/pecher/', texte: 'Préparer sa sortie, dans les règles.', liens: [
+    ['/pecher/carte-de-peche/', 'Prendre sa carte de pêche'],
+    ['/pecher/reglementation/', 'Dates, tailles et nombre de prises'],
+    ['/pecher/ou-pecher/', `Où pêcher : ${parcours.noKill.length} parcours no-kill, ${parcours.reserves.length} réserves`],
+  ] },
+  { titre: 'Gérer les milieux', href: '/gestion-des-milieux/', texte: 'Connaître, protéger et réparer les rivières.', liens: [
+    ['/gestion-des-milieux/etat-des-rivieres/', 'L’état de chaque rivière'],
+    ['/gestion-des-milieux/restauration/', 'Nos chantiers de restauration'],
+    ['/signaler-une-pollution/', 'Signaler une pollution'],
+  ] },
+];
+---
+<Base surPhoto>
+  <Diaporama>
+    <div class="titre">
+      <h1>{reglages.accroche}</h1>
+      <p>{rivieres} et leurs affluents, au nord‑ouest de la Lozère.</p>
+    </div>
+  </Diaporama>
+
+  <Portes portes={missions} />
+  <MaquetteFrayeres v="b" />
+
+  <section class="bande">
+    <div class="cadre">
+      <h2>Comment vont nos rivières ?</h2>
+      <p class="chapo">Le plan départemental 2024-2029 a passé en revue {diagnostic.secteurs.length} secteurs du bassin de la Truyère et du Bès. Choisissez une rivière.</p>
+      <Secteurs />
+      <div class="boutons"><a class="bouton" href={url('/gestion-des-milieux/etat-des-rivieres/')}>Voir la carte</a><a class="bouton" href={url('/gestion-des-milieux/plan-de-gestion/')}>Notre plan de gestion</a></div>
+    </div>
+  </section>
+
+  <Galerie titre="Autour de la truite" />
+
+
+  <section class="bande">
+    <div class="cadre duo hauts">
+      <div class="monte">
+        <h2 class="moyen">Sur le terrain</h2>
+        {vedette && (
+          <a class="vedette" href={url(`/gestion-des-milieux/actions/${vedette.id}/`)}>
+            {vedette.data.image && <Figure src={vedette.data.image} alt={vedette.data.imageAlt ?? ''} ratio="16 / 9" />}
+            <h3>{vedette.data.title}</h3>
+            <p>{vedette.data.description}</p>
+          </a>
+        )}
+        <ul class="lignes">{autres.map((a) => <li><a href={url(`/gestion-des-milieux/actions/${a.id}/`)}>{a.data.title}</a><span>{a.data.lieu}, {a.data.periode.charAt(0).toLowerCase() + a.data.periode.slice(1)}</span></li>)}</ul>
+      </div>
+      <div class="monte">
+        <h2 class="moyen">Le débit avant de partir</h2>
+        <Debits />
+        <p>Trop d’eau, la pêche est risquée. Pas assez, les truites souffrent : mieux vaut les laisser.</p>
+        <a class="bouton" href={url('/gestion-des-milieux/etat-des-rivieres/')}>Toutes les stations</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande--fond">
+    <div class="cadre duo hauts">
+      <div>
+        <h2 class="moyen">Actualités</h2>
+        <a class="bouton" href={url('/actualites/')}>Toutes les actualités</a>
+      </div>
+      <ul class="lignes">
+        {actualites.map((a) => (
+          <li><a href={url(`/actualites/${a.id}/`)}>{a.data.title}</a><span><time datetime={a.data.date.toISOString().slice(0, 10)}>{formatDate(a.data.date)}</time></span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .titre { flex: 1 1 100%; }
+  .titre h1 { max-width: 9.5em; margin-bottom: 1.25rem; font-size: clamp(3.4rem, 10.4vw, 9.5rem); line-height: 0.9; }
+  .titre p { max-width: 27em; margin: 0; font-size: 1.3125rem; line-height: 1.45; }
+  @media (min-width: 48rem) { .titre { flex: 1 1 26rem; } .titre h1 { margin-right: -12em; } }
+
+  .bande .chapo { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .plein { position: relative; display: flex; align-items: flex-end; min-height: min(46rem, 90svh); overflow: hidden; }
+  .plein :global(.photo) { position: absolute; inset: 0; }
+  .plein::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgb(7 18 15 / 0.94) 0%, rgb(7 18 15 / 0.55) 45%, rgb(7 18 15 / 0) 85%); }
+  .plein .cadre { position: relative; z-index: 2; padding-block: 12rem 4rem; }
+  .plein h2 { max-width: 9em; font-size: clamp(3rem, 7.4vw, 6.5rem); line-height: 0.95; }
+  .plein p { max-width: 32em; font-size: 1.3125rem; line-height: 1.45; }
+
+  .hauts { align-items: start; }
+  .moyen { margin-bottom: 1.5rem; font-size: clamp(2.375rem, 4.8vw, 4.25rem); }
+  .vedette { display: block; color: var(--texte-doux); text-decoration: none; }
+  .vedette h3 { margin: 1.1rem 0 0.4rem; font-size: 2.25rem; }
+  .vedette:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+  .lignes { margin: 0; padding: 0; list-style: none; }
+  .lignes li { padding-block: 1.1rem; border-top: 1px solid var(--filet); }
+  .lignes a { display: block; font: 400 clamp(1.625rem, 2.4vw, 2rem) / 1.15 var(--titre); color: var(--texte); text-decoration: none; }
+  .lignes a:hover { text-decoration: underline; text-underline-offset: 0.14em; }
+  .lignes span { color: var(--texte-doux); font-size: 1rem; }
+</style>

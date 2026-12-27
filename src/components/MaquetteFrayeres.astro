@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import app from '../assets/maquette/app.png';
+import { photo, reglages } from '../lib/territoire';
+import { url } from '../lib/url';
+const { v } = Astro.props as { v: 'a' | 'b' | 'c' };
+const lien = reglages.frayeresUrl;
+const etapes = [['Repérez', 'un dôme de graviers clairs, depuis la berge.'], ['Photographiez', 'et relevez votre position, sans entrer dans l’eau.'], ['Envoyez', 'votre observation depuis l’application.']];
+---
+{v === 'a' && (
+  <section class="app">
+    <div class="cadre">
+      <div class="texte-app">
+        <p class="saison"><i aria-hidden="true"></i>En ce moment, les truites fraient</p>
+        <h2>Vous avez vu une frayère ? Signalez-la.</h2>
+        <ol>{etapes.map(([t, d]) => <li><strong>{t}</strong> {d}</li>)}</ol>
+        <div class="boutons"><a class="bouton bouton--accent grand" href={lien}>Ouvrir l’application<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="bouton" href={`${lien}#guide`}>Comment la reconnaître</a></div>
+        <p class="note">Gratuite, sans compte et sans installation. Développée par Anastomose.</p>
+      </div>
+      <a class="telephone" href={lien} aria-label="Ouvrir l’application"><Image src={app} alt="" width={560} /></a>
+      <div class="qr"><img src={url('/qr-maquette.svg')} alt="" width="150" height="150" /><p>Sur ordinateur ? Scannez pour l’ouvrir sur votre téléphone.</p></div>
+    </div>
+  </section>
+)}
+{v === 'b' && (
+  <section class="plein">
+    <Image src={photo('truite-graviers')} alt="" widths={[640, 1000, 1500, 1800]} sizes="100vw" class="photo" />
+    <div class="cadre">
+      <div>
+        <p class="saison"><i aria-hidden="true"></i>En ce moment, les truites fraient</p>
+        <h2>Aidez-nous à trouver les frayères</h2>
+        <p class="intro">Depuis la berge, repérez leurs nids dans les graviers et signalez-les avec votre téléphone.</p>
+        <div class="boutons"><a class="bouton bouton--accent grand" href={lien}>Ouvrir l’application<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="bouton" href={`${lien}#guide`}>Comment les reconnaître</a></div>
+      </div>
+      <div class="qr"><img src={url('/qr-maquette.svg')} alt="" width="150" height="150" /><p>Scannez pour l’ouvrir sur votre téléphone.</p></div>
+    </div>
+  </section>
+)}
+{v === 'c' && (
+  <aside class="ruban">
+    <div class="cadre">
+      <Image src={photo('truite-graviers')} alt="" width={220} height={150} fit="cover" class="vignette" />
+      <p><strong>En ce moment, les truites fraient.</strong> Un nid repéré depuis la berge ? Signalez-le avec votre téléphone.</p>
+      <a class="bouton bouton--accent" href={lien}>Ouvrir l’application<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </aside>
+)}
+<style>
+  .saison { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-weight: 600; color: var(--accent); }
+  .saison i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0.3rem rgb(255 106 74 / 0.25); }
+  .bouton svg { margin-left: 0.6rem; }
+  .grand { min-height: 4rem; padding-inline: 2.25rem; font-size: 1.3125rem; }
+  .qr { text-align: center; } .qr img { display: block; margin: 0 auto 0.75rem; border-radius: 0.75rem; } .qr p { max-width: 13em; margin: 0 auto; font-size: 1rem; line-height: 1.35; color: var(--texte-doux); }
+
+  .app { overflow: hidden; background: var(--panneau); }
+  .app .cadre { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 6vw, 5.5rem) 0; }
+  .app h2 { max-width: 9em; margin-bottom: 1.5rem; font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 0.97; }
+  .app ol { margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: e; }
+  .app li { counter-increment: e; display: block; position: relative; padding: 0.5rem 0 0.5rem 3rem; font-size: 1.1875rem; }
+  .app li::before { content: counter(e); position: absolute; left: 0; top: 0.1rem; font: 400 2.25rem/1.2 var(--titre); color: var(--accent); }
+  .app .note { margin-top: 1.25rem; }
+  .telephone { display: block; align-self: end; justify-self: center; width: min(20rem, 78vw); max-height: 33rem; overflow: hidden; border: 0.6rem solid #030807; border-bottom: 0; border-radius: 2.6rem 2.6rem 0 0; box-shadow: 0 0 0 1px rgb(238 243 236 / 0.3), 0 -1rem 4rem rgb(0 0 0 / 0.45); }
+  .telephone :global(img) { display: block; width: 100%; height: auto; }
+  .app .qr { display: none; }
+  @media (min-width: 62rem) { .app .cadre { grid-template-columns: 1fr 20rem 13rem; align-items: center; column-gap: 3.5rem; } .texte-app { padding-bottom: 5.5rem; } .app .qr { display: block; padding-bottom: 5.5rem; } }
+
+  .plein { position: relative; display: flex; align-items: flex-end; min-height: min(46rem, 90svh); overflow: hidden; }
+  .plein :global(.photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .plein::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgb(7 18 15 / 0.96) 0%, rgb(7 18 15 / 0.6) 50%, rgb(7 18 15 / 0) 90%); }
+  .plein .cadre { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; padding-block: 12rem 4rem; }
+  .plein h2 { max-width: 9em; margin-bottom: 1rem; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.95; }
+  .intro { max-width: 32em; font-size: 1.3125rem; line-height: 1.45; }
+  @media (max-width: 61.99rem) { .plein .qr { display: none; } }
+
+  .ruban { background: var(--panneau); border-bottom: 1px solid var(--filet); }
+  .ruban .cadre { display: flex; align-items: center; gap: 1.75rem; padding-block: 1.1rem; }
+  .ruban p { flex: 1; margin: 0; font-size: 1.25rem; line-height: 1.4; } .ruban strong { color: var(--accent); }
+  .ruban :global(.vignette) { flex: none; width: 7rem; height: 4.75rem; object-fit: cover; border-radius: 0.5rem; }
+  @media (max-width: 47.99rem) { .ruban .cadre { flex-wrap: wrap; } .ruban :global(.vignette) { width: 5rem; height: 5rem; } .ruban .bouton { width: 100%; justify-content: center; } }
+</style>
