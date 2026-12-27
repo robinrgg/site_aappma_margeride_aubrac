@@ -32,3 +32,12 @@ test('la confluence est trouvée depuis les deux cours d’eau', () => {
 test('chemin relie deux limites à travers les morceaux', () => {
   assert.equal(chemin(riviere, riviere.source, riviere.exutoire).length, 4);
 });
+
+test('à une bifurcation, le bras principal est suivi même s’il est plus long', () => {
+  const principal = [[3, 44], [3.002, 44.005], [3, 44.01]];
+  const secondaire = [[3, 44], [3, 44.01]];
+  const suite = [[3, 44.01], [3, 44.02]];
+  assert.equal(chemin(graphe([principal, secondaire, suite]), '3.000000,44.000000', '3.000000,44.020000').length, 3);
+  const pese = graphe([principal, secondaire, suite], [1, 4.8, 1]);
+  assert.deepEqual(chemin(pese, '3.000000,44.000000', '3.000000,44.020000')[1], [3.002, 44.005]);
+});
