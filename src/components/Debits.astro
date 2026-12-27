@@ -17,7 +17,7 @@ const lieu = (nom: string) => nom.replace(/^.*? (à|au) /, '$1 ').replace(/ \[.*
 <dl class="debits" id="debits">
   {stations.map((s) => <div data-station={s[0]}><dt>{s[4]} <span>{lieu(s[3])}</span></dt><dd>…</dd></div>)}
 </dl>
-<p class="note" id="debits-note">Débits en m³/s. Source : Hub’Eau, données brutes.</p>
+<p class="note" id="debits-note">Débits en m³/s.</p>
 <script>
   const liste = document.getElementById('debits');
   const note = document.getElementById('debits-note');
@@ -41,7 +41,7 @@ const lieu = (nom: string) => nom.replace(/^.*? (à|au) /, '$1 ').replace(/ \[.*
     })).then((dates) => {
       const connues = dates.filter((d): d is Date => d !== null);
       note.textContent = connues.length
-        ? `Mesures du ${heure.format(new Date(Math.min(...connues.map(Number))))} ou plus récentes. Source : Hub’Eau, données brutes.`
+        ? `Mesures du ${heure.format(new Date(Math.min(...connues.map(Number))))} ou plus récentes.`
         : 'Le service Hub’Eau ne répond pas pour le moment.';
     });
   }

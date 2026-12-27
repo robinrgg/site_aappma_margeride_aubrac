@@ -35,7 +35,7 @@ const listes = [
       <ul class="colonnes">{lieux.tables.map((t) => <li>{t.nom}</li>)}</ul>
       <AFournir>position GPS des tables, pour les placer sur la carte</AFournir>
     </section>
-    <p class="note">Source : {parcours.source}. <a href={url('/pecher/reglementation/')}>Lire toute la réglementation</a>.</p>
+    <p class="note"><a href={url('/pecher/reglementation/')}>Lire toute la réglementation</a>.</p>
   </div>
 </Page>
 <style>
