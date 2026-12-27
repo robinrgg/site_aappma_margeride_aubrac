@@ -147,6 +147,12 @@ if (conteneur && panneau && contenu && fermer && etat) {
     if (net) L.polyline(ligne, { color: '#fff', weight: 11, opacity: 0.9, interactive: false }).addTo(couche);
     const pane = net ? 'overlayPane' : 'regles';
     const trait = L.polyline(ligne, { opacity: 0.95, ...style, pane, interactive: false }).addTo(couche);
+    // De loin, les pointillés d'une courte réserve disparaîtraient : trait plein sous le niveau 13.
+    if (p.type === 'reserve') {
+      const adapter = () => trait.setStyle(carte.getZoom() < 13 ? { dashArray: '', lineCap: 'round' } : { dashArray: style.dashArray, lineCap: style.lineCap });
+      carte.on('zoomend', adapter);
+      adapter();
+    }
     const surligner = () => {
       trait.setStyle({ weight: (style.weight ?? 5) + 5 });
       return () => trait.setStyle({ weight: style.weight });
@@ -157,11 +163,6 @@ if (conteneur && panneau && contenu && fermer && etat) {
       .bindTooltip(ficheTroncon(p).querySelector('h2')!.textContent!, { sticky: true })
       .on('click', montrer)
       .addTo(couche);
-    // De loin, un court parcours serait invisible : repère au milieu.
-    if (net) {
-      const milieu = ligne[Math.floor(ligne.length / 2)];
-      L.circleMarker(milieu, { radius: 6, weight: 2.5, color: '#fff', fillColor: style.color, fillOpacity: 1 }).on('click', montrer).addTo(couche);
-    }
     troncons.set(p.id, { bornes: L.latLngBounds(ligne), couche: COUCHE[p.type], ouvrir: montrer });
   }
 
