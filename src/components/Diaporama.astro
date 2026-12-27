@@ -7,7 +7,7 @@ import { diaporama } from '../lib/territoire';
 <section class="diapo" aria-label="Accueil" data-diaporama>
   {diaporama.map((d, i) => (
     <div class:list={['diapo__vue', i === 0 && 'est-active']} data-legende={d.legende}>
-      <Image src={d.photo} alt={d.alt} widths={[640, 1000, 1500, 2048].filter((l) => l <= d.photo.width)} sizes="100vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} class={`photo cadrage-${d.cadrage}`} />
+      <Image src={d.photo} alt={d.alt} widths={[640, 860, 1200, 1600, 2048].filter((l) => l <= d.photo.width)} quality={70} sizes="100vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} class={`photo cadrage-${d.cadrage}`} />
     </div>
   ))}
   <div class="cadre diapo__texte">
@@ -34,8 +34,13 @@ import { diaporama } from '../lib/territoire';
     let lecture = !reduit.matches;
     let minuterie = 0;
 
+    // Une photo n'est téléchargée que juste avant son tour (display: none la retient).
+    const preparer = (n: number) => vues[(n + vues.length) % vues.length].classList.add('est-prete');
+
     const afficher = (n: number) => {
       actuelle = (n + vues.length) % vues.length;
+      preparer(actuelle);
+      void vues[actuelle].offsetWidth; // pour que le fondu parte de zéro
       vues.forEach((v, i) => v.classList.toggle('est-active', i === actuelle));
       segments.forEach((s, i) => {
         s.classList.remove('est-active', 'est-faite');
@@ -51,7 +56,10 @@ import { diaporama } from '../lib/territoire';
       clearTimeout(minuterie);
       zone.classList.toggle('est-en-lecture', lecture);
       pause.setAttribute('aria-label', lecture ? 'Mettre le diaporama en pause' : 'Lancer le diaporama');
-      if (lecture && !document.hidden) minuterie = window.setTimeout(() => afficher(actuelle + 1), DUREE);
+      if (lecture && !document.hidden) {
+        if (document.readyState === 'complete') preparer(actuelle + 1);
+        minuterie = window.setTimeout(() => afficher(actuelle + 1), DUREE);
+      }
     };
 
     segments.forEach((s, i) => s.addEventListener('click', () => afficher(i)));
@@ -70,11 +78,13 @@ import { diaporama } from '../lib/territoire';
     }, { passive: true });
     zone.classList.add('est-pret');
     planifier();
+    addEventListener('load', () => { if (lecture) preparer(actuelle + 1); });
   }
 </script>
 <style>
   .diapo { position: relative; display: flex; align-items: flex-end; min-height: max(38rem, min(100svh, 58rem)); overflow: hidden; }
   .diapo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(7 18 15 / 0.72) 0%, rgb(7 18 15 / 0.05) 28%, rgb(7 18 15 / 0.18) 50%, rgb(7 18 15 / 0.92) 100%); }
+  .diapo__vue:not(.est-active, .est-prete) { display: none; }
   .diapo__vue { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s 1.6s; }
   .diapo__vue.est-active { opacity: 1; visibility: visible; transition: opacity 1.6s ease; }
   @media (prefers-reduced-motion: no-preference) {

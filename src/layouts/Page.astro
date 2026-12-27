@@ -15,7 +15,7 @@ const tete = image ? { image, cadrage: 'centre' } : entete(chemin);
 ---
 <Base titre={titre} description={description ?? chapo} surPhoto={Boolean(tete)}>
   <div class:list={['tete', tete && 'tete--photo', large && 'tete--courte']}>
-    {tete && <Image src={tete.image} alt="" widths={[640, 1000, 1500, 2048].filter((l) => l <= tete.image.width)} sizes="100vw" loading="eager" fetchpriority="high" class={`photo tete__photo cadrage-${tete.cadrage}`} />}
+    {tete && <Image src={tete.image} alt="" widths={[640, 860, 1200, 1600, 2048].filter((l) => l <= tete.image.width)} sizes="100vw" loading="eager" fetchpriority="high" quality={72} class={`photo tete__photo cadrage-${tete.cadrage}`} />}
     <div class="cadre tete__texte">
       {parent && <p class="ariane"><a href={url(parent.href)}>{parent.label}</a></p>}
       <h1>{titre}</h1>

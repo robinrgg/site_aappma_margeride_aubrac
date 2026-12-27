@@ -16,7 +16,7 @@ const { titre } = Astro.props;
   <div class="rail" tabindex="0" role="region" aria-label={`${titre}, galerie de photos`}>
     {galerie.map((g) => (
       <figure class:list={[g.large && 'large']}>
-        <div><Image src={g.photo} alt={g.alt} widths={[500, 800, 1200]} sizes={g.large ? '(min-width: 60rem) 45rem, 80vw' : '(min-width: 60rem) 25rem, 76vw'} class={`photo cadrage-${g.cadrage}`} /></div>
+        <div><Image src={g.photo} alt={g.alt} widths={[500, 800, 1200]} sizes={g.large ? '(min-width: 60rem) 45rem, 80vw' : '(min-width: 60rem) 25rem, 76vw'} quality={72} class={`photo cadrage-${g.cadrage}`} /></div>
         <figcaption><strong>{g.titre}</strong>{g.texte}</figcaption>
       </figure>
     ))}

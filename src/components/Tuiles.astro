@@ -11,7 +11,7 @@ const { pages } = Astro.props;
     const e = entete(href);
     return (
       <li class="monte"><a href={url(href)}>
-        <span class="vue">{e && <Image src={e.image} alt="" widths={[400, 700, 1000]} sizes="(min-width: 60rem) 26rem, (min-width: 40rem) 48vw, 92vw" class={`photo cadrage-${e.cadrage}`} />}</span>
+        <span class="vue">{e && <Image src={e.image} alt="" widths={[400, 700, 1000]} sizes="(min-width: 60rem) 26rem, (min-width: 40rem) 48vw, 92vw" quality={72} class={`photo cadrage-${e.cadrage}`} />}</span>
         <strong>{titre}</strong>{texte}
       </a></li>
     );
