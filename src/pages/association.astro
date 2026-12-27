@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import AFournir from '../components/AFournir.astro';
-import { reglages } from '../lib/territoire';
+import { equipe, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
 ---
 <Page titre="L’association" chapo="Des pêcheurs bénévoles qui gèrent, surveillent et réparent les rivières du nord-ouest de la Lozère.">
@@ -18,8 +18,11 @@ import { url } from '../lib/url';
       <li>Nous apprenons aux jeunes à pêcher et à connaître la rivière.</li>
     </ul>
     <h2>Le bureau et le conseil d’administration</h2>
-    <p>L’association est dirigée par un bureau et un conseil d’administration bénévoles. Pour les joindre, passez par <a href={url('/contact/')}>la page Contact</a>.</p>
-    <AFournir>composition du nouveau bureau : prénom, nom et fonction, avec l’accord de chacun</AFournir>
+    <p>Tous sont bénévoles. Pour les joindre, passez par <a href={url('/contact/')}>la page Contact</a>.</p>
+    <ul class="equipe equipe--bureau">{equipe.bureau.map((m) => <li><strong>{m.nom}</strong>{m.role}</li>)}</ul>
+    <h3>Les autres membres du conseil</h3>
+    <ul class="equipe">{equipe.conseil.map((m) => <li><strong>{m.nom}</strong>{m.role}</li>)}</ul>
+    {equipe.conseil.some((m) => !m.role) && <AFournir>rôle des autres membres du conseil</AFournir>}
     <h2>Les gardes-pêche</h2>
     <p>Des gardes-pêche particuliers, assermentés, parcourent le territoire. Ils renseignent les pêcheurs, contrôlent les cartes et relèvent les infractions. Merci de leur réserver un bon accueil.</p>
     <h2>Nous rejoindre</h2>
@@ -30,4 +33,11 @@ import { url } from '../lib/url';
     </div>
   </div>
 </Page>
-<style>.premier { margin-top: 0; }</style>
+<style>
+  .premier { margin-top: 0; }
+  .equipe { display: grid; gap: 0 2rem; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); padding: 0; list-style: none; }
+  .equipe li { padding-block: 0.8rem; border-top: 1px solid var(--filet); color: var(--texte-doux); }
+  .equipe strong { display: block; font: 400 1.625rem/1.2 var(--titre); color: var(--texte); }
+  .equipe--bureau { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin-bottom: 2rem; }
+  .equipe--bureau strong { font-size: 2.125rem; }
+</style>

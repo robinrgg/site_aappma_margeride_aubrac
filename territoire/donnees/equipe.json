@@ -1,0 +1,38 @@
+{
+  "bureau": [
+    {
+      "nom": "Damien Rochefort",
+      "role": "Président"
+    },
+    {
+      "nom": "Léo Brun",
+      "role": "Trésorier"
+    },
+    {
+      "nom": "Julien Hernandez",
+      "role": "Secrétaire"
+    }
+  ],
+  "conseil": [
+    {
+      "nom": "Robin Reguig",
+      "role": "Référent technique et scientifique, étude des milieux"
+    },
+    {
+      "nom": "Pauline Brossas",
+      "role": ""
+    },
+    {
+      "nom": "Alexandre Burtin",
+      "role": ""
+    },
+    {
+      "nom": "Michel Conchon",
+      "role": ""
+    },
+    {
+      "nom": "Pascal Mary",
+      "role": ""
+    }
+  ]
+}

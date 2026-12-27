@@ -163,6 +163,24 @@ collections:
               - { name: texte, label: Texte, widget: string }
               - { name: large, label: Grand format, widget: boolean, default: false }
               - { name: cadrage, label: Partie à garder visible, widget: select, default: centre, options: [centre, haut, bas, gauche, droite] }
+      - name: equipe
+        label: Bureau et conseil
+        file: territoire/donnees/equipe.json
+        fields:
+          - name: bureau
+            label: Bureau
+            widget: list
+            summary: '{{nom}}, {{role}}'
+            fields:
+              - { name: nom, label: Prénom et nom, widget: string }
+              - { name: role, label: Fonction, widget: string }
+          - name: conseil
+            label: Autres membres du conseil
+            widget: list
+            summary: '{{nom}}'
+            fields:
+              - { name: nom, label: Prénom et nom, widget: string }
+              - { name: role, label: Rôle, widget: string, required: false, default: '' }
       - name: partenaires
         label: Partenaires
         file: territoire/donnees/partenaires.json
