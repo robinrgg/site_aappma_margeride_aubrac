@@ -5,7 +5,7 @@ import parcours from '../../../territoire/donnees/parcours.json';
 
 // Fiches des couches « pêche » : parcours no-kill, réserves, tailles, points de vente.
 
-export interface Troncon { id: string; type: string; taille?: number; nom?: string; texte?: string }
+export interface Troncon { id: string; type: string; taille?: number; nom?: string; texte?: string; verifie?: boolean }
 
 const metres = (m: number) => `${m.toLocaleString('fr-FR')} m`;
 
@@ -15,7 +15,7 @@ function fiche(type: string, titre: string, lieu: string, ...suite: (Node | null
     ...suite);
 }
 
-const SOURCE = () => h('p', { class: 'fiche__source' }, `Règles ${parcours.annee}. Tracé indicatif : les panneaux et l’arrêté préfectoral font foi.`);
+const SOURCE = (verifie = false) => h('p', { class: 'fiche__source' }, `Règles ${parcours.annee}. ${verifie ? 'Tracé vérifié par l’association. Sur place,' : 'Tracé approximatif :'} les panneaux et l’arrêté préfectoral font foi.`);
 
 const secteurDe = (id: string) => diagnostic.secteurs.find((s) => `d-${s.id}` === id);
 export const etatDe = (id: string) => (secteurDe(id)?.etat ?? 'conforme') as Etat;
@@ -45,7 +45,7 @@ export function ficheTroncon(t: Troncon): HTMLElement {
         h('dt', {}, 'Longueur'), h('dd', {}, metres(p.longueur)),
         p.aval ? h('dt', {}, 'Amont') : h('dt', {}, 'Lieu'), h('dd', {}, p.amont),
         p.aval ? h('dt', {}, 'Aval') : null, p.aval ? h('dd', {}, p.aval) : null),
-      SOURCE());
+      SOURCE(t.verifie));
   }
   if (t.type === 'marche-interdite') {
     return fiche('Règle particulière', 'Pas de pêche en marchant dans l’eau', t.nom ?? '',

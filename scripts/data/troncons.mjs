@@ -2,7 +2,7 @@
 //
 // Entrée  : territoire/carte/troncons.json (deux limites par tronçon)
 // Sortie  : public/data/carte/troncons.geojson
-// Source  : IGN BD TOPO, couche « cours d'eau » (Licence Ouverte Etalab 2.0)
+// Source  : IGN BD TOPO, tronçons hydrographiques (Licence Ouverte Etalab 2.0)
 //
 // Une limite s'écrit :
 //   [lon, lat]                       un point, rattaché au cours d'eau
@@ -10,6 +10,8 @@
 //   { "source": true }               la source du cours d'eau
 // Quand une seule limite est connue, "longueur" (en mètres) donne l'autre.
 // "decalage" (en mètres, positif vers l'aval) déplace la limite connue.
+//
+// "verifie" (mois) : position validée par l'association, signalée dans la fiche.
 //
 // Usage : npm run data:troncons
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
@@ -25,27 +27,37 @@ const lats = points.map((p) => p[1]);
 const marge = 0.01;
 const bbox = [Math.min(...lats) - marge, Math.min(...lons) - marge, Math.max(...lats) + marge, Math.max(...lons) + marge];
 
+// Tronçons des cours d'eau utiles, avec leur largeur : un bras secondaire ne doit pas être suivi.
+const noms = new Set(troncons.flatMap((t) => [t.cours, t.amont?.confluence, t.aval?.confluence]).filter(Boolean));
+const liste = [...noms].map((n) => `'${n.replaceAll("'", "''")}'`).join(',');
 const url = `${WFS}?${new URLSearchParams({
-  service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: 'BDTOPO_V3:cours_d_eau',
+  service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: 'BDTOPO_V3:troncon_hydrographique',
   outputFormat: 'application/json', srsName: 'EPSG:4326', count: '5000',
-  bbox: `${bbox.join(',')},urn:ogc:def:crs:EPSG::4326`,
+  cql_filter: `cpx_toponyme_de_cours_d_eau IN (${liste}) AND BBOX(geometrie,${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]},'EPSG:4326')`,
 })}`;
 const reponse = await fetch(url, { signal: AbortSignal.timeout(60_000) });
 if (!reponse.ok) throw new Error(`IGN : erreur ${reponse.status}`);
 const { features } = await reponse.json();
 
-/** Lignes [lon, lat][] regroupées par nom de cours d'eau. */
+const LARGEUR = { 'Entre 0 et 5 m': 1.6, 'Entre 5 et 15 m': 1.2, 'Entre 15 et 50 m': 1 };
+const poidsDe = (p) => (LARGEUR[p.classe_de_largeur] ?? 1.3) * (p.persistance === 'Intermittent' ? 3 : 1);
+
+/** Lignes [lon, lat][] et leur poids, regroupés par nom de cours d'eau. */
 const lignes = new Map();
 for (const f of features) {
-  const nom = f.properties.toponyme;
-  if (!nom) continue;
+  const nom = f.properties.cpx_toponyme_de_cours_d_eau;
   const parts = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
-  lignes.set(nom, [...(lignes.get(nom) ?? []), ...parts.map((l) => l.map((p) => p.slice(0, 2)))]);
+  const groupe = lignes.get(nom) ?? { traits: [], poids: [] };
+  for (const l of parts) {
+    groupe.traits.push(l.map((p) => p.slice(0, 2)));
+    groupe.poids.push(poidsDe(f.properties));
+  }
+  lignes.set(nom, groupe);
 }
 const reseaux = new Map();
 function reseau(nom) {
   if (!lignes.has(nom)) throw new Error(`Cours d'eau introuvable dans la BD TOPO : « ${nom} »`);
-  if (!reseaux.has(nom)) reseaux.set(nom, graphe(lignes.get(nom)));
+  if (!reseaux.has(nom)) reseaux.set(nom, graphe(lignes.get(nom).traits, lignes.get(nom).poids));
   return reseaux.get(nom);
 }
 
@@ -58,7 +70,7 @@ function limite(definition, cours) {
 }
 
 /** Allège une ligne (Douglas-Peucker) : écart maximal de quelques mètres, invisible sur la carte. */
-function alleger(ligne, tolerance = 4) {
+function alleger(ligne, tolerance) {
   if (ligne.length < 3) return ligne;
   const [a, b] = [ligne[0], ligne.at(-1)];
   const k = Math.cos((a[1] * Math.PI) / 180);
@@ -97,8 +109,8 @@ for (const t of troncons) {
   console.log(`${t.id.padEnd(28)} ${String(Math.round(metres)).padStart(6)} m  écart ${Math.round(ecart)} m`);
   sorties.push({
     type: 'Feature',
-    properties: { id: t.id, type: t.type, ...(t.taille ? { taille: t.taille } : {}), ...(t.nom ? { nom: t.nom } : {}), ...(t.texte ? { texte: t.texte } : {}) },
-    geometry: { type: 'LineString', coordinates: alleger(ligne).map(([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]) },
+    properties: { id: t.id, type: t.type, ...(t.taille ? { taille: t.taille } : {}), ...(t.nom ? { nom: t.nom } : {}), ...(t.texte ? { texte: t.texte } : {}), ...(t.verifie ? { verifie: true } : {}) },
+    geometry: { type: 'LineString', coordinates: alleger(ligne, t.type === 'no-kill' || t.type === 'reserve' ? 1 : 4).map(([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]) },
   });
 }
 await mkdir('public/data/carte', { recursive: true });

@@ -12,19 +12,23 @@ export function distance([x1, y1], [x2, y2]) {
 
 const cle = ([x, y]) => `${x.toFixed(6)},${y.toFixed(6)}`;
 
-export function graphe(lignes) {
+/**
+ * Réseau à partir de lignes. "poids" (une valeur par ligne, 1 par défaut) rend un bras moins
+ * attirant : là où la rivière se divise, le chemin suit le bras principal, pas le plus court.
+ */
+export function graphe(lignes, poids = []) {
   const points = new Map();
   const voisins = new Map(); // dans les deux sens
   const vers = new Map(); // sens de l'écoulement
   const recus = new Set();
   const lier = (m, a, b, d) => m.set(a, [...(m.get(a) ?? []), [b, d]]);
-  for (const ligne of lignes) {
+  for (const [n, ligne] of lignes.entries()) {
     for (let i = 0; i < ligne.length; i++) {
       points.set(cle(ligne[i]), ligne[i]);
       if (i === 0) continue;
       const [a, b] = [cle(ligne[i - 1]), cle(ligne[i])];
       if (a === b) continue;
-      const d = distance(ligne[i - 1], ligne[i]);
+      const d = distance(ligne[i - 1], ligne[i]) * (poids[n] ?? 1);
       lier(voisins, a, b, d);
       lier(voisins, b, a, d);
       lier(vers, a, b, d);
@@ -87,7 +91,7 @@ export function confluence(g, autre) {
   return a.ecart <= b.ecart ? a : { noeud: g.exutoire, ecart: b.ecart };
 }
 
-/** Ligne la plus courte entre deux nœuds. */
+/** Ligne la plus directe entre deux nœuds, par les bras principaux. */
 export function chemin(g, depart, arrivee) {
   const { avant } = dijkstra(g, depart, arrivee);
   const cles = [arrivee];
