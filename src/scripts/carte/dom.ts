@@ -45,5 +45,7 @@ export function formatDebit(value: number | null | undefined): string {
 export function capitalize(text: string | null): string {
   if (!text) return '';
   if (text !== text.toUpperCase()) return text;
-  return text.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, letter: string) => sep + letter.toUpperCase());
+  return text.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, letter: string) => sep + letter.toUpperCase())
+    // Les petits mots restent en minuscules : Monts-de-Randon, Saint-Chély-d'Apcher.
+    .replace(/([\s-])(De|Du|Des|La|Le|Les|Sur|En|D|L)(?=[\s'-])/g, (_, sep: string, mot: string) => sep + mot.toLowerCase());
 }

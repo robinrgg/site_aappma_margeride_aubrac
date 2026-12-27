@@ -93,7 +93,7 @@ code_sandre;nom_latin;nom_commun;afficher
 2133;Rutilus rutilus;Gardon;oui
 2045;Salaria fluviatilis;Blennie;oui
 2220;Salmo salar;Saumon atlantique;oui
-2221;Salmo trutta fario;Truite de riviere;oui
+2221;Salmo trutta fario;Truite fario;oui
 2224;Salmo trutta trutta;Truite de mer;oui
 2212;Salmonidae;Salmonidé indéterminé (Salmonidae);non
 2227;Salvelinus fontinalis;Saumon de fontaine;oui
@@ -101,8 +101,8 @@ code_sandre;nom_latin;nom_commun;afficher
 2135;Scardinius erythrophthalmus;Rotengle;oui
 36360;Scardinius hesperidicus;Rotengle italien;oui
 2238;Silurus glanis;Silure glane;oui
-31041;Squalius cephalus;Chevaine;oui
-31757;Squalius laietanus;Chevaine catalan;oui
+31041;Squalius cephalus;Chevesne;oui
+31757;Squalius laietanus;Chevesne catalan;oui
 25609;Telestes souffia;Blageon;oui
 2247;Thymallus thymallus;Ombre commun;oui
 2137;Tinca tinca;Tanche;oui
