@@ -21,7 +21,7 @@
 .carte {
   height: min(78vh, 52rem);
   min-height: 26rem;
-  background: #edf0e4;
+  background: #f4f6ee;
 }
 
 /* Sur téléphone, la carte laisse dépasser la page pour qu'on puisse toujours la faire défiler. */
@@ -477,25 +477,25 @@
 .graph__seuil-label--qmna5 { fill: #ff9a7c; }
 
 /* Fond : relief ombré, voile hors du territoire, rivières dessinées. Le plan IGN n'arrive que de près. */
-.fond-plan { filter: saturate(0.35) contrast(0.88) brightness(1.06); }
-.carte--pres .fond-plan { filter: saturate(0.85) contrast(0.95) brightness(1.03); }
+.fond-plan { filter: saturate(0.85) contrast(0.95) brightness(1.03); }
 .pane-relief { z-index: 250; mix-blend-mode: multiply; opacity: 0.22; pointer-events: none; }
 .carte--loin .pane-relief { opacity: 0.62; }
+.pane-papier { z-index: 220; pointer-events: none; }
 .pane-voile { z-index: 260; pointer-events: none; }
 .pane-rivieres { z-index: 330; pointer-events: none; }
 .pane-noms { z-index: 450; pointer-events: none; }
 
-/* Noms des cours d'eau : au-dessus des tracés, cernés de clair pour rester lisibles partout. */
+/* Noms des cours d'eau, dans l'esprit de ceux du plan IGN. */
 .nom-riviere svg { overflow: visible; }
 .nom-riviere text {
-  fill: #14506b;
+  fill: #1f6a94;
   stroke: #f7f9f2;
-  stroke-width: 4px;
+  stroke-width: 3px;
   stroke-linejoin: round;
   paint-order: stroke;
-  font-family: var(--titre);
+  font-family: var(--corps);
   font-style: italic;
-  letter-spacing: 0.02em;
+  font-weight: 600;
 }
 .carte--photos .nom-riviere text { fill: #d9f3fa; stroke: rgb(7 18 15 / 0.85); }
 
@@ -511,6 +511,9 @@
 .carte--photos .bourg span { color: #fff; text-shadow: 0 0 4px #07120f, 0 0 4px #07120f, 0 0 8px #07120f; }
 
 .point { display: grid; place-items: center; }
+/* Le clic suit le disque dessiné, même quand il est écarté de son voisin. */
+.leaflet-marker-icon.leaflet-interactive.point, .point svg { pointer-events: none; }
+.point svg > circle:first-child { pointer-events: all; }
 .point svg { filter: drop-shadow(0 1px 2px rgb(7 18 15 / 0.45)); transition: scale 0.15s; }
 .point:hover svg, .point:focus-visible svg { scale: 1.2; }
 @media (prefers-reduced-motion: reduce) { .point svg { transition: none; } }
@@ -528,8 +531,6 @@
 .leaflet-bar a.leaflet-disabled { background: var(--panneau); color: var(--texte-doux); opacity: 0.7; }
 .leaflet-control-scale-line { border: 0; border-bottom: 2px solid #1c2b24; background: rgb(247 249 242 / 0.8); color: #07120f; text-shadow: none; }
 .leaflet-container .leaflet-control-attribution { background: rgb(247 249 242 / 0.85); color: #07120f; }
-.carte--loin .leaflet-control-scale-line, .leaflet-container.carte--loin .leaflet-control-attribution { border-color: var(--texte-doux); background: transparent; color: var(--texte); }
-.leaflet-container.carte--loin .leaflet-control-attribution a { color: var(--eau); }
 /* Le choix du fond reste accessible quand une fiche est ouverte. */
 @media (min-width: 56rem) { .carte-wrap:has(.fiche-panneau:not([hidden])) .leaflet-top.leaflet-right { right: 26rem; } }
 .leaflet-control-layers, .leaflet-touch .leaflet-control-layers { padding: 0.25rem; border: 0; border-radius: 1.5rem; background: var(--panneau); color: var(--texte); box-shadow: var(--shadow); }

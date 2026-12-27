@@ -5,7 +5,7 @@ import type { Feature, FeatureCollection, LineString } from 'geojson';
 import { url } from '../../lib/url';
 import { chargerHydro, chargerPoissons } from './donnees';
 import { COULEUR_HYDRO, couleurIpr } from './couleurs';
-import { ZOOM_IGN, ZOOM_PLAN, chargerFond, nommer } from './fond';
+import { ZOOM_PLAN, chargerFond, nommer } from './fond';
 import { BANDES, BORD, COULEUR_TABLE, COULEUR_VENTE, MARCHE, RIVIERE, TRACES, pastille, type Glyphe } from './signes';
 import { ficheHydro, fichePoisson } from './fiches';
 import { etatDe, ficheDepositaire, ficheTable, ficheTroncon, type Troncon } from './fiches-peche';
@@ -37,7 +37,8 @@ if (conteneur && panneau && contenu && fermer && etat) {
 
   const territoire = L.geoJSON(JSON.parse(territoireBrut) as FeatureCollection, {
     interactive: false,
-    style: { color: '#fff', weight: 1.5, opacity: 0.9, fill: false },
+    pane: 'voile', // sous les rivières qui font la limite
+    style: { color: '#1f3b2d', weight: 2, fill: false },
   });
   const limites = territoire.getBounds();
   const tactile = window.matchMedia('(pointer: coarse)').matches;
@@ -49,6 +50,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
     maxBounds: limites.pad(0.6),
   });
   carte.createPane('relief').classList.add('pane-relief');
+  carte.createPane('papier').classList.add('pane-papier');
   carte.createPane('voile').classList.add('pane-voile');
   carte.createPane('rivieres').classList.add('pane-rivieres');
   carte.createPane('regles').style.zIndex = '320'; // bandes larges, sous les rivières
@@ -67,26 +69,25 @@ if (conteneur && panneau && contenu && fermer && etat) {
     f.geometry.type === 'Polygon' ? [f.geometry.coordinates[0]] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map((p) => p[0]) : []);
   const voile = L.polygon(
     [[[-85, -180], [-85, 180], [85, 180], [85, -180]], ...anneaux.map((a) => a.map(([x, y]) => [y, x] as L.LatLngTuple))] as L.LatLngExpression[][],
-    { pane: 'voile', stroke: false, fillColor: '#07120f', fillOpacity: 0.86, interactive: false },
+    { pane: 'voile', stroke: false, fillColor: '#fff', fillOpacity: 0.5, interactive: false },
   ).addTo(carte);
   territoire.addTo(carte);
+  // De loin, ce fond uni couvre le plan IGN à l'intérieur du territoire : on y voit la carte dessinée.
+  const papier = L.polygon(anneaux.map((a) => [a.map(([x, y]) => [y, x] as L.LatLngTuple)]), { pane: 'papier', stroke: false, fillColor: '#e9eedd', fillOpacity: 1, interactive: false });
 
-  // De loin, un fond dessiné, sans le plan IGN ; de près, le plan et un voile plus léger.
+  // De loin, un fond dessiné dans le territoire ; de près, le plan IGN. Autour, un voile blanc transparent.
   let fondDessine = true;
   const surPlan = () => carte.hasLayer(plan);
   let renommer = () => {}; // replace les noms des cours d'eau
-  const dansTerritoire = ({ lat, lng }: L.LatLng) => anneaux.reduce((oui, a) => a.reduce((o, p, i) => {
-    const q = a[i ? i - 1 : a.length - 1];
-    return (p[1] > lat) !== (q[1] > lat) && lng < ((q[0] - p[0]) * (lat - p[1])) / (q[1] - p[1]) + p[0] ? !o : o;
-  }, oui), false);
   function adapterFond() {
     const z = carte.getZoom();
-    if (surPlan() && (z >= ZOOM_PLAN || !fondDessine)) planIgn.addTo(carte);
+    if (surPlan()) planIgn.addTo(carte);
     else planIgn.remove();
-    voile.setStyle({ fillOpacity: z < 11 ? 0.86 : z < 12 ? 0.72 : z < 13 ? 0.5 : z < 14 ? 0.3 : 0.12 });
+    if (surPlan() && z < ZOOM_PLAN && fondDessine) papier.addTo(carte);
+    else papier.remove();
+    voile.setStyle({ fillOpacity: z < ZOOM_PLAN ? 0.45 : z < 14 ? 0.35 : 0.15 });
     conteneur!.classList.toggle('carte--photos', !surPlan());
     conteneur!.classList.toggle('carte--loin', z < ZOOM_PLAN);
-    conteneur!.classList.toggle('carte--pres', z >= ZOOM_IGN);
   }
   carte.on('zoomend baselayerchange', adapterFond);
   const legende = document.querySelector<HTMLElement>('.legende');
@@ -132,9 +133,11 @@ if (conteneur && panneau && contenu && fermer && etat) {
   const couches = new Map<string, L.LayerGroup>();
   for (const nom of ['diagnostic', 'tailles', 'no-kill', 'reserves', 'depositaires', 'tables', 'debits', 'poissons']) couches.set(nom, L.layerGroup());
 
+  const PASTILLE = tactile ? 32 : 26;
   const points: { marque: L.Marker; couche: string }[] = [];
   function point(couche: string, lat: number, lon: number, nom: string, glyphe: Glyphe, couleur: string, construire: Construire) {
-    const icone = L.divIcon({ className: 'point', iconSize: [44, 44], html: pastille(glyphe, couleur, 26) });
+    // Seule la pastille répond au clic (voir carte.css) : deux points voisins restent faciles à distinguer.
+    const icone = L.divIcon({ className: 'point', iconSize: [PASTILLE, PASTILLE], html: pastille(glyphe, couleur, PASTILLE) });
     const marque =     L.marker([lat, lon], { icon: icone, alt: nom, keyboard: true, riseOnHover: true })
       .bindTooltip(nom, { className: 'etiquette', direction: 'top', offset: [0, -14] })
       .on('add', (e) => (e.target as L.Marker).getElement()?.setAttribute('aria-label', nom))
@@ -147,23 +150,24 @@ if (conteneur && panneau && contenu && fermer && etat) {
       .addTo(couches.get(couche)!);
     points.push({ marque, couche });
   }
-  /** Écarte les pastilles qui se couvrent, sans jamais les éloigner de plus d'une largeur. */
+  /** Écarte les pastilles qui se couvrent, pour que chacune se voie et se choisisse. */
   function ecarter() {
     const vus = points.filter((p) => carte.hasLayer(couches.get(p.couche)!)).map((p) => {
       const o = carte.latLngToLayerPoint(p.marque.getLatLng());
       return { e: p.marque.getElement(), o, x: o.x, y: o.y };
     });
-    for (let tour = 0; tour < 12; tour++) {
+    const ecart = PASTILLE + 4;
+    for (let tour = 0; tour < 24; tour++) {
       for (const [i, a] of vus.entries()) for (const b of vus.slice(i + 1)) {
         const [dx, dy] = [b.x - a.x || 0.1, b.y - a.y];
         const d = Math.hypot(dx, dy);
-        if (d >= 25) continue;
-        const pousse = (25 - d) / 2 / d;
+        if (d >= ecart) continue;
+        const pousse = (ecart - d) / 2 / d;
         a.x -= dx * pousse; a.y -= dy * pousse; b.x += dx * pousse; b.y += dy * pousse;
       }
     }
     for (const v of vus) {
-      const f = Math.min(1, 26 / (Math.hypot(v.x - v.o.x, v.y - v.o.y) || 1));
+      const f = Math.min(1, (PASTILLE * 2) / (Math.hypot(v.x - v.o.x, v.y - v.o.y) || 1));
       const image = v.e?.querySelector('svg');
       if (image) image.style.transform = `translate(${((v.x - v.o.x) * f).toFixed(1)}px, ${((v.y - v.o.y) * f).toFixed(1)}px)`;
     }
@@ -199,7 +203,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
       const couleur = BANDES[p.type === 'taille' ? `taille-${p.taille}` : p.type === 'diagnostic' ? `diagnostic-${etatDe(p.id)}` : p.type];
       tracer((n, c) => n * 2 + (c ? 9 : 2), { color: '#fff', opacity: 0.75 });
       tracer((n, c) => n * 1.8 + (c ? 4 : 0), { color: couleur, opacity: 0.92 });
-      tracer((n) => (n > 7 ? 4 : 0), { color: RIVIERE }); // de près, la rivière reste visible au milieu de la bande
+      tracer((n) => (n > 7 ? 4 : n > 6 ? 3 : 0), { color: RIVIERE }); // de près, la rivière reste visible au milieu de la bande
     }
     let choisi = false;
     const adapter = () => { const n = largeur(); traits.forEach(({ l, w }) => l.setStyle({ weight: w(n, choisi) })); };
@@ -212,10 +216,10 @@ if (conteneur && panneau && contenu && fermer && etat) {
       return () => { choisi = false; adapter(); };
     };
     const montrer = () => ouvrir(() => ficheTroncon(p), surligner);
-    // Zone de clic large et invisible : utilisable au doigt.
+    // Zone de clic invisible, plus large au doigt qu'à la souris.
     const fiche = ficheTroncon(p);
     const titre = [fiche.querySelector('h2'), fiche.querySelector('.fiche__type')].map((e) => e?.textContent).filter(Boolean).join(' · ');
-    L.polyline(ligne, { weight: 26, opacity: 0, pane })
+    L.polyline(ligne, { weight: tactile ? 26 : 16, opacity: 0, pane })
       .bindTooltip(titre, { sticky: true, className: 'etiquette', direction: 'top', offset: [0, -8] })
       .on('click', montrer)
       .addTo(couche);
@@ -312,7 +316,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
     else erreurs.push('Inventaires de poissons indisponibles.');
     if (h.status === 'fulfilled') h.value.stations.forEach((s) => point('debits', s.lat, s.lon, s.nom, 'vagues', COULEUR_HYDRO, (signal) => ficheHydro(s, signal)));
     else erreurs.push('Débits indisponibles.');
-    if (f.status === 'fulfilled') renommer = nommer(carte, f.value, { traces: visibles, planVisible: surPlan, dansTerritoire });
+    if (f.status === 'fulfilled') renommer = nommer(carte, f.value, { traces: visibles, planVisible: surPlan });
     else { fondDessine = false; adapterFond(); }
     ecarter();
     etat.textContent = erreurs.join(' ');
