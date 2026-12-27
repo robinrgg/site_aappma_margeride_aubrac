@@ -21,8 +21,9 @@
   },
   "formulairesActifs": false,
   "facebook": "",
-  "siege": "",
-  "rna": "",
+  "siege": "Mairie, rue Théophile-Roussel, 48200 Saint-Chély-d’Apcher",
+  "immatriculation": "SIRET 428 742 126 00017",
+  "histoire": "Elle est enregistrée depuis 1943 et s’appelait auparavant « La Gaulle Barrabande ».",
   "directeurPublication": "Damien Rochefort, président",
   "hebergeur": {
     "nom": "PlanetHoster Inc.",

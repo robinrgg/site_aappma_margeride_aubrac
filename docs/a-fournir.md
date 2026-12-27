@@ -12,22 +12,21 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 4 | Tracés exacts des parcours et réserves (GeoJSON, GPX ou points) | `territoire/carte/` |
 | 5 | Dates 2027 : ateliers jeunes, montage de mouches (et lieu), assemblée générale, chantiers | `donnees/agenda.json` |
 | 6 | Rôle des autres membres du conseil, et accord de chacun pour figurer sur le site | `donnees/equipe.json` |
-| 7 | Siège, et numéro RNA ou SIRET | `reglages.json` (Mentions légales) |
-| 8 | Liste des partenaires | `donnees/partenaires.json` |
-| 9 | Position GPS des tables de pique-nique | `donnees/lieux.json` |
-| 10 | Données de température et d'inventaires | carte |
-| 11 | Projets en cours ou prévus, même modestes : lieu, objectif, date, partenaires, photos | `territoire/projets/` |
-| 12 | Plan de gestion piscicole : calendrier, accord du bureau, document s'il existe | page Plan de gestion |
-| 13 | Fiches de secteur du plan départemental 2024-2029, à demander à la fédération | `donnees/diagnostic.json` |
+| 7 | Liste des partenaires | `donnees/partenaires.json` |
+| 8 | Position GPS des tables de pique-nique | `donnees/lieux.json` |
+| 9 | Données de température et d'inventaires | carte |
+| 10 | Projets en cours ou prévus, même modestes : lieu, objectif, date, partenaires, photos | `territoire/projets/` |
+| 11 | Plan de gestion piscicole : calendrier, accord du bureau, document s'il existe | page Plan de gestion |
+| 12 | Fiches de secteur du plan départemental 2024-2029, à demander à la fédération | `donnees/diagnostic.json` |
 
 ## À valider
 
 | N° | Quoi |
 |---|---|
-| 14 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
-| 15 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
-| 16 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
-| 17 | Durées de conservation des données et textes légaux |
+| 13 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
+| 14 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
+| 15 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
+| 16 | Durées de conservation des données et textes légaux |
 
 ## En janvier 2027
 
