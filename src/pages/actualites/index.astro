@@ -24,7 +24,7 @@ const actualites = (await getCollection('actualites', (a) => !a.data.draft)).sor
       <h2>Agenda</h2>
       {agenda.evenements.length
         ? <ul>{agenda.evenements.map((e) => <li><strong>{e.titre}</strong><br />{formatDate(new Date(e.date))}{e.horaires && `, ${e.horaires}`}{e.lieu && <><br />{e.lieu}</>}</li>)}</ul>
-        : <p>Les prochains rendez-vous seront annoncés ici. <a href={url('/jeunes-et-ateliers/')}>Voir les ateliers réguliers</a>.</p>}
+        : <p>Les prochains rendez-vous seront annoncés ici.</p>}
       {agenda.evenements.length === 0 && <AFournir>date de l’assemblée générale et des chantiers 2027</AFournir>}
     </aside>
   </div>

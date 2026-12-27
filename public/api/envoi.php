@@ -22,13 +22,8 @@ const CHAMPS = [
         'message' => ['Observations', 4000, true], 'nom' => ['Nom', 100, false],
         'telephone' => ['Téléphone', 30, false], 'email' => ['E-mail', 150, false],
     ],
-    'apn' => [
-        'nom' => ['Responsable légal', 100, true], 'telephone' => ['Téléphone', 30, true], 'email' => ['E-mail', 150, true],
-        'enfant' => ['Prénom de l’enfant', 60, true], 'age' => ['Âge', 2, true], 'niveau' => ['Expérience', 30, false],
-        'message' => ['Question', 2000, false],
-    ],
 ];
-const TITRES = ['contact' => 'Message du site', 'pollution' => 'SIGNALEMENT DE POLLUTION', 'apn' => 'Demande d’inscription APN'];
+const TITRES = ['contact' => 'Message du site', 'pollution' => 'SIGNALEMENT DE POLLUTION'];
 
 /** Adresse de base du site : /api/envoi.php → '' ; /essai/api/envoi.php → '/essai'. */
 function terminer(bool $envoye): never
@@ -148,9 +143,6 @@ foreach (CHAMPS[$type] as $cle => [$libelle, $max, $obligatoire]) {
 if ($valeurs['email'] !== '' && !filter_var($valeurs['email'], FILTER_VALIDATE_EMAIL)) {
     refuser('e-mail invalide');
 }
-if ($type === 'apn' && (!ctype_digit($valeurs['age']) || (int) $valeurs['age'] < 8 || (int) $valeurs['age'] > 17)) {
-    refuser('âge hors limites');
-}
 $destinataire = $config['destinataires'][$type] ?? $config['destinataires']['contact'] ?? '';
 if (!filter_var($destinataire, FILTER_VALIDATE_EMAIL)) {
     refuser('destinataire absent');
@@ -169,7 +161,6 @@ $corps .= "\n--\nEnvoyé depuis le site de l’association le " . (new DateTimeI
 $objet = TITRES[$type] . match ($type) {
     'contact' => ' : ' . $valeurs['sujet'],
     'pollution' => ' : ' . $valeurs['lieu'],
-    'apn' => '',
 };
 $entetes = ['From' => $config['expediteur'], 'MIME-Version' => '1.0', 'X-Mailer' => 'site-aappma'];
 if ($valeurs['email'] !== '') {

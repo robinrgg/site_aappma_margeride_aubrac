@@ -4,7 +4,7 @@
 import { reglages } from '../lib/territoire';
 import { url } from '../lib/url';
 import AFournir from './AFournir.astro';
-interface Props { type: 'contact' | 'pollution' | 'apn'; bouton: string; fichiers?: boolean }
+interface Props { type: 'contact' | 'pollution'; bouton: string; fichiers?: boolean }
 const { type, bouton, fichiers } = Astro.props;
 const actif = reglages.formulairesActifs;
 ---

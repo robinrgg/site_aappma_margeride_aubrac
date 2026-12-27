@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import AFournir from './AFournir.astro';
 import { logo, partenaires, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
-const emails = [['Contact général', reglages.emails.general], ['Jeunes et ateliers', reglages.emails.jeunes], ['Milieux aquatiques', reglages.emails.milieux]].filter(([, e]) => e);
+const emails = [['Contact général', reglages.emails.general], ['Milieux aquatiques', reglages.emails.milieux]].filter(([, e]) => e);
 ---
 <footer class="pied">
   <div class="cadre pied__titre">
