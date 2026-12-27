@@ -18,6 +18,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 10 | Projets en cours ou prévus, même modestes : lieu, objectif, date, partenaires, photos | `territoire/projets/` |
 | 11 | Plan de gestion piscicole : calendrier, accord du bureau, document s'il existe | page Plan de gestion |
 | 12 | Mode de gestion suivi par l'association, secteur par secteur, s'il diffère de celui du plan départemental | `donnees/diagnostic.json` |
+| 12 bis | Texte de la page « Comprendre la rivière », vide pour l'instant | éditeur, **Pages à compléter** |
 
 ## À valider
 

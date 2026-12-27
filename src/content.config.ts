@@ -25,7 +25,7 @@ const projets = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().max(120),
-      type: z.enum(['Suivi', 'Restauration', 'Sauvetage', 'Aménagement', 'Animation']),
+      type: z.enum(['Suivi', 'Restauration', 'Aménagement', 'Animation']),
       periode: z.string(),
       ordre: z.coerce.date(),
       lieu: z.string(),
@@ -39,6 +39,12 @@ const projets = defineCollection({
       lienTexte: z.string().optional(),
       draft: z.boolean().default(false),
     }).refine(avecAlt, message),
+});
+
+/** Pages dont le texte s'écrit dans l'éditeur : un fichier par page dans territoire/pages/. */
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './territoire/pages' }),
+  schema: z.object({ chapo: z.string().max(300).default('') }),
 });
 
 /** Espèces : contenu commun à toutes les AAPPMA (src/content/especes/). */
@@ -58,4 +64,4 @@ const especes = defineCollection({
     }),
 });
 
-export const collections = { actualites, projets, especes };
+export const collections = { actualites, projets, pages, especes };

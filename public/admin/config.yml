@@ -47,7 +47,7 @@ collections:
     create: true
     fields:
       - { name: title, label: Titre, widget: string }
-      - { name: type, label: Type, widget: select, options: [Suivi, Restauration, Sauvetage, Aménagement, Animation] }
+      - { name: type, label: Type, widget: select, options: [Suivi, Restauration, Aménagement, Animation] }
       - { name: periode, label: Période affichée, widget: string, hint: 'Exemple : Septembre 2027' }
       - { name: ordre, label: Date de classement, widget: datetime, time_format: false, format: YYYY-MM-DD }
       - { name: lieu, label: Lieu, widget: string }
@@ -61,6 +61,18 @@ collections:
       - { name: lienTexte, label: Texte du lien, widget: string, required: false }
       - { name: draft, label: Brouillon (non publié), widget: boolean, default: false, required: false }
       - { name: body, label: Texte, widget: markdown }
+
+  - name: pages
+    label: Pages à compléter
+    media_folder: ''
+    public_folder: '.'
+    files:
+      - name: comprendre
+        label: Comprendre la rivière
+        file: territoire/pages/comprendre-la-riviere.md
+        fields:
+          - { name: chapo, label: Phrase sous le titre, widget: text, required: false }
+          - { name: body, label: Texte, widget: markdown, required: false }
 
   - name: infos
     label: Infos pratiques

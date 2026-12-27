@@ -29,7 +29,7 @@
     "telephone": "01 76 60 41 43",
     "url": "https://www.planethoster.com/"
   },
-  "especes": ["truite-fario", "vairon", "goujon", "loche-franche", "chevesne", "spirlin", "brochet", "ecrevisse-pattes-blanches", "ecrevisse-signal"],
+  "especes": ["truite-fario", "vairon", "goujon", "loche-franche", "chevaine", "spirlin", "brochet", "ecrevisse-pattes-blanches", "ecrevisse-signal"],
   "modules": {
     "frayeres": true,
     "hebergements": true

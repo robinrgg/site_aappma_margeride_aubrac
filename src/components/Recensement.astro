@@ -1,0 +1,52 @@
+---
+// Recensement des frayères, sur l'accueil : la photo, l'écran de l'application et le bouton pour l'ouvrir.
+import { Image } from 'astro:assets';
+import { photo, reglages } from '../lib/territoire';
+import Fleche from './Fleche.astro';
+// QR code facultatif : territoire/qr-frayeres.svg, à refaire si "frayeresUrl" change.
+const qr = Object.values(import.meta.glob<string>('/territoire/qr-frayeres.svg', { eager: true, query: '?url', import: 'default' }))[0];
+const lien = reglages.frayeresUrl;
+// Le site est reconstruit chaque semaine : le texte suit la saison du frai.
+const frai = [10, 11, 0].includes(new Date().getMonth());
+---
+<section class="plein">
+  <Image src={photo('truite-graviers')} alt="Truite fario entre les galets, au fond de la rivière" widths={[640, 1000, 1500, 1800]} sizes="100vw" class="photo derive" />
+  <div class="cadre">
+    <div class="appel">
+      <h2>Aidez-nous à trouver les frayères</h2>
+      <p>{frai ? 'Les truites se reproduisent en ce moment.' : 'Les truites se reproduisent de novembre à janvier.'} Depuis la berge, repérez leurs nids et signalez-les avec votre téléphone.</p>
+      <div class="boutons">
+        <a class="bouton bouton--accent" href={lien} target="_blank" rel="noopener noreferrer">Ouvrir l’application<Fleche /><span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a class="bouton" href={`${lien}#guide`} target="_blank" rel="noopener noreferrer">Comment les reconnaître<span class="visually-hidden"> (nouvel onglet)</span></a>
+      </div>
+    </div>
+    <a class="telephone" href={lien} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l’application de recensement (nouvel onglet)"><Image src={photo('application-frayeres')} alt="" widths={[320, 480, 640]} sizes="20rem" /></a>
+    {qr && <div class="qr"><img src={qr} alt="QR code de l’application" width="136" height="136" loading="lazy" /><p>Scannez pour l’ouvrir sur votre téléphone.</p></div>}
+  </div>
+</section>
+<style>
+  .plein { position: relative; display: flex; align-items: flex-end; min-height: min(46rem, 90svh); overflow: hidden; }
+  .plein :global(.photo) { position: absolute; inset: 0; }
+  .plein::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgb(7 18 15 / 0.94) 0%, rgb(7 18 15 / 0.62) 50%, rgb(7 18 15 / 0.1) 90%); }
+  .cadre { position: relative; z-index: 2; display: grid; gap: 2.5rem; padding-top: 10rem; }
+  h2 { max-width: 9em; margin-bottom: 1rem; font-size: clamp(3rem, 6.6vw, 6rem); line-height: 0.95; }
+  .appel p { max-width: 30em; font-size: 1.3125rem; line-height: 1.45; }
+  .bouton--accent { min-height: 4rem; padding-inline: 2rem; font-size: 1.3125rem; }
+  /* Le téléphone dépasse du bas de la section : on n'en voit que le haut de l'écran. */
+  .telephone { display: block; justify-self: center; width: min(19rem, 76vw); height: 25rem; overflow: hidden; border: 0.55rem solid #030807; border-bottom: 0; border-radius: 2.5rem 2.5rem 0 0; background: #030807; box-shadow: 0 0 0 1px rgb(238 243 236 / 0.35), 0 -1rem 4rem rgb(0 0 0 / 0.5); }
+  .telephone :global(img) { display: block; width: 100%; height: auto; border-radius: 1.9rem 1.9rem 0 0; }
+  .qr { display: none; }
+  @media (min-width: 60rem) {
+    .cadre { grid-template-columns: 1fr 19rem; align-items: end; column-gap: 3rem; padding-top: 6rem; }
+    .appel { padding-bottom: 4rem; }
+    .telephone { height: 34rem; transition: translate 0.35s ease; }
+    .telephone:hover, .telephone:focus-visible { translate: 0 -0.75rem; }
+  }
+  @media (min-width: 76rem) {
+    .cadre { grid-template-columns: 1fr 19rem 10rem; }
+    .qr { display: block; padding-bottom: 4rem; text-align: center; }
+    .qr img { display: block; margin: 0 auto 0.75rem; border-radius: 0.6rem; }
+    .qr p { margin: 0; font-size: 1rem; line-height: 1.35; }
+  }
+  @media (prefers-reduced-motion: reduce) { .telephone { transition: none; } }
+</style>

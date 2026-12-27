@@ -11,6 +11,10 @@ Si un collègue vous aide un jour, il lui faudra un compte GitHub invité sur le
 
 Si le site ne change pas, ouvrez l'onglet **Actions** du dépôt : une croix rouge indique ce qui bloque, souvent une description de photo oubliée.
 
+## La page « Comprendre la rivière »
+
+Elle affiche « Cette page est en préparation » tant qu'elle est vide. Son texte s'écrit dans **Pages à compléter**.
+
 ## Une alerte urgente
 
 Dans **Infos pratiques**, **Bandeau en haut du site** : cochez « Afficher le bandeau », écrivez le texte, choisissez « Important », enregistrez. Décochez-le ensuite : sans alerte, le site n'affiche aucun bandeau.
