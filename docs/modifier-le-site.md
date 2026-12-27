@@ -13,7 +13,7 @@ Si le site ne change pas, ouvrez l'onglet **Actions** du dépôt : une croix rou
 
 ## Une alerte urgente
 
-Dans **Infos pratiques**, **Bandeau en haut du site** : écrivez le texte, choisissez « Important », enregistrez.
+Dans **Infos pratiques**, **Bandeau en haut du site** : cochez « Afficher le bandeau », écrivez le texte, choisissez « Important », enregistrez. Décochez-le ensuite : sans alerte, le site n'affiche aucun bandeau.
 
 ## Photos
 
