@@ -7,7 +7,7 @@
     { "id": "st-rimeize-lile", "type": "no-kill", "cours": "la Rimeize", "amont": [3.263371, 44.755995], "longueur": 1500, "verifie": "2026-12" },
     { "id": "st-truyere-saint-leger", "type": "no-kill", "cours": "la Truyère", "amont": [3.31055, 44.88597], "aval": { "confluence": "Ruisseau de Chambaron" }, "longueur": 500, "verifie": "2026-12" },
     { "id": "st-truyere-malzieu", "type": "no-kill", "cours": "la Truyère", "aval": [3.342842, 44.850190], "longueur": 2200, "verifie": "2026-12" },
-    { "id": "st-nasbinals", "type": "no-kill", "cours": "Ruisseau de Nasbinals", "amont": [3.0475, 44.6633], "decalage": -300, "longueur": 600 },
+    { "id": "st-nasbinals", "type": "no-kill", "cours": "Ruisseau de Nasbinals", "aval": [3.049793, 44.663521], "longueur": 600 },
 
     { "id": "r-rouanel", "type": "reserve", "cours": "le Rouanel", "amont": [3.083535, 44.824974], "decalage": -100, "longueur": 280 },
     { "id": "r-bernadel", "type": "reserve", "cours": "le Bernadel", "aval": { "confluence": "la Bédaule" }, "longueur": 280 },

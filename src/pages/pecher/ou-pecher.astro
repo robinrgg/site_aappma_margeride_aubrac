@@ -12,7 +12,7 @@ const listes = [
 <Page large parent={{ href: '/pecher/', label: 'Pêcher' }} titre="Où pêcher" chapo="Choisissez une rivière, vérifiez les règles du tronçon, puis partez pêcher. Touchez un tracé pour lire sa fiche.">
   <Carte couches={['no-kill', 'reserves']} />
   <div class="cadre bas">
-    <p class="note">Tracés indicatifs, calculés d’après les limites de l’arrêté préfectoral. Sur place, les panneaux font foi. Certaines réserves ne sont pas encore dessinées : consultez aussi le tableau.</p>
+    <p class="note">Tracés placés d’après les limites de l’arrêté préfectoral. La fiche de chaque parcours dit s’il a été vérifié par l’association. Sur place, les panneaux font foi. Certaines réserves ne sont pas encore dessinées : consultez aussi le tableau.</p>
     <AFournir>tracés exacts des parcours et réserves (GeoJSON, GPX ou points GPS)</AFournir>
     {listes.map((l) => (
       <section id={l.id}>
