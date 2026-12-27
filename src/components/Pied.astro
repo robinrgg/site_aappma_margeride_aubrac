@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import AFournir from './AFournir.astro';
-import { partenaires, reglages } from '../lib/territoire';
+import { logo, partenaires, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
 const emails = [['Contact général', reglages.emails.general], ['Jeunes et ateliers', reglages.emails.jeunes], ['Milieux aquatiques', reglages.emails.milieux]].filter(([, e]) => e);
 ---
 <footer class="pied">
   <div class="cadre pied__titre">
-    <p class="pied__nom">{reglages.nom}</p>
-    <p>Association agréée de pêche et de protection du milieu aquatique.</p>
+    {logo && <Image src={logo} alt="" width={150} densities={[1, 2]} class="pied__logo" />}
+    <div>
+      <p class="pied__nom">{reglages.nom}</p>
+      <p>Association agréée de pêche et de protection du milieu aquatique.</p>
+    </div>
   </div>
   <div class="cadre pied__grille">
     <div>
@@ -51,8 +55,11 @@ const emails = [['Contact général', reglages.emails.general], ['Jeunes et atel
   .pied ul { margin: 0 0 var(--e2); padding: 0; list-style: none; }
   .pied li { padding-block: 0.3rem; }
   .pied__nom { margin-bottom: 0.4rem; font: 400 clamp(2.75rem, 1.4rem + 5.4vw, 6rem) / 0.95 var(--titre); }
-  .pied__titre { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-  .pied__titre p:last-child { color: var(--texte-doux); }
+  .pied__titre { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .pied__titre > div { flex: 1 1 18rem; }
+  .pied__titre p { margin-bottom: 0; }
+  .pied__titre p:last-child { margin-top: 0.4rem; color: var(--texte-doux); }
+  .pied :global(.pied__logo) { width: clamp(6.5rem, 11vw, 9.5rem); height: auto; }
   .pied__grille { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
   .pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--filet); font-size: 1rem; color: var(--texte-doux); }
   .pied__bas ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }

@@ -6,8 +6,8 @@
 2. Choisissez la connexion par jeton GitHub (« token »). Pour créer le jeton : GitHub, **Settings**, **Developer settings**, **Fine-grained tokens**. Limitez-le à ce dépôt, avec le droit **Contents : Read and write**. Gardez-le comme un mot de passe.
 3. Modifiez, puis enregistrez. Le site est vérifié et mis à jour en quelques minutes.
 
-Vous pouvez y changer les actualités, les actions, le bandeau, les photos de l'accueil, l'agenda, les tarifs, les points de vente et les partenaires.
-Chaque collègue a besoin d'un compte GitHub invité sur le dépôt.
+Vous pouvez y changer les actualités, les actions, le bandeau, les photos de l'accueil, le bureau, l'agenda, les tarifs, les points de vente et les partenaires.
+Si un collègue vous aide un jour, il lui faudra un compte GitHub invité sur le dépôt.
 
 Si le site ne change pas, ouvrez l'onglet **Actions** du dépôt : une croix rouge indique ce qui bloque, souvent une description de photo oubliée.
 

@@ -6,13 +6,13 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 
 | N° | Quoi | Où ça va |
 |---|---|---|
-| 1 | Logo d'origine (SVG, AI, PDF ou grand PNG) | `territoire/logo.svg` ou `.png` |
+| 1 | Logo en version vectorielle (SVG, AI ou PDF), si elle existe : l'image reçue fait 640 pixels, assez pour le site mais pas pour imprimer | `territoire/logo.svg` |
 | 2 | Photos horizontales, larges d'au moins 2 000 pixels, avec l'accord des auteurs et des personnes : rivières du territoire, pêcheurs, ateliers, chantiers. À remplacer en premier, car prises hors du territoire : `riviere-gorges`, `riviere-foret`, `passe-a-poissons`, `foret-automne`, `tourbiere` | `territoire/photos/` |
 | 3 | Adresses e-mail, et qui reçoit contact, pollutions et inscriptions | `reglages.json`, puis réglages du serveur |
 | 4 | Tracés exacts des parcours et réserves (GeoJSON, GPX ou points) | `territoire/carte/` |
 | 5 | Dates 2027 : ateliers jeunes, montage de mouches (et lieu), assemblée générale, chantiers | `donnees/agenda.json` |
-| 6 | Composition du nouveau bureau, avec l'accord de chacun | page L'association |
-| 7 | Siège, numéro RNA ou SIRET, responsable de publication, coordonnées de PlanetHoster | Mentions légales |
+| 6 | Rôle des autres membres du conseil, et accord de chacun pour figurer sur le site | `donnees/equipe.json` |
+| 7 | Siège, et numéro RNA ou SIRET | `reglages.json` (Mentions légales) |
 | 8 | Liste des partenaires | `donnees/partenaires.json` |
 | 9 | Position GPS des tables de pique-nique | `donnees/lieux.json` |
 | 10 | Données de température et d'inventaires | carte |
@@ -28,7 +28,6 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 15 | Les positions calculées sur la carte. Les moins sûres : Lile, Fournels, Nasbinals, Le Malzieu, réserve de Serverette |
 | 16 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
 | 17 | Durées de conservation des données et textes légaux |
-| 18 | Truyère amont : la fiche officielle de 2017 l'indique gérée par l'AAPPMA de Mende depuis juillet 2017. Le contour fourni l'inclut |
 
 ## En janvier 2027
 

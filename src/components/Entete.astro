@@ -16,7 +16,8 @@ const ici = Astro.url.pathname;
 <header class:list={['entete', surPhoto && 'entete--photo']}>
   <div class="cadre">
     <a class="marque" href={url('/')} aria-label={`${reglages.nom}, accueil`}>
-      {logo ? <Image src={logo} alt="" height={72} class="marque__logo" loading="eager" /> : <><strong>{reglages.nomCourt}</strong><span>Association de pêche agréée</span></>}
+      {logo && <Image src={logo} alt="" width={76} densities={[1, 2, 3]} class="marque__logo" loading="eager" />}
+      <span class:list={['marque__nom', logo && 'marque__nom--logo']}><strong>{reglages.nomCourt}</strong><span>Association de pêche agréée</span></span>
     </a>
     <nav id="menu" class="menu" aria-label="Menu principal">
       <ul>
@@ -55,12 +56,17 @@ const ici = Astro.url.pathname;
 
   .entete { position: relative; z-index: 20; padding-block: 1.1rem; }
   .entete--photo { position: absolute; left: 0; right: 0; }
-  .entete > .cadre { display: flex; align-items: center; gap: 1rem 2rem; }
-  .marque { display: grid; flex: none; margin-right: auto; color: var(--texte); text-decoration: none; line-height: 1.25; }
+  .entete > .cadre { display: flex; align-items: center; gap: 1rem 1.5rem; }
+  .marque { display: flex; align-items: center; gap: 0.9rem; flex: none; margin-right: auto; color: var(--texte); text-decoration: none; }
+  .marque__nom { display: grid; line-height: 1.25; }
   .marque strong { font: 400 1.875rem/1 var(--titre); }
-  .marque span { font-size: 1rem; }
-  .marque :global(.marque__logo) { height: 4.25rem; width: auto; }
-  .menu ul { display: flex; gap: 0 clamp(1rem, 1.9vw, 1.9rem); margin: 0; padding: 0; list-style: none; }
+  .marque__nom span { font-size: 1rem; }
+  /* Le logo porte déjà le nom complet : on n'écrit le nom que s'il reste de la place. */
+  .marque__nom--logo span { display: none; }
+  @media (min-width: 75.01rem) and (max-width: 89.99rem) { .marque__nom--logo { display: none; } }
+  .marque :global(.marque__logo) { width: 4.75rem; height: auto; }
+  .menu ul { display: flex; gap: 0 clamp(1rem, 1.6vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+  .menu, .menu li { flex: none; }
   .menu a { display: block; padding-block: 0.65rem; border-bottom: 2px solid transparent; color: var(--texte); font-weight: 500; white-space: nowrap; text-decoration: none; }
   .menu a:hover { border-color: var(--texte); }
   .menu a[aria-current] { border-color: var(--accent); }
@@ -88,7 +94,8 @@ const ici = Astro.url.pathname;
   }
   @media (max-width: 34rem) {
     .marque strong { font-size: 1.5rem; }
-    .marque span { display: none; }
+    .marque__nom span, .marque__nom--logo { display: none; }
+    .marque :global(.marque__logo) { width: 4rem; }
     .entete__carte { padding-inline: 1.1rem; min-height: 3rem; font-size: 1rem; white-space: nowrap; }
     :global(.js) .menu-bouton { min-height: 3rem; min-width: 0; padding-inline: 0.9rem; font-size: 1rem; }
     .marque { flex: 0 1 auto; }

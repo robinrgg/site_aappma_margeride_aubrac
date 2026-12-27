@@ -14,6 +14,7 @@ import hebergements from '../../territoire/donnees/hebergements.json';
 import lieux from '../../territoire/donnees/lieux.json';
 import diagnosticBrut from '../../territoire/donnees/diagnostic.json';
 import type { Etat } from '../scripts/carte/couleurs';
+import equipe from '../../territoire/donnees/equipe.json';
 import entetes from '../../territoire/donnees/entetes.json';
 import photosAccueil from '../../territoire/donnees/photos-accueil.json';
 import partenairesBruts from '../../territoire/donnees/partenaires.json';
@@ -30,7 +31,7 @@ const partenaires = (partenairesBruts as { partenaires: { nom: string; url?: str
 export interface Secteur { id: string; nom: string; ou: string; etat: Etat; causes: string[]; priorites: string[]; fiche: string }
 const diagnostic = diagnosticBrut as Omit<typeof diagnosticBrut, 'secteurs'> & { secteurs: Secteur[] };
 
-export { reglages, diagnostic, alerte, tarifs, depositaires, parcours, reglementation, agenda, hebergements, lieux, partenaires };
+export { reglages, diagnostic, alerte, tarifs, depositaires, parcours, reglementation, agenda, hebergements, lieux, partenaires, equipe };
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('/territoire/photos/*.{jpg,jpeg,png,webp}', { eager: true });
 /** Photo du territoire, par son nom de fichier (avec ou sans dossier et extension). */

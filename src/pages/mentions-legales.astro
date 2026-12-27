@@ -1,8 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
 import AFournir from '../components/AFournir.astro';
-import { reglages } from '../lib/territoire';
+import { lienTel, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
+const h = reglages.hebergeur;
 ---
 <Page titre="Mentions légales">
   <div class="texte">
@@ -13,8 +14,7 @@ import { url } from '../lib/url';
     {reglages.directeurPublication ? <p>Responsable de la publication : {reglages.directeurPublication}</p> : <AFournir>nom du responsable de la publication (le président)</AFournir>}
     {reglages.emails.general && <p>Contact : <a href={`mailto:${reglages.emails.general}`}>{reglages.emails.general}</a></p>}
     <h2>Hébergement</h2>
-    <p>PlanetHoster. <a href="https://www.planethoster.com/" target="_blank" rel="noopener noreferrer">www.planethoster.com<span class="visually-hidden"> (nouvel onglet)</span></a></p>
-    <AFournir>adresse postale et téléphone de PlanetHoster, tels qu’ils figurent sur votre facture</AFournir>
+    <p>{h.nom}<br />{h.adresse}<br />Téléphone : <a href={lienTel(h.telephone)}>{h.telephone}</a><br /><a href={h.url} target="_blank" rel="noopener noreferrer">{h.url.replace(/^https:\/\/|\/$/g, '')}<span class="visually-hidden"> (nouvel onglet)</span></a></p>
     <h2>Conception</h2>
     <p>Anastomose.</p>
     <h2>Données et photos</h2>
