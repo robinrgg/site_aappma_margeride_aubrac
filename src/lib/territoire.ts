@@ -24,7 +24,7 @@ interface Agenda { evenements: Evenement[] }
 const agenda = agendaBrut as Agenda;
 const partenaires = (partenairesBruts as { partenaires: { nom: string; url?: string }[] }).partenaires;
 
-export interface Secteur { id: string; nom: string; ou: string; etat: Etat; causes: string[]; priorites: string[]; fiche: string }
+export interface Secteur { id: string; nom: string; ou: string; etat: Etat; gestion: keyof typeof diagnosticBrut.gestions; precision?: string }
 const diagnostic = diagnosticBrut as Omit<typeof diagnosticBrut, 'secteurs'> & { secteurs: Secteur[] };
 
 export { reglages, diagnostic, alerte, tarifs, depositaires, parcours, reglementation, agenda, hebergements, lieux, partenaires, equipe };

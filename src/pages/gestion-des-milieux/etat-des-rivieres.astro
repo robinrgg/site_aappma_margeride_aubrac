@@ -1,11 +1,12 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Carte from '../../components/Carte.astro';
-import AFournir from '../../components/AFournir.astro';
 import Diagnostic from '../../components/Diagnostic.astro';
 import { ETATS } from '../../scripts/carte/couleurs';
 import { diagnostic } from '../../lib/territoire';
 const plan = diagnostic.plan;
+// Seulement les modes de gestion présents sur le territoire.
+const gestions = [...new Set(diagnostic.secteurs.map((s) => s.gestion))].map((g) => diagnostic.gestions[g]);
 ---
 <Page large titre="État des rivières" chapo="Le diagnostic officiel par secteur et les débits du moment. Touchez une rivière ou un point pour lire sa fiche." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
   <Carte couches={['diagnostic', 'debits']} />
@@ -17,19 +18,18 @@ const plan = diagnostic.plan;
     <section>
       <h2>Secteur par secteur</h2>
       <table class="tableau">
-        <thead><tr><th scope="col">Secteur</th><th scope="col">État</th><th scope="col">Ce qui pose problème</th><th scope="col">Priorités</th><th scope="col">Carte</th></tr></thead>
+        <thead><tr><th scope="col">Secteur</th><th scope="col">État</th><th scope="col">Mode de gestion</th><th scope="col">Carte</th></tr></thead>
         <tbody>{diagnostic.secteurs.map((s) => (
           <tr>
             <th scope="row" data-l="Secteur"><span>{s.nom}<small>{s.ou}</small></span></th>
             <td data-l="État"><span class={`etat etat--${s.etat}`}>{ETATS[s.etat].libelle}</span></td>
-            <td data-l={s.causes.length ? 'Problèmes' : undefined}>{s.causes.length > 0 && <ul>{s.causes.map((c) => <li>{c}</li>)}</ul>}</td>
-            <td data-l="Priorités"><ul>{s.priorites.map((c) => <li>{c}</li>)}</ul></td>
+            <td data-l="Gestion"><span>{diagnostic.gestions[s.gestion].libelle}{s.precision && <small>{s.precision}</small>}</span></td>
             <td data-l={s.id === 'lacs' ? undefined : 'Carte'}>{s.id !== 'lacs' && <button type="button" class="voir" data-troncon={`d-${s.id}`} aria-label={`Voir sur la carte : ${s.nom}`}>Voir</button>}</td>
           </tr>))}</tbody>
       </table>
       <dl class="sens">{Object.entries(ETATS).map(([id, e]) => <div><dt class={`etat etat--${id}`}>{e.libelle}</dt><dd>{e.sens}</dd></div>)}</dl>
-      <p class="note">État : <a href={plan.url} target="_blank" rel="noopener noreferrer">plan départemental 2024-2029<span class="visually-hidden"> (nouvel onglet)</span></a>, établi par la fédération de pêche et <a href={plan.arrete} target="_blank" rel="noopener noreferrer">approuvé par le préfet le {plan.approuve}<span class="visually-hidden"> (nouvel onglet)</span></a>. Causes et priorités : <a href={plan.fiches} target="_blank" rel="noopener noreferrer">fiches de secteur de {plan.anneeFiches}<span class="visually-hidden"> (nouvel onglet)</span></a>, résumées par nos soins.</p>
-      <AFournir>fiches de secteur du plan 2024-2029, à demander à la fédération : seules celles de 2017 sont publiques</AFournir>
+      <dl class="sens">{gestions.map((g) => <div><dt>{g.libelle}</dt><dd>{g.sens}</dd></div>)}</dl>
+      <p class="note">État et mode de gestion : <a href={plan.url} target="_blank" rel="noopener noreferrer">plan départemental 2024-2029<span class="visually-hidden"> (nouvel onglet)</span></a>, établi par la fédération de pêche et <a href={plan.arrete} target="_blank" rel="noopener noreferrer">approuvé par le préfet le {plan.approuve}<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
     </section>
     <div class="grille">
       <section>
@@ -51,8 +51,8 @@ const plan = diagnostic.plan;
   .bas > * + * { margin-top: var(--e4); }
   h2 { font-size: var(--t2); }
   small { display: block; font-size: 1rem; font-weight: 400; color: var(--texte-doux); }
-  td ul { margin: 0; padding-left: 1.1rem; }
   td .etat { white-space: nowrap; }
   .sens { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); margin-block: var(--e3); }
+  .sens dt { font-weight: 600; }
   .sens dd { margin: 0.25rem 0 0; }
 </style>
