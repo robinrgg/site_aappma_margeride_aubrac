@@ -22,6 +22,7 @@
     { "id": "r-rimeize-malbouzon", "type": "reserve", "cours": "la Rimeize", "aval": [3.143261, 44.702517], "longueur": 950, "verifie": "2026-12" },
     { "id": "r-chandaison", "type": "reserve", "cours": "Ruisseau de Chandaison", "amont": [3.295826, 44.807069], "aval": [3.300567, 44.802897], "longueur": 800, "verifie": "2026-12" },
     { "id": "r-malagazagne", "type": "reserve", "cours": ["Ruisseau de Malagazagne", "le Chapouillet"], "amont": [3.272081, 44.796703], "aval": [3.276661, 44.800427], "longueur": 600, "verifie": "2026-12" },
+    { "id": "r-cros", "type": "reserve", "cours": "le Chapouillet", "amont": [3.276244, 44.797998], "aval": { "confluence": "Ruisseau de Malagazagne" }, "longueur": 25, "verifie": "2026-12" },
     { "id": "r-place-naltes", "type": "reserve", "cours": "Ruisseau de Place Naltes", "amont": { "source": true }, "aval": [3.050355, 44.618259], "longueur": 3000, "verifie": "2026-12" },
 
     { "id": "t-truyere-25", "type": "taille", "taille": 25, "cours": "la Truyère", "nom": "La Truyère, en aval de la Rimeize", "amont": { "confluence": "la Rimeize" }, "aval": [3.249459, 44.938746] },

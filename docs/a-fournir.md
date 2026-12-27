@@ -9,7 +9,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 1 | Logo en version vectorielle (SVG, AI ou PDF), si elle existe : l'image reçue fait 640 pixels, assez pour le site mais pas pour imprimer | `territoire/logo.svg` |
 | 2 | Photos horizontales, larges d'au moins 2 000 pixels, avec l'accord des auteurs et des personnes : rivières du territoire, pêcheurs, ateliers, chantiers. À remplacer en premier, car prises hors du territoire : `riviere-gorges`, `riviere-foret`, `passe-a-poissons`, `foret-automne`, `tourbiere` | `territoire/photos/` |
 | 3 | Adresses e-mail, et qui reçoit contact, pollutions et inscriptions | `reglages.json`, puis réglages du serveur |
-| 4 | Tracés exacts des parcours et réserves (GeoJSON, GPX ou points) | `territoire/carte/` |
+| 4 | Emplacement de cinq réserves non dessinées : las Chantagnes amont (300 m, pont du chemin communal, sans doute entre le chemin à 1,2 km en amont de Grandvals et le chemin du Carroc), la Cabre (700 m), les Salhiens (1 000 m), le Piourrat (800 m, nom inconnu de l'IGN) et le béal de la Mézère (250 m). À demander à la fédération | `territoire/carte/troncons.json` |
 | 5 | Dates 2027 : ateliers jeunes, montage de mouches (et lieu), assemblée générale, chantiers | `donnees/agenda.json` |
 | 6 | Rôle des autres membres du conseil, et accord de chacun pour figurer sur le site | `donnees/equipe.json` |
 | 7 | Liste des partenaires | `donnees/partenaires.json` |
@@ -24,7 +24,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | N° | Quoi |
 |---|---|
 | 13 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
-| 14 | Positions à confirmer sur la carte : no-kill de Nasbinals (limites non données par l'arrêté) ; réserve de las Chantagnes amont (pont du chemin communal, sans doute entre le chemin à 1,2 km en amont de Grandvals et le chemin du Carroc) |
+| 14 | Limites du no-kill de Nasbinals : l'arrêté ne les donne pas, le tracé va de l'entrée du village au pont de la rue du Commerce. Les 6 autres no-kill et 15 réserves ont été validés un par un en décembre 2026 |
 | 15 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
 | 16 | Durées de conservation des données et textes légaux |
 
