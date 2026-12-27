@@ -1,0 +1,27 @@
+{
+  "_lisez-moi": "Photo en tête de chaque page. Une page sans ligne prend celle de sa rubrique. Cadrage : centre, haut, bas, gauche, droite.",
+  "entetes": [
+    {"page": "/pecher/", "photo": "riviere-foret", "cadrage": "bas"},
+    {"page": "/pecher/carte-de-peche/", "photo": "truite-adulte", "cadrage": "centre"},
+    {"page": "/pecher/depositaires/", "photo": "aubrac-gentianes", "cadrage": "centre"},
+    {"page": "/pecher/reglementation/", "photo": "accueil", "cadrage": "gauche"},
+    {"page": "/pecher/ou-pecher/", "photo": "riviere-gorges", "cadrage": "bas"},
+    {"page": "/pecher/bons-gestes/", "photo": "truite-abri", "cadrage": "gauche"},
+    {"page": "/pecher/hebergements/", "photo": "narcisses-prinsuejols", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/", "photo": "eau-nasbinals", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/etat-des-rivieres/", "photo": "cincle-plongeur", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/plan-de-gestion/", "photo": "tourbiere", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/suivis/", "photo": "truitelle", "cadrage": "gauche"},
+    {"page": "/gestion-des-milieux/restauration/", "photo": "passe-a-poissons", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/veille/", "photo": "heron", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/comprendre-la-riviere/", "photo": "calopteryx", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/especes/", "photo": "truite-graviers", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/frayeres/", "photo": "truite-graviers", "cadrage": "centre"},
+    {"page": "/gestion-des-milieux/actions/", "photo": "riviere-foret", "cadrage": "bas"},
+    {"page": "/jeunes-et-ateliers/", "photo": "ephemere", "cadrage": "centre"},
+    {"page": "/association/", "photo": "narcisses-marchastel", "cadrage": "centre"},
+    {"page": "/actualites/", "photo": "milan-royal", "cadrage": "centre"},
+    {"page": "/contact/", "photo": "foret-automne", "cadrage": "centre"},
+    {"page": "/signaler-une-pollution/", "photo": "eau-nasbinals", "cadrage": "centre"}
+  ]
+}

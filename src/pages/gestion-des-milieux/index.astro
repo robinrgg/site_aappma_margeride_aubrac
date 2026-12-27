@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
 import Diagnostic from '../../components/Diagnostic.astro';
-import { diagnostic, photo } from '../../lib/territoire';
+import Tuiles from '../../components/Tuiles.astro';
+import { diagnostic } from '../../lib/territoire';
 import { url } from '../../lib/url';
 const pages = [
   ['/gestion-des-milieux/etat-des-rivieres/', 'État des rivières', 'Le diagnostic officiel par secteur, les débits en direct et les inventaires de poissons, sur une carte.'],
@@ -11,10 +11,11 @@ const pages = [
   ['/gestion-des-milieux/restauration/', 'Restauration', 'Les chantiers menés pour rendre courant et abris aux ruisseaux.'],
   ['/gestion-des-milieux/veille/', 'Veille', 'Pollutions, sécheresses, obstacles : repérer et alerter.'],
   ['/gestion-des-milieux/comprendre-la-riviere/', 'Comprendre la rivière', 'Sable, chaleur, obstacles, repeuplement : ce qui fait une rivière vivante.'],
+  ['/gestion-des-milieux/especes/', 'Poissons et écrevisses', 'Les espèces que vous pouvez croiser dans nos rivières et nos lacs.'],
+  ['/gestion-des-milieux/frayeres/', 'Reconnaître une frayère', 'Repérer les nids de truites depuis la berge, sans les déranger.'],
 ];
 ---
 <Page large titre="Gestion des milieux" chapo="Une AAPPMA n’organise pas seulement la pêche. La loi lui confie aussi la protection des poissons et des milieux où ils vivent.">
-  <Image src={photo('aubrac-gentianes')} alt="Gentianes jaunes en fleurs devant les prairies de l’Aubrac" widths={[640, 1000, 1500, 2048]} sizes="100vw" class="bandeau" />
   <section class="bande">
     <div class="cadre duo">
       <div>
@@ -39,12 +40,11 @@ const pages = [
       <a class="bouton" href={url('/gestion-des-milieux/etat-des-rivieres/')}>Voir le détail et la carte</a>
     </div>
   </section>
-  <section class="bande"><div class="cadre"><ul class="sommaire">{pages.map(([h, t, p]) => <li><a href={url(h)}><strong>{t}</strong>{p}</a></li>)}</ul></div></section>
+  <section class="bande"><div class="cadre"><Tuiles pages={pages} /></div></section>
 </Page>
 <style>
-  :global(.bandeau) { width: 100%; height: clamp(12rem, 30vw, 26rem); object-fit: cover; object-position: 50% 35%; }
   .methode { margin: 0; padding: 0; list-style: none; counter-reset: m; }
-  .methode li { counter-increment: m; position: relative; padding: 0.9rem 0 0.9rem 3.5rem; border-top: 1px solid var(--filet); }
-  .methode li::before { content: counter(m); position: absolute; left: 0; top: 0.75rem; font: 700 2.25rem/1 var(--titre); color: var(--accent); }
-  .methode strong { display: block; font: 700 1.375rem/1.2 var(--titre); color: var(--principale); }
+  .methode li { counter-increment: m; position: relative; padding: 1.1rem 0 1.1rem 4rem; border-top: 1px solid var(--filet); }
+  .methode li::before { content: counter(m); position: absolute; left: 0; top: 0.75rem; font: 400 3rem/1 var(--titre); color: var(--accent); }
+  .methode strong { display: block; font: 400 1.875rem/1.15 var(--titre); }
 </style>

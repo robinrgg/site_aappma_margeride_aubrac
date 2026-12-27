@@ -1,29 +1,35 @@
 ---
-// Page intérieure : fil d'Ariane, titre, chapô, puis contenu.
+// Page intérieure : grande photo, fil d'Ariane, titre, chapô, sous-menu, puis contenu.
+// La photo vient de territoire/donnees/entetes.json, ou de la page elle-même (image).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from './Base.astro';
-import { rubriques } from '../lib/territoire';
+import { entete, rubriques } from '../lib/territoire';
 import { url } from '../lib/url';
-interface Props { titre: string; description?: string; chapo?: string; parent?: { href: string; label: string }; large?: boolean }
-const { titre, description, chapo, parent, large } = Astro.props;
+interface Props { titre: string; description?: string; chapo?: string; parent?: { href: string; label: string }; large?: boolean; image?: ImageMetadata }
+const { titre, description, chapo, parent, large, image } = Astro.props;
 const ici = Astro.url.pathname;
 const rubrique = rubriques.find((r) => ici.startsWith(url(r.href)));
+const chemin = `/${ici.slice(url('/').length)}`;
+const tete = image ? { image, cadrage: 'centre' } : entete(chemin);
 ---
-<Base titre={titre} description={description ?? chapo}>
-  <div class="tete">
-    <div class="cadre">
+<Base titre={titre} description={description ?? chapo} surPhoto={Boolean(tete)}>
+  <div class:list={['tete', tete && 'tete--photo', large && 'tete--courte']}>
+    {tete && <Image src={tete.image} alt="" widths={[640, 1000, 1500, 2048].filter((l) => l <= tete.image.width)} sizes="100vw" loading="eager" fetchpriority="high" class={`photo tete__photo cadrage-${tete.cadrage}`} />}
+    <div class="cadre tete__texte">
       {parent && <p class="ariane"><a href={url(parent.href)}>{parent.label}</a></p>}
       <h1>{titre}</h1>
       {chapo && <p class="chapo">{chapo}</p>}
     </div>
-    {rubrique && (
-      <nav class="sous-menu" aria-label={rubrique.label}>
-        <ul class="cadre">
-          <li><a href={url(rubrique.href)} aria-current={ici === url(rubrique.href) ? 'page' : undefined}>Vue d’ensemble</a></li>
-          {rubrique.pages.map((p) => <li><a href={url(p.href)} aria-current={ici === url(p.href) ? 'page' : undefined}>{p.label}</a></li>)}
-        </ul>
-      </nav>
-    )}
   </div>
+  {rubrique && (
+    <nav class="sous-menu" aria-label={rubrique.label}>
+      <ul class="cadre">
+        <li><a href={url(rubrique.href)} aria-current={ici === url(rubrique.href) ? 'page' : undefined}>Vue d’ensemble</a></li>
+        {rubrique.pages.map((p) => <li><a href={url(p.href)} aria-current={ici === url(p.href) ? 'page' : undefined}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+  )}
   {large ? <slot /> : <div class="cadre page"><slot /></div>}
 </Base>
 <script>
@@ -33,16 +39,30 @@ const rubrique = rubriques.find((r) => ici.startsWith(url(r.href)));
   if (menu && actif) menu.scrollLeft = actif.offsetLeft - (menu.clientWidth - actif.offsetWidth) / 2;
 </script>
 <style>
-  .tete { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); background: var(--fond); }
-  .tete h1 { margin-bottom: 0.5rem; font-size: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem); }
-  .tete:has(.sous-menu) { padding-bottom: 0; }
-  .tete .chapo { margin: 0; }
-  .sous-menu { margin-top: 1.5rem; border-top: 1px solid var(--filet); overflow-x: auto; scrollbar-width: thin; }
-  .sous-menu ul { display: flex; gap: 0 1.6rem; margin-block: 0; padding: 0; list-style: none; }
+  .tete { position: relative; overflow: hidden; padding-block: 2.5rem 2rem; }
+  .tete h1 { margin-bottom: 0.9rem; max-width: 14em; font-size: clamp(2.875rem, 1.6rem + 5.2vw, 6.5rem); line-height: 0.95; }
+  .tete .chapo { margin: 0; color: var(--texte); }
+  .ariane { margin-bottom: 0.6rem; }
+  .ariane a { display: inline-block; padding-block: 0.2rem; color: var(--texte); font-weight: 600; }
+
+  .tete--photo { display: flex; align-items: flex-end; min-height: clamp(27rem, 66svh, 42rem); padding-block: 9rem 2.75rem; }
+  .tete--photo.tete--courte { min-height: clamp(24rem, 54svh, 33rem); }
+  .tete--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 18 15 / 0.78) 0%, rgb(7 18 15 / 0.15) 30%, rgb(7 18 15 / 0.42) 55%, var(--fond) 100%); }
+  .tete :global(.tete__photo) { position: absolute; inset: 0; }
+  .tete__texte { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tete :global(.tete__photo) { animation: approche 8s ease-out both; }
+    @keyframes approche { from { transform: scale(1.07); } to { transform: none; } }
+  }
+
+  .sous-menu { border-block: 1px solid var(--filet); overflow-x: auto; scrollbar-width: none; }
+  .sous-menu::-webkit-scrollbar { display: none; }
+  .sous-menu ul { display: flex; gap: 0 1.9rem; margin-block: 0; padding: 0; list-style: none; }
   .sous-menu li { flex: none; }
-  .sous-menu a { display: block; padding: 0.65rem 0; border-bottom: 3px solid transparent; color: var(--texte); font-weight: 600; text-decoration: none; }
-  .sous-menu a:hover { border-color: var(--filet); }
-  .sous-menu a[aria-current] { border-color: var(--principale); color: var(--principale); }
-  .ariane { margin-bottom: 0.25rem; font-weight: 600; }
-  .page { padding-block: var(--e4) var(--e5); }
+  .sous-menu li:last-child { padding-right: var(--bord); }
+  .sous-menu a { display: block; padding: 0.95rem 0; border-bottom: 3px solid transparent; color: var(--texte-doux); font-weight: 500; text-decoration: none; }
+  .sous-menu a:hover { color: var(--texte); }
+  .sous-menu a[aria-current] { border-color: var(--accent); color: var(--texte); }
+  .page { padding-block: clamp(2.75rem, 5vw, 4.5rem) var(--e5); }
+  @media print { .tete--photo { min-height: 0; padding-block: 0 1rem; } .tete--photo::after { display: none; } }
 </style>

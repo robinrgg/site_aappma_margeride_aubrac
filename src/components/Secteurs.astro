@@ -1,0 +1,56 @@
+---
+// État des rivières : on choisit un secteur, sa fiche s'affiche à côté (ou dessous au téléphone).
+import { ETATS } from '../scripts/carte/couleurs';
+import { diagnostic } from '../lib/territoire';
+const secteurs = diagnostic.secteurs;
+---
+<ul class="secteurs" data-secteurs>
+  {secteurs.map((s, i) => (
+    <li>
+      <button type="button" class={`choix etat--${s.etat}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`secteur-${s.id}`}><i aria-hidden="true"></i><span>{s.nom}</span></button>
+      <div class="fiche" id={`secteur-${s.id}`} hidden={i > 0}>
+        <p class={`fiche__etat etat--${s.etat}`}>{ETATS[s.etat].libelle}</p>
+        <h3>{s.nom}</h3>
+        <p class="fiche__ou">{s.ou}</p>
+        {s.causes.length > 0 && <><p class="fiche__titre">Ce qui pose problème</p><ul>{s.causes.map((c) => <li>{c}</li>)}</ul></>}
+        <p class="fiche__titre">Priorités</p>
+        <ul>{s.priorites.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </li>
+  ))}
+</ul>
+<script>
+  for (const liste of document.querySelectorAll('[data-secteurs]')) {
+    const boutons = [...liste.querySelectorAll<HTMLButtonElement>('.choix')];
+    for (const b of boutons) b.addEventListener('click', () => {
+      for (const autre of boutons) {
+        const actif = autre === b;
+        autre.setAttribute('aria-expanded', String(actif));
+        document.getElementById(autre.getAttribute('aria-controls')!)!.hidden = !actif;
+      }
+    });
+  }
+</script>
+<style>
+  ul { margin: 0; padding: 0; list-style: none; }
+  .choix { display: flex; align-items: center; gap: 0.35em; width: 100%; padding: 0.06em 0; border: 0; background: none; font: 400 clamp(1.875rem, 1.3rem + 2.2vw, 3.25rem) / 1.12 var(--titre); text-align: left; cursor: pointer; }
+  .choix i { flex: none; width: 0.32em; height: 0.32em; border-radius: 50%; background: currentColor; }
+  .choix span { color: #a9bbb2; }
+  .choix:hover span, .choix[aria-expanded='true'] span { color: var(--texte); }
+  .choix[aria-expanded='true'] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  .fiche { padding: clamp(1.5rem, 3.4vw, 3rem); background: var(--panneau); }
+  .fiche h3 { margin: 0.4rem 0 0.5rem; font-size: clamp(2.25rem, 4vw, 3.25rem); }
+  .fiche p { margin: 0; }
+  .fiche__etat { font-size: 1.25rem; font-weight: 600; }
+  .fiche__ou { color: var(--texte-doux); }
+  .fiche .fiche__titre { margin-top: 1.5rem; font-weight: 600; }
+  .fiche ul li { padding-block: 0.65rem; border-bottom: 1px solid var(--filet); }
+  .fiche ul li:last-child { border: 0; }
+  @media (min-width: 56rem) {
+    .secteurs { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; column-gap: clamp(2.5rem, 5vw, 5.5rem); }
+    .secteurs > li { display: contents; }
+    .choix { grid-column: 1; }
+    .fiche { grid-column: 2; grid-row: 1 / span 12; align-self: start; min-height: 32rem; }
+  }
+  @media (max-width: 55.99rem) { .fiche { margin: 0.5rem 0 1.25rem; } .choix { padding-block: 0.16em; } }
+</style>

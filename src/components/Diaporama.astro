@@ -1,0 +1,98 @@
+---
+// Diaporama plein écran de l'accueil. Photos : territoire/donnees/photos-accueil.json.
+// Sans JavaScript, ou si les animations sont réduites, la première photo reste affichée.
+import { Image } from 'astro:assets';
+import { diaporama } from '../lib/territoire';
+---
+<section class="diapo" aria-label="Accueil" data-diaporama>
+  {diaporama.map((d, i) => (
+    <div class:list={['diapo__vue', i === 0 && 'est-active']} data-legende={d.legende}>
+      <Image src={d.photo} alt={d.alt} widths={[640, 1000, 1500, 2048].filter((l) => l <= d.photo.width)} sizes="100vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} class={`photo cadrage-${d.cadrage}`} />
+    </div>
+  ))}
+  <div class="cadre diapo__texte">
+    <slot />
+    <div class="commandes">
+      <span class="commandes__legende" aria-hidden="true">{diaporama[0].legende}</span>
+      {diaporama.map((d, i) => <button type="button" class:list={['segment', i === 0 && 'est-active']} aria-label={`Photo ${i + 1} : ${d.legende}`}><i></i></button>)}
+      <button type="button" class="rond pause" aria-label="Mettre le diaporama en pause">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pause__on" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /><path class="pause__off" d="M4 2l10 6-10 6z" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+  const DUREE = 6500;
+  const zone = document.querySelector<HTMLElement>('[data-diaporama]');
+  if (zone) {
+    const vues = [...zone.querySelectorAll<HTMLElement>('.diapo__vue')];
+    const segments = [...zone.querySelectorAll<HTMLButtonElement>('.segment')];
+    const legende = zone.querySelector<HTMLElement>('.commandes__legende')!;
+    const pause = zone.querySelector<HTMLButtonElement>('.pause')!;
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+    let actuelle = 0;
+    let lecture = !reduit.matches;
+    let minuterie = 0;
+
+    const afficher = (n: number) => {
+      actuelle = (n + vues.length) % vues.length;
+      vues.forEach((v, i) => v.classList.toggle('est-active', i === actuelle));
+      segments.forEach((s, i) => {
+        s.classList.remove('est-active', 'est-faite');
+        void s.offsetWidth; // relance la barre de progression
+        s.classList.toggle('est-active', i === actuelle);
+        s.classList.toggle('est-faite', i < actuelle);
+        if (i === actuelle) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+      });
+      legende.textContent = vues[actuelle].dataset.legende ?? '';
+      planifier();
+    };
+    const planifier = () => {
+      clearTimeout(minuterie);
+      zone.classList.toggle('est-en-lecture', lecture);
+      pause.setAttribute('aria-label', lecture ? 'Mettre le diaporama en pause' : 'Lancer le diaporama');
+      if (lecture && !document.hidden) minuterie = window.setTimeout(() => afficher(actuelle + 1), DUREE);
+    };
+
+    segments.forEach((s, i) => s.addEventListener('click', () => afficher(i)));
+    pause.addEventListener('click', () => { lecture = !lecture; afficher(actuelle); });
+    reduit.addEventListener('change', () => { lecture = !reduit.matches; planifier(); });
+    document.addEventListener('visibilitychange', planifier);
+    // Au doigt : glisser vers la gauche ou la droite.
+    let depart: { x: number; y: number } | null = null;
+    zone.addEventListener('touchstart', (e) => { depart = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+    zone.addEventListener('touchend', (e) => {
+      if (!depart) return;
+      const dx = e.changedTouches[0].clientX - depart.x;
+      const dy = e.changedTouches[0].clientY - depart.y;
+      depart = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) afficher(actuelle + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    zone.classList.add('est-pret');
+    planifier();
+  }
+</script>
+<style>
+  .diapo { position: relative; display: flex; align-items: flex-end; min-height: max(38rem, min(100svh, 58rem)); overflow: hidden; }
+  .diapo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(7 18 15 / 0.72) 0%, rgb(7 18 15 / 0.05) 28%, rgb(7 18 15 / 0.18) 50%, rgb(7 18 15 / 0.92) 100%); }
+  .diapo__vue { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s 1.6s; }
+  .diapo__vue.est-active { opacity: 1; visibility: visible; transition: opacity 1.6s ease; }
+  @media (prefers-reduced-motion: no-preference) {
+    .diapo__vue.est-active :global(img) { animation: recul 9s ease-out both; }
+    .est-en-lecture .segment.est-active i::after { animation: progression 6.5s linear both; }
+  }
+  @keyframes recul { from { transform: scale(1.09); } to { transform: none; } }
+  @keyframes progression { from { width: 0; } to { width: 100%; } }
+  .diapo__texte { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2.5rem; padding-block: 11rem 1.75rem; }
+  .commandes { display: none; align-items: center; gap: 0.5rem; margin-left: auto; }
+  .est-pret .commandes { display: flex; }
+  .commandes__legende { margin-right: 0.75rem; font-size: 1rem; white-space: nowrap; }
+  .segment { width: clamp(2.1rem, 4.6vw, 4rem); padding: 1.35rem 0; border: 0; background: none; cursor: pointer; }
+  .segment i { display: block; height: 3px; background: rgb(255 255 255 / 0.4); }
+  .segment:hover i { background: rgb(255 255 255 / 0.75); }
+  .segment i::after { content: ''; display: block; width: 0; height: 100%; background: #fff; }
+  .segment:is(.est-faite, .est-active) i::after { width: 100%; }
+  .pause { width: 3rem; height: 3rem; margin-left: 0.5rem; }
+  .diapo:not(.est-en-lecture) .pause__on, .est-en-lecture .pause__off { display: none; }
+  @media (max-width: 47.99rem) { .commandes { margin-left: 0; } .commandes__legende { display: none; } }
+</style>

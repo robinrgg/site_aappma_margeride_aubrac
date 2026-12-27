@@ -22,8 +22,8 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
-    "@fontsource-variable/source-sans-3": "^6.0.0",
-    "@fontsource/zilla-slab": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "astro": "^7.5.3",
     "leaflet": "^1.9.4",
     "sharp": "^0.35.6"

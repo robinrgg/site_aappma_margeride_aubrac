@@ -1,0 +1,28 @@
+---
+// Liens vers les sous-pages, chacun avec la photo d'en-tête de sa page.
+import { Image } from 'astro:assets';
+import { entete } from '../lib/territoire';
+import { url } from '../lib/url';
+interface Props { pages: string[][] }
+const { pages } = Astro.props;
+---
+<ul class="tuiles-photo">
+  {pages.map(([href, titre, texte]) => {
+    const e = entete(href);
+    return (
+      <li class="monte"><a href={url(href)}>
+        <span class="vue">{e && <Image src={e.image} alt="" widths={[400, 700, 1000]} sizes="(min-width: 60rem) 26rem, (min-width: 40rem) 48vw, 92vw" class={`photo cadrage-${e.cadrage}`} />}</span>
+        <strong>{titre}</strong>{texte}
+      </a></li>
+    );
+  })}
+</ul>
+<style>
+  ul { display: grid; gap: 2.75rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; }
+  a { display: block; color: var(--texte-doux); text-decoration: none; }
+  .vue { display: block; aspect-ratio: 4 / 3; margin-bottom: 1rem; overflow: hidden; background: var(--panneau); }
+  .vue :global(img) { transition: transform 1s ease; }
+  a:hover .vue :global(img) { transform: scale(1.05); }
+  strong { display: block; margin-bottom: 0.25rem; font: 400 2.125rem/1.1 var(--titre); color: var(--texte); }
+  a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+</style>

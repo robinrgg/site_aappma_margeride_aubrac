@@ -134,6 +134,35 @@ collections:
               - { name: horaires, label: Horaires, widget: string, required: false }
               - { name: lon, label: Longitude, widget: number, value_type: float }
               - { name: lat, label: Latitude, widget: number, value_type: float }
+      - name: photos-accueil
+        label: Photos de l’accueil
+        file: territoire/donnees/photos-accueil.json
+        fields:
+          - name: diaporama
+            label: Diaporama plein écran
+            label_singular: photo
+            widget: list
+            min: 1
+            max: 7
+            hint: 'Photos horizontales, larges d’au moins 2000 pixels'
+            summary: '{{legende}}'
+            fields:
+              - { name: photo, label: Photo, widget: image }
+              - { name: alt, label: Description de la photo, widget: string, hint: 'Ce que l’on voit, en une phrase' }
+              - { name: legende, label: Légende courte, widget: string }
+              - { name: cadrage, label: Partie à garder visible, widget: select, default: centre, options: [centre, haut, bas, gauche, droite] }
+          - name: galerie
+            label: Galerie « Autour de la truite »
+            label_singular: photo
+            widget: list
+            summary: '{{titre}}'
+            fields:
+              - { name: photo, label: Photo, widget: image }
+              - { name: alt, label: Description de la photo, widget: string, hint: 'Ce que l’on voit, en une phrase' }
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Texte, widget: string }
+              - { name: large, label: Grand format, widget: boolean, default: false }
+              - { name: cadrage, label: Partie à garder visible, widget: select, default: centre, options: [centre, haut, bas, gauche, droite] }
       - name: partenaires
         label: Partenaires
         file: territoire/donnees/partenaires.json

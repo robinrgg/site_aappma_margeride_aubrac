@@ -35,6 +35,8 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Pas de police ni d'image fondue dans le CSS : la politique de sécurité les bloquerait.
+  vite: { build: { assetsInlineLimit: 0 } },
   markdown: { syntaxHighlight: false, processor: satteri({ hastPlugins: [liensExternes] }) },
   security: {
     // Politique de sécurité : aucune ressource extérieure, sauf exceptions déclarées page par page.

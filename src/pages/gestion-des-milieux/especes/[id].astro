@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
-import Figure from '../../../components/Figure.astro';
 import { especesDuTerritoire } from '../../../lib/territoire';
 export async function getStaticPaths() {
   return (await especesDuTerritoire()).map((e) => ({ params: { id: e.id }, props: { espece: e } }));
@@ -10,10 +9,9 @@ const { espece } = Astro.props;
 const { Content } = await render(espece);
 const d = espece.data;
 ---
-<Page titre={d.nom} description={d.resume} chapo={d.resume} parent={{ href: '/gestion-des-milieux/especes/', label: 'Poissons et écrevisses' }}>
-  <div class="duo haut">
+<Page titre={d.nom} description={d.resume} chapo={d.resume} parent={{ href: '/gestion-des-milieux/especes/', label: 'Poissons et écrevisses' }} image={d.image}>
+  <div class="duo debut">
     <div>
-      <Figure src={d.image} alt={d.imageAlt} eager />
       <dl>
         <dt>Nom scientifique</dt><dd><i>{d.latin}</i></dd>
         <dt>Chez nous</dt><dd>{d.statut}</dd>
@@ -25,8 +23,8 @@ const d = espece.data;
   </div>
 </Page>
 <style>
-  .haut { align-items: start; }
-  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin-top: 1.25rem; }
-  dt { color: var(--texte-doux); } dd { margin: 0; font-weight: 600; }
+  .debut { align-items: start; }
+  dl { margin: 0; padding: 1.5rem 1.75rem; background: var(--panneau); }
+  dt { color: var(--texte-doux); } dd { margin: 0 0 0.9rem; font: 400 1.625rem/1.25 var(--titre); } dd:last-child { margin: 0; }
   .corps :global(h2:first-child) { margin-top: 0; }
 </style>

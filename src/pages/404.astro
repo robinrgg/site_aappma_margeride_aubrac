@@ -3,5 +3,5 @@ import Page from '../layouts/Page.astro';
 import { url } from '../lib/url';
 ---
 <Page titre="Page introuvable" chapo="Cette adresse n’existe pas, ou plus : le site a été entièrement refait.">
-  <div class="boutons"><a class="bouton" href={url('/')}>Revenir à l’accueil</a><a class="bouton bouton--vide" href={url('/pecher/ou-pecher/')}>Ouvrir la carte</a></div>
+  <div class="boutons"><a class="bouton" href={url('/')}>Revenir à l’accueil</a><a class="bouton" href={url('/pecher/ou-pecher/')}>Ouvrir la carte</a></div>
 </Page>
