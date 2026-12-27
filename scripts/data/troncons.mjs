@@ -28,7 +28,7 @@ const marge = 0.01;
 const bbox = [Math.min(...lats) - marge, Math.min(...lons) - marge, Math.max(...lats) + marge, Math.max(...lons) + marge];
 
 // Tronçons des cours d'eau utiles, avec leur largeur : un bras secondaire ne doit pas être suivi.
-const noms = new Set(troncons.flatMap((t) => [t.cours, t.amont?.confluence, t.aval?.confluence]).filter(Boolean));
+const noms = new Set(troncons.flatMap((t) => [t.cours, t.amont?.confluence, t.aval?.confluence].flat()).filter(Boolean));
 const liste = [...noms].map((n) => `'${n.replaceAll("'", "''")}'`).join(',');
 const url = `${WFS}?${new URLSearchParams({
   service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: 'BDTOPO_V3:troncon_hydrographique',
@@ -55,11 +55,19 @@ for (const f of features) {
   lignes.set(nom, groupe);
 }
 const reseaux = new Map();
-function reseau(nom) {
-  if (!lignes.has(nom)) throw new Error(`Cours d'eau introuvable dans la BD TOPO : « ${nom} »`);
+/** « cours » est un nom, ou une liste de noms quand un parcours passe d'un cours d'eau à l'autre. */
+function lignesDe(nom) {
+  const groupes = [nom].flat().map((n) => {
+    if (!lignes.has(n)) throw new Error(`Cours d'eau introuvable dans la BD TOPO : « ${n} »`);
+    return lignes.get(n);
+  });
+  return { traits: groupes.flatMap((g) => g.traits), poids: groupes.flatMap((g) => g.poids) };
+}
+function reseau(cours) {
+  const nom = String(cours);
   if (!reseaux.has(nom)) {
-    const { traits, poids } = lignes.get(nom);
-    for (const t of troncons.filter((x) => x.cours === nom)) {
+    const { traits, poids } = lignesDe(cours);
+    for (const t of troncons.filter((x) => String(x.cours) === nom)) {
       for (const l of [t.amont, t.aval]) if (Array.isArray(l)) inserer(traits, l);
     }
     reseaux.set(nom, graphe(traits, poids));
@@ -102,8 +110,8 @@ for (const t of troncons) {
   if (ecart > 500) throw new Error(`${t.id} : limite à ${Math.round(ecart)} m du cours d'eau`);
   if (t.decalage) {
     const point = avancer(g, (amont ?? aval).noeud, t.decalage).at(-1);
-    inserer(lignes.get(t.cours).traits, point);
-    reseaux.delete(t.cours); // le réseau est refait avec ce point
+    inserer(lignesDe(t.cours).traits, point);
+    reseaux.delete(String(t.cours)); // le réseau est refait avec ce point
     g = reseau(t.cours);
     if (amont) amont = plusProche(g, point);
     else aval = plusProche(g, point);

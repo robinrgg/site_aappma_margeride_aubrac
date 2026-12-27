@@ -27,8 +27,8 @@
     { "id": "r-pleches", "cours": "Le ruisseau des Plèches", "commune": "Marchastel et Nasbinals", "longueur": 500, "amont": "Pont des Nègres", "aval": "500 m en aval du pont" },
     { "id": "", "cours": "Le ruisseau des Salhiens", "commune": "Nasbinals", "longueur": 1000, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
     { "id": "", "cours": "Le ruisseau du Piourrat", "commune": "Nasbinals", "longueur": 800, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
-    { "id": "", "cours": "Le ruisseau de Chandaison", "commune": "Saint-Chély-d’Apcher", "longueur": 800, "amont": "Pont amont de Civergols", "aval": "Pont aval de Civergols" },
-    { "id": "", "cours": "Le ruisseau de Malagazagne", "commune": "Saint-Chély-d’Apcher", "longueur": 600, "amont": "Pont SNCF", "aval": "Limite de la parcelle 832" },
+    { "id": "r-chandaison", "cours": "Le ruisseau de Chandaison", "commune": "Saint-Chély-d’Apcher", "longueur": 800, "amont": "Pont amont de Civergols", "aval": "Pont aval de Civergols" },
+    { "id": "r-malagazagne", "cours": "Le ruisseau de Malagazagne", "commune": "Saint-Chély-d’Apcher", "longueur": 600, "amont": "Pont SNCF", "aval": "Limite de la parcelle 832" },
     { "id": "", "cours": "Le ruisseau du Cros", "commune": "Saint-Chély-d’Apcher", "longueur": 25, "amont": "Pont de la D809", "aval": "Confluence avec le Chapouillet" },
     { "id": "", "cours": "La Mézère", "commune": "Saint-Denis-en-Margeride", "longueur": 250, "amont": "Béal privé, voir l’arrêté", "aval": "" }
   ]
