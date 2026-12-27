@@ -1,6 +1,7 @@
 ---
 // Carte interactive. "couches" : celles affichées à l'ouverture.
 import { CLASSES_IPR, ETATS } from '../scripts/carte/couleurs';
+import { COULEUR_TABLE, COULEUR_VENTE, pastille, pastilleHydro, signe } from '../scripts/carte/signes';
 import { lieux } from '../lib/territoire';
 interface Props { couches: string[] }
 const { couches } = Astro.props;
@@ -17,21 +18,20 @@ const coche = (c: string) => couches.includes(c);
     <fieldset>
       <legend class="visually-hidden">Informations affichées sur la carte</legend>
       <p class="legende__groupe">Pêcher</p>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="no-kill" checked={coche('no-kill')} /><span><i class="trait trait--no-kill"></i>Parcours no-kill</span></label>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="reserves" checked={coche('reserves')} /><span><i class="trait trait--reserve"></i>Réserves (pêche interdite)</span></label>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="tailles" checked={coche('tailles')} /><span>Tailles et règles</span></label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="no-kill" checked={coche('no-kill')} /><Fragment set:html={signe('no-kill')} />Parcours no-kill</label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="reserves" checked={coche('reserves')} /><Fragment set:html={signe('reserve')} />Réserves, pêche interdite</label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="tailles" checked={coche('tailles')} />Tailles et règles</label>
       <ul class="legende__classes">
-        <li><i class="trait trait--t25"></i>25 cm</li><li><i class="trait trait--t23"></i>23 cm</li>
-        <li><i class="trait trait--c2"></i>2e catégorie</li><li><i class="trait trait--marche"></i>Marche interdite</li>
+        {[['taille-25', 'Truite : 25 cm'], ['taille-23', 'Truite : 23 cm'], ['categorie-2', '2e catégorie'], ['marche-interdite', 'Marche dans l’eau interdite']].map(([t, l]) => <li><Fragment set:html={signe(t)} />{l}</li>)}
       </ul>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="depositaires" checked={coche('depositaires')} /><span><i class="pastille pastille--depositaire"></i>Points de vente</span></label>
-      {tables && <label class="legende__couche"><input type="checkbox" name="couche" value="tables" checked={coche('tables')} /><span>Tables de pique-nique</span></label>}
+      <label class="legende__couche"><input type="checkbox" name="couche" value="depositaires" checked={coche('depositaires')} /><Fragment set:html={pastille('carte', COULEUR_VENTE, 24)} />Points de vente des cartes</label>
+      {tables && <label class="legende__couche"><input type="checkbox" name="couche" value="tables" checked={coche('tables')} /><Fragment set:html={pastille('table', COULEUR_TABLE, 24)} />Tables de pique-nique</label>}
       <p class="legende__groupe">État des rivières</p>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="diagnostic" checked={coche('diagnostic')} /><span>Diagnostic 2024-2029</span></label>
-      <ul class="legende__classes">{Object.entries(ETATS).map(([id, e]) => <li><i class={`trait trait--${id}`}></i>{e.libelle}</li>)}</ul>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="debits" checked={coche('debits')} /><span><i class="pastille pastille--hydro"></i>Débits en direct</span></label>
-      <label class="legende__couche"><input type="checkbox" name="couche" value="poissons" checked={coche('poissons')} /><span>Inventaires de poissons</span></label>
-      <ul class="legende__classes">{CLASSES_IPR.map((c) => <li><i class={`pastille pastille--ipr-${c.code}`}></i>{c.libelle}</li>)}</ul>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="diagnostic" checked={coche('diagnostic')} />Diagnostic 2024-2029</label>
+      <ul class="legende__classes">{Object.entries(ETATS).map(([id, e]) => <li><Fragment set:html={signe(`diagnostic-${id}`)} />{e.libelle}</li>)}</ul>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="debits" checked={coche('debits')} /><Fragment set:html={pastilleHydro(24)} />Débits en direct</label>
+      <label class="legende__couche"><input type="checkbox" name="couche" value="poissons" checked={coche('poissons')} />Inventaires de poissons</label>
+      <ul class="legende__classes legende__classes--points">{CLASSES_IPR.map((c) => <li><Fragment set:html={pastille('poisson', c.couleur, 24)} />{c.libelle}</li>)}</ul>
     </fieldset>
     <p id="carte-etat" class="legende__etat" role="status">Chargement de la carte…</p>
   </div>

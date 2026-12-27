@@ -18,6 +18,7 @@
     "check:liens": "node scripts/check-liens.mjs",
     "data": "node scripts/data/stations.mjs",
     "data:troncons": "node scripts/data/troncons.mjs",
+    "data:fond": "node scripts/data/fond.mjs",
     "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
