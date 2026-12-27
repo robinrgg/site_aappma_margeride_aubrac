@@ -4,7 +4,9 @@ import './carte.css';
 import type { Feature, FeatureCollection, LineString } from 'geojson';
 import { url } from '../../lib/url';
 import { chargerHydro, chargerPoissons } from './donnees';
-import { COULEUR_HYDRO, ETATS, couleurIpr } from './couleurs';
+import { COULEUR_HYDRO, couleurIpr } from './couleurs';
+import { ZOOM_IGN, ZOOM_PLAN, chargerFond, nommer } from './fond';
+import { BANDES, BORD, COULEUR_TABLE, COULEUR_VENTE, MARCHE, RIVIERE, TRACES, pastille, type Glyphe } from './signes';
 import { ficheHydro, fichePoisson } from './fiches';
 import { etatDe, ficheDepositaire, ficheTable, ficheTroncon, type Troncon } from './fiches-peche';
 import territoireBrut from '../../../territoire/carte/territoire.geojson?raw';
@@ -35,7 +37,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
 
   const territoire = L.geoJSON(JSON.parse(territoireBrut) as FeatureCollection, {
     interactive: false,
-    style: { color: '#1f3b2d', weight: 2.5, fill: false },
+    style: { color: '#fff', weight: 1.5, opacity: 0.9, fill: false },
   });
   const limites = territoire.getBounds();
   const tactile = window.matchMedia('(pointer: coarse)').matches;
@@ -43,19 +45,19 @@ if (conteneur && panneau && contenu && fermer && etat) {
     dragging: !tactile,
     scrollWheelZoom: false,
     minZoom: 8,
-    zoomSnap: 0.5,
+    zoomSnap: 0.25,
     maxBounds: limites.pad(0.6),
   });
   carte.createPane('relief').classList.add('pane-relief');
+  carte.createPane('voile').classList.add('pane-voile');
   carte.createPane('rivieres').classList.add('pane-rivieres');
-  carte.createPane('regles').style.zIndex = '390'; // sous les parcours et réserves
-  const plan = L.layerGroup([
-    ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'normal', 'PM_0_19', 'image/png', { className: 'fond-plan' }),
-    ign('ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW', 'estompage_grayscale', 'PM_0_15', 'image/png', { pane: 'relief', maxNativeZoom: 15, attribution: '' }),
-    ign('HYDROGRAPHY.HYDROGRAPHY', 'normal', 'PM_6_18', 'image/png', { pane: 'rivieres', attribution: '' }),
-  ]).addTo(carte);
+  carte.createPane('regles').style.zIndex = '320'; // bandes larges, sous les rivières
+  carte.createPane('noms').classList.add('pane-noms');
+  const relief = ign('ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW', 'estompage_grayscale', 'PM_0_15', 'image/png', { pane: 'relief', maxNativeZoom: 15 });
+  const plan = L.layerGroup([relief]).addTo(carte);
+  const planIgn = ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'normal', 'PM_0_19', 'image/png', { className: 'fond-plan' });
   const photos = ign('ORTHOIMAGERY.ORTHOPHOTOS', 'normal', 'PM_0_19', 'image/jpeg');
-  L.control.layers({ 'Plan IGN': plan, 'Photos aériennes': photos }, undefined, { position: 'topright' }).addTo(carte);
+  L.control.layers({ Plan: plan, 'Photos aériennes': photos }, undefined, { position: 'topright', collapsed: false }).addTo(carte);
   L.control.scale({ imperial: false }).addTo(carte);
   carte.attributionControl.setPrefix(false);
   carte.attributionControl.addAttribution(`Débits et poissons : ${lien('https://hubeau.eaufrance.fr/', 'Hub’Eau')}`);
@@ -63,16 +65,38 @@ if (conteneur && panneau && contenu && fermer && etat) {
   // Hors du territoire, la carte est voilée.
   const anneaux = (JSON.parse(territoireBrut) as FeatureCollection).features.flatMap((f) =>
     f.geometry.type === 'Polygon' ? [f.geometry.coordinates[0]] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map((p) => p[0]) : []);
-  L.polygon(
+  const voile = L.polygon(
     [[[-85, -180], [-85, 180], [85, 180], [85, -180]], ...anneaux.map((a) => a.map(([x, y]) => [y, x] as L.LatLngTuple))] as L.LatLngExpression[][],
-    { stroke: false, fillColor: '#f4f1ea', fillOpacity: 0.55, interactive: false },
+    { pane: 'voile', stroke: false, fillColor: '#07120f', fillOpacity: 0.86, interactive: false },
   ).addTo(carte);
   territoire.addTo(carte);
+
+  // De loin, un fond dessiné, sans le plan IGN ; de près, le plan et un voile plus léger.
+  let fondDessine = true;
+  const surPlan = () => carte.hasLayer(plan);
+  let renommer = () => {}; // replace les noms des cours d'eau
+  const dansTerritoire = ({ lat, lng }: L.LatLng) => anneaux.reduce((oui, a) => a.reduce((o, p, i) => {
+    const q = a[i ? i - 1 : a.length - 1];
+    return (p[1] > lat) !== (q[1] > lat) && lng < ((q[0] - p[0]) * (lat - p[1])) / (q[1] - p[1]) + p[0] ? !o : o;
+  }, oui), false);
+  function adapterFond() {
+    const z = carte.getZoom();
+    if (surPlan() && (z >= ZOOM_PLAN || !fondDessine)) planIgn.addTo(carte);
+    else planIgn.remove();
+    voile.setStyle({ fillOpacity: z < 11 ? 0.86 : z < 12 ? 0.72 : z < 13 ? 0.5 : z < 14 ? 0.3 : 0.12 });
+    conteneur!.classList.toggle('carte--photos', !surPlan());
+    conteneur!.classList.toggle('carte--loin', z < ZOOM_PLAN);
+    conteneur!.classList.toggle('carte--pres', z >= ZOOM_IGN);
+  }
+  carte.on('zoomend baselayerchange', adapterFond);
+  const legende = document.querySelector<HTMLElement>('.legende');
   const cadrer = () => carte.fitBounds(limites, {
-    paddingTopLeft: window.matchMedia('(min-width: 56rem)').matches ? [330, 12] : [8, 8],
-    paddingBottomRight: [12, 12],
+    // La légende flotte sur la carte : le territoire se place à côté.
+    paddingTopLeft: window.matchMedia('(min-width: 56rem)').matches && legende ? [legende.offsetLeft + legende.offsetWidth + 16, 16] : [10, 68],
+    paddingBottomRight: [16, 24],
   });
   cadrer();
+  adapterFond();
 
   // ---------------------------------------------------------------- Fiche
   let requete: AbortController | null = null;
@@ -86,6 +110,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
     requete = new AbortController();
     contenu!.replaceChildren(construire(requete.signal));
     panneau!.hidden = false;
+    renommer();
     panneau!.scrollTop = 0;
     fermer!.focus({ preventScroll: true });
   }
@@ -94,6 +119,7 @@ if (conteneur && panneau && contenu && fermer && etat) {
     deselectionner();
     deselectionner = () => {};
     panneau!.hidden = true;
+    renommer();
     (retour ?? conteneur!).focus({ preventScroll: true });
     retour = null;
   }
@@ -106,16 +132,12 @@ if (conteneur && panneau && contenu && fermer && etat) {
   const couches = new Map<string, L.LayerGroup>();
   for (const nom of ['diagnostic', 'tailles', 'no-kill', 'reserves', 'depositaires', 'tables', 'debits', 'poissons']) couches.set(nom, L.layerGroup());
 
-  function point(couche: string, lat: number, lon: number, nom: string, couleur: string, construire: Construire, carre = false) {
-    const taille = 18;
-    const icone = L.divIcon({
-      className: '',
-      iconSize: [44, 44],
-      html: `<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${carre
-        ? `<rect x="${22 - taille / 2}" y="${22 - taille / 2}" width="${taille}" height="${taille}" rx="2" fill="${couleur}" stroke="#fff" stroke-width="2.5"/>`
-        : `<circle cx="22" cy="22" r="${taille / 2}" fill="${couleur}" stroke="#fff" stroke-width="2.5"/>`}</svg>`,
-    });
-    L.marker([lat, lon], { icon: icone, title: nom, alt: nom, keyboard: true })
+  const points: { marque: L.Marker; couche: string }[] = [];
+  function point(couche: string, lat: number, lon: number, nom: string, glyphe: Glyphe, couleur: string, construire: Construire) {
+    const icone = L.divIcon({ className: 'point', iconSize: [44, 44], html: pastille(glyphe, couleur, 26) });
+    const marque =     L.marker([lat, lon], { icon: icone, alt: nom, keyboard: true, riseOnHover: true })
+      .bindTooltip(nom, { className: 'etiquette', direction: 'top', offset: [0, -14] })
+      .on('add', (e) => (e.target as L.Marker).getElement()?.setAttribute('aria-label', nom))
       .on('click', () => ouvrir(construire))
       .on('keypress', (e) => {
         if ((e as L.LeafletKeyboardEvent).originalEvent.key !== 'Enter') return;
@@ -123,54 +145,88 @@ if (conteneur && panneau && contenu && fermer && etat) {
         ouvrir(construire);
       })
       .addTo(couches.get(couche)!);
+    points.push({ marque, couche });
   }
+  /** Écarte les pastilles qui se couvrent, sans jamais les éloigner de plus d'une largeur. */
+  function ecarter() {
+    const vus = points.filter((p) => carte.hasLayer(couches.get(p.couche)!)).map((p) => {
+      const o = carte.latLngToLayerPoint(p.marque.getLatLng());
+      return { e: p.marque.getElement(), o, x: o.x, y: o.y };
+    });
+    for (let tour = 0; tour < 12; tour++) {
+      for (const [i, a] of vus.entries()) for (const b of vus.slice(i + 1)) {
+        const [dx, dy] = [b.x - a.x || 0.1, b.y - a.y];
+        const d = Math.hypot(dx, dy);
+        if (d >= 25) continue;
+        const pousse = (25 - d) / 2 / d;
+        a.x -= dx * pousse; a.y -= dy * pousse; b.x += dx * pousse; b.y += dy * pousse;
+      }
+    }
+    for (const v of vus) {
+      const f = Math.min(1, 26 / (Math.hypot(v.x - v.o.x, v.y - v.o.y) || 1));
+      const image = v.e?.querySelector('svg');
+      if (image) image.style.transform = `translate(${((v.x - v.o.x) * f).toFixed(1)}px, ${((v.y - v.o.y) * f).toFixed(1)}px)`;
+    }
+  }
+  carte.on('zoomend', ecarter);
 
-  const STYLES: Record<string, L.PathOptions> = {
-    'no-kill': { color: '#c2410c', weight: 7 },
-    reserve: { color: '#7a1230', weight: 7, dashArray: '9 7', lineCap: 'butt' },
-    'taille-25': { color: '#5b2a86', weight: 5 },
-    'taille-23': { color: '#2f7fb5', weight: 5 },
-    'categorie-2': { color: '#1b1b1b', weight: 5 },
-    'marche-interdite': { color: '#e0a100', weight: 4, dashArray: '2 8' },
-    ...Object.fromEntries(Object.entries(ETATS).map(([etat, e]) => [`diagnostic-${etat}`, { color: e.couleur, weight: 6 }])),
-  };
+  // Largeur des tracés selon l'échelle : fins de loin, francs de près.
+  const largeur = () => { const z = carte.getZoom(); return z < 11 ? 5 : z < 12 ? 6 : z < 14 ? 7 : 8; };
   const COUCHE: Record<string, string> = { 'no-kill': 'no-kill', reserve: 'reserves', taille: 'tailles', 'categorie-2': 'tailles', 'marche-interdite': 'tailles', diagnostic: 'diagnostic' };
-  const troncons = new Map<string, { bornes: L.LatLngBounds; couche: string; ouvrir: () => void }>();
+  const troncons = new Map<string, { bornes: L.LatLngBounds; couche: string; ligne: L.LatLng[]; ouvrir: () => void }>();
 
   function ajouterTroncon(f: Feature<LineString, Troncon>) {
     const p = f.properties;
-    const style = STYLES[p.type === 'taille' ? `taille-${p.taille}` : p.type === 'diagnostic' ? `diagnostic-${etatDe(p.id)}` : p.type];
     const couche = couches.get(COUCHE[p.type])!;
-    const ligne = f.geometry.coordinates.map(([x, y]) => [y, x] as L.LatLngTuple);
-    const net = p.type === 'no-kill' || p.type === 'reserve';
-    // Liseré blanc sous les parcours et réserves, pour les détacher du fond.
-    if (net) L.polyline(ligne, { color: '#fff', weight: 11, opacity: 0.9, interactive: false }).addTo(couche);
-    const pane = net ? 'overlayPane' : 'regles';
-    const trait = L.polyline(ligne, { opacity: 0.95, ...style, pane, interactive: false }).addTo(couche);
-    // De loin, les pointillés d'une courte réserve disparaîtraient : trait plein sous le niveau 13.
-    if (p.type === 'reserve') {
-      const adapter = () => trait.setStyle(carte.getZoom() < 13 ? { dashArray: '', lineCap: 'round' } : { dashArray: style.dashArray, lineCap: style.lineCap });
-      carte.on('zoomend', adapter);
-      adapter();
+    const ligne = f.geometry.coordinates.map(([x, y]) => L.latLng(y, x));
+    const trace = TRACES[p.type as keyof typeof TRACES];
+    const pane = trace ? 'overlayPane' : 'regles';
+    const traits: { l: L.Polyline; w: (n: number, choisi: boolean) => number }[] = [];
+    const tracer = (w: (n: number, choisi: boolean) => number, options: L.PolylineOptions) => {
+      const l = L.polyline(ligne, { pane, interactive: false, ...options }).addTo(couche);
+      traits.push({ l, w });
+      return l;
+    };
+    if (trace) {
+      tracer((n, c) => n + (c ? 12 : 0), { color: '#07120f', opacity: 0.9 }); // contour du tracé choisi
+      tracer((n) => n + 3.5, { color: BORD });
+      tracer((n) => n, { color: trace.couleur });
+      if (trace.ame) tracer((n) => (n < 6 ? 1 : n * 0.26), { color: '#fff' });
+    } else if (p.type === 'marche-interdite') {
+      tracer((n, c) => n + (c ? 5 : 2.5), { pane: 'overlayPane', color: BORD, dashArray: '0.1 13' });
+      tracer((n, c) => n - (c ? 0 : 0.5), { pane: 'overlayPane', color: MARCHE, dashArray: '0.1 13' });
+    } else {
+      const couleur = BANDES[p.type === 'taille' ? `taille-${p.taille}` : p.type === 'diagnostic' ? `diagnostic-${etatDe(p.id)}` : p.type];
+      tracer((n, c) => n * 2 + (c ? 9 : 2), { color: '#fff', opacity: 0.75 });
+      tracer((n, c) => n * 1.8 + (c ? 4 : 0), { color: couleur, opacity: 0.92 });
+      tracer((n) => (n > 7 ? 4 : 0), { color: RIVIERE }); // de près, la rivière reste visible au milieu de la bande
     }
+    let choisi = false;
+    const adapter = () => { const n = largeur(); traits.forEach(({ l, w }) => l.setStyle({ weight: w(n, choisi) })); };
+    carte.on('zoomend', adapter);
+    adapter();
     const surligner = () => {
-      trait.setStyle({ weight: (style.weight ?? 5) + 5 });
-      return () => trait.setStyle({ weight: style.weight });
+      choisi = true;
+      adapter();
+      traits.forEach(({ l }) => l.bringToFront());
+      return () => { choisi = false; adapter(); };
     };
     const montrer = () => ouvrir(() => ficheTroncon(p), surligner);
     // Zone de clic large et invisible : utilisable au doigt.
+    const fiche = ficheTroncon(p);
+    const titre = [fiche.querySelector('h2'), fiche.querySelector('.fiche__type')].map((e) => e?.textContent).filter(Boolean).join(' · ');
     L.polyline(ligne, { weight: 26, opacity: 0, pane })
-      .bindTooltip(ficheTroncon(p).querySelector('h2')!.textContent!, { sticky: true })
+      .bindTooltip(titre, { sticky: true, className: 'etiquette', direction: 'top', offset: [0, -8] })
       .on('click', montrer)
       .addTo(couche);
-    troncons.set(p.id, { bornes: L.latLngBounds(ligne), couche: COUCHE[p.type], ouvrir: montrer });
+    troncons.set(p.id, { bornes: L.latLngBounds(ligne), couche: COUCHE[p.type], ligne, ouvrir: montrer });
   }
 
   for (const d of depositaires.depositaires) {
-    if (d.lon && d.lat) point('depositaires', d.lat, d.lon, `${d.nom}, ${d.commune}`, '#1f3b2d', () => ficheDepositaire(d), true);
+    if (d.lon && d.lat) point('depositaires', d.lat, d.lon, `${d.nom}, ${d.commune}`, 'carte', COULEUR_VENTE, () => ficheDepositaire(d));
   }
   for (const t of lieux.tables as { nom: string; lon?: number; lat?: number }[]) {
-    if (t.lon && t.lat) point('tables', t.lat, t.lon, t.nom, '#8a5a1c', () => ficheTable(t), true);
+    if (t.lon && t.lat) point('tables', t.lat, t.lon, t.nom, 'table', COULEUR_TABLE, () => ficheTable(t));
   }
 
   const cases = [...document.querySelectorAll<HTMLInputElement>('input[name="couche"]')];
@@ -181,6 +237,8 @@ if (conteneur && panneau && contenu && fermer && etat) {
     else couche.remove();
     const c = cases.find((x) => x.value === nom);
     if (c) c.checked = oui;
+    ecarter();
+    renommer();
   }
   for (const c of cases) {
     c.addEventListener('change', () => {
@@ -197,8 +255,14 @@ if (conteneur && panneau && contenu && fermer && etat) {
     if (!b || !t) return;
     afficher(t.couche, true);
     conteneur.scrollIntoView({ block: 'start' });
-    carte.fitBounds(t.bornes, { maxZoom: 15, padding: [60, 60] });
     t.ouvrir();
+    // Le tracé se place entre la légende et la fiche. Zoom entier : le plan IGN reste net.
+    const large = window.matchMedia('(min-width: 56rem)').matches;
+    const gauche = L.point(large && legende ? legende.offsetLeft + legende.offsetWidth + 40 : 40, 50);
+    const droite = L.point(large ? panneau.offsetWidth + 50 : 40, 50);
+    const zoom = Math.max(11, Math.min(15, Math.floor(carte.getBoundsZoom(t.bornes, false, gauche.add(droite)))));
+    const centre = carte.project(t.bornes.getCenter(), zoom).add(droite.subtract(gauche).divideBy(2));
+    carte.setView(carte.unproject(centre, zoom), zoom);
     retour = b;
   });
 
@@ -239,14 +303,18 @@ if (conteneur && panneau && contenu && fermer && etat) {
     if (!r.ok) throw new Error(String(r.status));
     return (await r.json()) as FeatureCollection<LineString, Troncon>;
   };
-  Promise.allSettled([chargerTroncons(), chargerPoissons(), chargerHydro()]).then(([t, p, h]) => {
+  const visibles = () => [...troncons.values()].filter((t) => carte.hasLayer(couches.get(t.couche)!)).map((t) => t.ligne);
+  Promise.allSettled([chargerTroncons(), chargerPoissons(), chargerHydro(), chargerFond(carte, surPlan)]).then(([t, p, h, f]) => {
     const erreurs: string[] = [];
     if (t.status === 'fulfilled') t.value.features.forEach(ajouterTroncon);
     else erreurs.push('Parcours et réserves indisponibles.');
-    if (p.status === 'fulfilled') p.value.stations.forEach((s) => point('poissons', s.lat, s.lon, s.nom, couleurIpr(s.iprClasse), (signal) => fichePoisson(s, signal)));
+    if (p.status === 'fulfilled') p.value.stations.forEach((s) => point('poissons', s.lat, s.lon, s.nom, 'poisson', couleurIpr(s.iprClasse), (signal) => fichePoisson(s, signal)));
     else erreurs.push('Inventaires de poissons indisponibles.');
-    if (h.status === 'fulfilled') h.value.stations.forEach((s) => point('debits', s.lat, s.lon, s.nom, COULEUR_HYDRO, (signal) => ficheHydro(s, signal)));
+    if (h.status === 'fulfilled') h.value.stations.forEach((s) => point('debits', s.lat, s.lon, s.nom, 'vagues', COULEUR_HYDRO, (signal) => ficheHydro(s, signal)));
     else erreurs.push('Débits indisponibles.');
+    if (f.status === 'fulfilled') renommer = nommer(carte, f.value, { traces: visibles, planVisible: surPlan, dansTerritoire });
+    else { fondDessine = false; adapterFond(); }
+    ecarter();
     etat.textContent = erreurs.join(' ');
     conteneur.dataset.pret = 'oui';
   });

@@ -3,7 +3,7 @@
 1. Copier ce dépôt dans un nouveau dépôt.
 2. Dans `territoire/` : remplacer `reglages.json` (nom, couleurs, e-mails, espèces présentes, modules, fédération), le logo, les photos, les actualités, les projets et tous les fichiers de `donnees/`, dont `photos-accueil.json` (diaporama, galerie) et `entetes.json` (photo de chaque page). Le site a un fond sombre : choisir un `accent` et une couleur `eau` clairs, bien lisibles dessus.
 3. Déposer le contour dans `territoire/carte/territoire.geojson` (un ou plusieurs polygones, en longitude et latitude).
-4. Écrire les limites officielles dans `territoire/carte/troncons.json`, puis lancer `npm run data:troncons` et `npm run data`.
+4. Écrire les limites officielles dans `territoire/carte/troncons.json`, puis lancer `npm run data:troncons`, `npm run data:fond` (rivières, bourgs et noms du fond de carte) et `npm run data`.
 5. Remplir `territoire/donnees/diagnostic.json` avec le plan départemental (PDPG) : secteurs, états, causes, priorités, températures. Chaque secteur `x` a son tracé `d-x` dans `troncons.json`.
 6. Mettre à jour `territoire/donnees/debits-reference.csv` avec les stations du secteur (module, Q25, QMNA5).
 7. Vérifier ces textes, encore propres à Margeride-Aubrac :
