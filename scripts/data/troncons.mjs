@@ -11,6 +11,8 @@
 // Quand une seule limite est connue, "longueur" (en mètres) donne l'autre.
 // "decalage" (en mètres, positif vers l'aval) déplace la limite connue.
 //
+// "verifie" (mois) : position validée par l'association, signalée dans la fiche.
+//
 // Usage : npm run data:troncons
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { chemin, confluence, distance, graphe, plusProche, avancer } from './reseau.mjs';
@@ -58,7 +60,7 @@ function limite(definition, cours) {
 }
 
 /** Allège une ligne (Douglas-Peucker) : écart maximal de quelques mètres, invisible sur la carte. */
-function alleger(ligne, tolerance = 4) {
+function alleger(ligne, tolerance) {
   if (ligne.length < 3) return ligne;
   const [a, b] = [ligne[0], ligne.at(-1)];
   const k = Math.cos((a[1] * Math.PI) / 180);
@@ -97,8 +99,8 @@ for (const t of troncons) {
   console.log(`${t.id.padEnd(28)} ${String(Math.round(metres)).padStart(6)} m  écart ${Math.round(ecart)} m`);
   sorties.push({
     type: 'Feature',
-    properties: { id: t.id, type: t.type, ...(t.taille ? { taille: t.taille } : {}), ...(t.nom ? { nom: t.nom } : {}), ...(t.texte ? { texte: t.texte } : {}) },
-    geometry: { type: 'LineString', coordinates: alleger(ligne).map(([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]) },
+    properties: { id: t.id, type: t.type, ...(t.taille ? { taille: t.taille } : {}), ...(t.nom ? { nom: t.nom } : {}), ...(t.texte ? { texte: t.texte } : {}), ...(t.verifie ? { verifie: true } : {}) },
+    geometry: { type: 'LineString', coordinates: alleger(ligne, t.type === 'no-kill' || t.type === 'reserve' ? 1 : 4).map(([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]) },
   });
 }
 await mkdir('public/data/carte', { recursive: true });

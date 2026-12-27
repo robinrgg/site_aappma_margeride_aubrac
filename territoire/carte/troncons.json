@@ -1,12 +1,12 @@
 {
-  "_lisez-moi": "Limites relevées dans l'arrêté préfectoral DDT-SEB-2025-351-0002 (pêche 2026). Après modification : npm run data:troncons. Tracés indicatifs, à remplacer par les relevés de terrain.",
+  "_lisez-moi": "Limites relevées dans l'arrêté préfectoral DDT-SEB-2025-351-0002 (pêche 2026). Après modification : npm run data:troncons. « verifie » : mois où l'association a validé la position.",
   "troncons": [
     { "id": "st-bedaule-fournels", "type": "no-kill", "cours": "la Bédaule", "amont": [3.1175, 44.8176], "longueur": 400 },
     { "id": "st-bes-chaldette", "type": "no-kill", "cours": "le Bès", "aval": [3.0437, 44.772], "longueur": 800 },
     { "id": "st-bes-gournier", "type": "no-kill", "cours": "le Bès", "amont": [3.03518, 44.694131], "longueur": 920 },
     { "id": "st-rimeize-lile", "type": "no-kill", "cours": "la Rimeize", "amont": [3.266094, 44.757527], "decalage": -750, "longueur": 1500 },
     { "id": "st-truyere-saint-leger", "type": "no-kill", "cours": "la Truyère", "aval": { "confluence": "Ruisseau de Chambaron" }, "longueur": 500 },
-    { "id": "st-truyere-malzieu", "type": "no-kill", "cours": "la Truyère", "amont": [3.349875, 44.839354], "decalage": 300, "longueur": 2200 },
+    { "id": "st-truyere-malzieu", "type": "no-kill", "cours": "la Truyère", "aval": [3.342842, 44.850190], "longueur": 2200, "verifie": "2026-12" },
     { "id": "st-nasbinals", "type": "no-kill", "cours": "Ruisseau de Nasbinals", "amont": [3.0475, 44.6633], "decalage": -300, "longueur": 600 },
 
     { "id": "r-rouanel", "type": "reserve", "cours": "le Rouanel", "amont": [3.083535, 44.824974], "decalage": -100, "longueur": 280 },
