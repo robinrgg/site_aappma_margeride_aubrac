@@ -1,5 +1,5 @@
 ---
-// Bandeau d'information et menu. Sur les pages avec photo, le menu se pose dessus.
+// Bandeau d'information, affiché seulement s'il est activé dans alerte.json, et menu. Sur les pages avec photo, le menu se pose dessus.
 import { Image } from 'astro:assets';
 import { alerte, logo, navigation, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
@@ -7,12 +7,13 @@ interface Props { surPhoto?: boolean }
 const { surPhoto } = Astro.props;
 const ici = Astro.url.pathname;
 ---
-<div class:list={['alerte', alerte.active && `alerte--${alerte.niveau}`]}>
-  <div class="cadre">
-    <p>{alerte.active ? <>{alerte.texte} {alerte.lien && <a href={url(alerte.lien)}>{alerte.lienTexte}</a>}</> : reglages.lieux}</p>
-    <a class="alerte__pollution" href={url('/signaler-une-pollution/')}>Signaler une pollution</a>
+{alerte.active && (
+  <div class:list={['alerte', `alerte--${alerte.niveau}`]}>
+    <div class="cadre">
+      <p>{alerte.texte} {alerte.lien && <a href={url(alerte.lien)}>{alerte.lienTexte}</a>}</p>
+    </div>
   </div>
-</div>
+)}
 <header class:list={['entete', surPhoto && 'entete--photo']}>
   <div class="cadre">
     <a class="marque" href={url('/')} aria-label={`${reglages.nom}, accueil`}>
@@ -22,7 +23,6 @@ const ici = Astro.url.pathname;
     <nav id="menu" class="menu" aria-label="Menu principal">
       <ul>
         {navigation.map((n) => <li><a href={url(n.href)} aria-current={ici.startsWith(url(n.href)) ? 'page' : undefined}>{n.label}</a></li>)}
-        <li class="menu__mobile"><a href={url('/signaler-une-pollution/')}>Signaler une pollution</a></li>
       </ul>
     </nav>
     <a class="bouton bouton--accent entete__carte" href={url('/pecher/carte-de-peche/')}>Prendre ma carte</a>
@@ -49,10 +49,8 @@ const ici = Astro.url.pathname;
 <style>
   .alerte { position: relative; z-index: 21; background: var(--panneau); font-size: 1rem; }
   .alerte--important { background: var(--accent); color: var(--fond); }
-  .alerte .cadre { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; }
   .alerte p { margin: 0; padding-block: 0.6rem; line-height: 1.4; }
   .alerte a { color: inherit; font-weight: 600; }
-  .alerte__pollution { flex: none; padding-block: 0.6rem; }
 
   .entete { position: relative; z-index: 20; padding-block: 1.1rem; }
   .entete--photo { position: absolute; left: 0; right: 0; }
@@ -71,10 +69,9 @@ const ici = Astro.url.pathname;
   .menu a:hover { border-color: var(--texte); }
   .menu a[aria-current] { border-color: var(--accent); }
   .entete__carte { flex: none; }
-  .menu__mobile, .menu-bouton { display: none; }
+  .menu-bouton { display: none; }
 
   @media (max-width: 75rem) {
-    .alerte__pollution { display: none; }
     .entete:not(.entete--photo) { padding-bottom: 0.5rem; }
     .entete > .cadre { gap: 0.75rem; }
     :global(html:not(.js)) .entete > .cadre { flex-wrap: wrap; }
@@ -82,15 +79,14 @@ const ici = Astro.url.pathname;
     :global(html:not(.js)) .menu ul { flex-wrap: wrap; }
     :global(.js) .menu-bouton { display: block; flex: none; min-width: 5.6rem; min-height: 3.25rem; padding: 0 1.1rem; border: 1.5px solid var(--texte); border-radius: 99rem; background: transparent; color: var(--texte); font: 600 1.0625rem var(--corps); cursor: pointer; }
     :global(.js) .menu { display: none; }
-    :global(.js) .menu.est-ouvert { display: block; position: fixed; inset: 0; z-index: -1; overflow-y: auto; padding: 10.5rem var(--bord) 2rem; background: var(--fond); }
+    :global(.js) .menu.est-ouvert { display: block; position: fixed; inset: 0; z-index: -1; overflow-y: auto; padding: 7.5rem var(--bord) 2rem; background: var(--fond); }
     :global(.js) .est-ouvert ul { display: block; }
     :global(.js) .est-ouvert li { border-top: 1px solid var(--filet); }
     :global(.js) .est-ouvert a { padding: 0.7rem 0; border: 0; font: 400 clamp(1.875rem, 7.5vw, 2.5rem) / 1.15 var(--titre); }
     :global(.js) .est-ouvert a[aria-current] { color: var(--accent); }
-    .menu__mobile { display: block; }
     :global(.menu-ouvert) { overflow: hidden; }
     :global(.menu-ouvert) .entete { z-index: 30; }
-    :global(.menu-ouvert) .alerte { z-index: 31; }
+    :global(.menu-ouvert) .alerte { display: none; }
   }
   @media (max-width: 34rem) {
     .marque strong { font-size: 1.5rem; }
