@@ -4,7 +4,6 @@ import Carte from '../../components/Carte.astro';
 import Diagnostic from '../../components/Diagnostic.astro';
 import { ETATS } from '../../scripts/carte/couleurs';
 import { diagnostic } from '../../lib/territoire';
-const plan = diagnostic.plan;
 // Seulement les modes de gestion présents sur le territoire.
 const gestions = [...new Set(diagnostic.secteurs.map((s) => s.gestion))].map((g) => diagnostic.gestions[g]);
 ---
@@ -29,7 +28,6 @@ const gestions = [...new Set(diagnostic.secteurs.map((s) => s.gestion))].map((g)
       </table>
       <dl class="sens">{Object.entries(ETATS).map(([id, e]) => <div><dt class={`etat etat--${id}`}>{e.libelle}</dt><dd>{e.sens}</dd></div>)}</dl>
       <dl class="sens">{gestions.map((g) => <div><dt>{g.libelle}</dt><dd>{g.sens}</dd></div>)}</dl>
-      <p class="note">État et mode de gestion : <a href={plan.url} target="_blank" rel="noopener noreferrer">plan départemental 2024-2029<span class="visually-hidden"> (nouvel onglet)</span></a>, établi par la fédération de pêche et <a href={plan.arrete} target="_blank" rel="noopener noreferrer">approuvé par le préfet le {plan.approuve}<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
     </section>
     <div class="grille">
       <section>
@@ -43,7 +41,6 @@ const gestions = [...new Set(diagnostic.secteurs.map((s) => s.gestion))].map((g)
         <p>La date compte : certains points n’ont pas été pêchés depuis longtemps.</p>
       </section>
     </div>
-    <p class="note">Débits et inventaires : <a href="https://hubeau.eaufrance.fr/" target="_blank" rel="noopener noreferrer">Hub’Eau<span class="visually-hidden"> (nouvel onglet)</span></a>, sous Licence Ouverte. Fonds de carte : IGN.</p>
   </div>
 </Page>
 <style>
