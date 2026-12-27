@@ -95,14 +95,18 @@ function alleger(ligne, tolerance) {
 
 const sorties = [];
 for (const t of troncons) {
-  const g = reseau(t.cours);
+  let g = reseau(t.cours);
   let amont = t.amont && limite(t.amont, t.cours);
   let aval = t.aval && limite(t.aval, t.cours);
   const ecart = Math.max(amont?.ecart ?? 0, aval?.ecart ?? 0);
   if (ecart > 500) throw new Error(`${t.id} : limite à ${Math.round(ecart)} m du cours d'eau`);
   if (t.decalage) {
-    if (amont) amont = plusProche(g, avancer(g, amont.noeud, t.decalage).at(-1));
-    else aval = plusProche(g, avancer(g, aval.noeud, t.decalage).at(-1));
+    const point = avancer(g, (amont ?? aval).noeud, t.decalage).at(-1);
+    inserer(lignes.get(t.cours).traits, point);
+    reseaux.delete(t.cours); // le réseau est refait avec ce point
+    g = reseau(t.cours);
+    if (amont) amont = plusProche(g, point);
+    else aval = plusProche(g, point);
   }
   let ligne;
   if (amont && aval) ligne = chemin(g, amont.noeud, aval.noeud);
