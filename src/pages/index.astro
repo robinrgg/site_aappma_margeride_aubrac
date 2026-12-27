@@ -2,14 +2,13 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import AFournir from '../components/AFournir.astro';
 import Debits from '../components/Debits.astro';
 import Diaporama from '../components/Diaporama.astro';
 import Figure from '../components/Figure.astro';
 import Galerie from '../components/Galerie.astro';
 import Portes from '../components/Portes.astro';
 import Secteurs from '../components/Secteurs.astro';
-import { actionsDe, agenda, diagnostic, parcours, photo, reglages } from '../lib/territoire';
+import { actionsDe, diagnostic, parcours, photo, reglages } from '../lib/territoire';
 import { url } from '../lib/url';
 import { formatDate } from '../lib/date';
 
@@ -96,19 +95,14 @@ const missions = [
   <section class="bande bande--fond">
     <div class="cadre duo hauts">
       <div>
-        <h2 class="moyen">Apprendre à pêcher</h2>
-        <p class="chapo">{agenda.ateliersJeunes.presentation}</p>
-        {agenda.ateliersJeunes.dates.length === 0 && <AFournir>dates 2027 de l’Atelier Pêche Nature</AFournir>}
-        <a class="bouton" href={url('/jeunes-et-ateliers/')}>Ateliers et inscription</a>
-      </div>
-      <div>
         <h2 class="moyen">Actualités</h2>
-        <ul class="lignes">
-          {actualites.map((a) => (
-            <li><a href={url(`/actualites/${a.id}/`)}>{a.data.title}</a><span><time datetime={a.data.date.toISOString().slice(0, 10)}>{formatDate(a.data.date)}</time></span></li>
-          ))}
-        </ul>
+        <a class="bouton" href={url('/actualites/')}>Toutes les actualités</a>
       </div>
+      <ul class="lignes">
+        {actualites.map((a) => (
+          <li><a href={url(`/actualites/${a.id}/`)}>{a.data.title}</a><span><time datetime={a.data.date.toISOString().slice(0, 10)}>{formatDate(a.data.date)}</time></span></li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

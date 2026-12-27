@@ -75,24 +75,9 @@ collections:
           - { name: lien, label: Page liée, widget: string, required: false, hint: 'Exemple : /pecher/reglementation/' }
           - { name: lienTexte, label: Texte du lien, widget: string, required: false }
       - name: agenda
-        label: Ateliers et agenda
+        label: Agenda
         file: territoire/donnees/agenda.json
         fields:
-          - name: ateliersJeunes
-            label: Atelier Pêche Nature
-            widget: object
-            fields:
-              - { name: presentation, label: Présentation, widget: text }
-              - { name: lieu, label: Lieu, widget: string }
-              - { name: places, label: Places, widget: number, value_type: int }
-              - { name: dates, label: Dates, widget: list, field: { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD } }
-          - name: montageMouches
-            label: Montage de mouches
-            widget: object
-            fields:
-              - { name: presentation, label: Présentation, widget: text }
-              - { name: lieu, label: Lieu, widget: string, required: false }
-              - { name: dates, label: Dates, widget: list, field: { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD } }
           - name: evenements
             label: Événements
             widget: list

@@ -20,11 +20,7 @@ import photosAccueil from '../../territoire/donnees/photos-accueil.json';
 import partenairesBruts from '../../territoire/donnees/partenaires.json';
 
 export interface Evenement { titre: string; date: string; horaires?: string; lieu?: string }
-interface Agenda {
-  ateliersJeunes: { presentation: string; lieu: string; places: number; dates: string[] };
-  montageMouches: { presentation: string; lieu: string; dates: string[] };
-  evenements: Evenement[];
-}
+interface Agenda { evenements: Evenement[] }
 const agenda = agendaBrut as Agenda;
 const partenaires = (partenairesBruts as { partenaires: { nom: string; url?: string }[] }).partenaires;
 
@@ -59,7 +55,6 @@ export const logo = Object.values(logos)[0]?.default;
 export const navigation = [
   { href: '/pecher/', label: 'Pêcher' },
   { href: '/gestion-des-milieux/', label: 'Gestion des milieux' },
-  { href: '/jeunes-et-ateliers/', label: 'Jeunes et ateliers' },
   { href: '/association/', label: 'L’association' },
   { href: '/actualites/', label: 'Actualités' },
   { href: '/contact/', label: 'Contact' },

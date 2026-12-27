@@ -17,7 +17,6 @@ RewriteRule ^index\.php/informations/depositaires.*$ /pecher/depositaires/ [L,R=
 RewriteRule ^index\.php/informations/tarif.*$ /pecher/carte-de-peche/ [L,R=301]
 RewriteRule ^index\.php/informations/charte.*$ /pecher/bons-gestes/ [L,R=301]
 RewriteRule ^index\.php/informations/hebergements.*$ /pecher/hebergements/ [L,R=301]
-RewriteRule ^index\.php/informations/montage.*$ /jeunes-et-ateliers/ [L,R=301]
 RewriteRule ^index\.php/informations/gardes.*$ /association/ [L,R=301]
 RewriteRule ^index\.php/informations/(territoire|reserves|parcours).*$ /pecher/ou-pecher/ [L,R=301]
 RewriteRule ^index\.php/informations.*$ /pecher/ [L,R=301]
@@ -33,7 +32,6 @@ RewriteRule ^index\.php/les-poissons/la-truite.*$ /gestion-des-milieux/especes/t
 RewriteRule ^index\.php/les-poissons/lombre.*$ /gestion-des-milieux/especes/ [L,R=301]
 RewriteRule ^index\.php/les-poissons/le-(chevesne|vairon|goujon|spirlin)$ /gestion-des-milieux/especes/$1/ [L,R=301]
 RewriteRule ^index\.php/les-poissons.*$ /gestion-des-milieux/especes/ [L,R=301]
-RewriteRule ^index\.php/atelier.*$ /jeunes-et-ateliers/ [L,R=301]
 RewriteRule ^index\.php/contact.*$ /contact/ [L,R=301]
 RewriteRule ^index\.php(/.*)?$ / [L,R=301]
 
