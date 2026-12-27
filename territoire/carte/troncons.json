@@ -20,7 +20,7 @@
     { "id": "r-galastre-moulinas", "type": "reserve", "cours": "Ruisseau de Galastre", "amont": { "confluence": "Ruisseau de Moulinas" }, "longueur": 900, "verifie": "2026-12" },
     { "id": "r-galastre-aval", "type": "reserve", "cours": "Ruisseau de Galastre", "amont": [3.333212, 44.858865], "aval": { "confluence": "la Truyère" }, "longueur": 750, "verifie": "2026-12" },
     { "id": "r-rimeize-malbouzon", "type": "reserve", "cours": "la Rimeize", "aval": [3.143261, 44.702517], "longueur": 950, "verifie": "2026-12" },
-    { "id": "r-place-naltes", "type": "reserve", "cours": "Ruisseau de Place Naltes", "amont": { "source": true }, "longueur": 3000 },
+    { "id": "r-place-naltes", "type": "reserve", "cours": "Ruisseau de Place Naltes", "amont": { "source": true }, "aval": [3.050355, 44.618259], "longueur": 3000 },
 
     { "id": "t-truyere-25", "type": "taille", "taille": 25, "cours": "la Truyère", "nom": "La Truyère, en aval de la Rimeize", "amont": { "confluence": "la Rimeize" }, "aval": [3.249459, 44.938746] },
     { "id": "t-truyere-23", "type": "taille", "taille": 23, "cours": "la Truyère", "nom": "La Truyère, du Rieutortet à la Rimeize", "amont": { "confluence": "le Rieutortet" }, "aval": { "confluence": "la Rimeize" } },
