@@ -23,12 +23,11 @@ export const etatDe = (id: string) => (secteurDe(id)?.etat ?? 'conforme') as Eta
 function ficheSecteur(t: Troncon): HTMLElement {
   const s = secteurDe(t.id)!;
   const etat = ETATS[s.etat as Etat];
-  const liste = (titre: string, lignes: string[]) => lignes.length
-    ? [h('h3', { class: 'fiche__section' }, titre), h('ul', {}, ...lignes.map((l) => h('li', {}, l)))] : [];
+  const gestion = diagnostic.gestions[s.gestion as keyof typeof diagnostic.gestions];
   return fiche('Diagnostic officiel', s.nom, s.ou,
     h('p', { class: `etat etat--${s.etat}` }, etat.libelle), h('p', { class: 'fiche__regle' }, etat.sens),
-    ...liste('Ce qui pose problème', s.causes), ...liste('Priorités', s.priorites),
-    h('p', { class: 'fiche__source' }, `État : plan départemental 2024-2029. Causes et priorités : fiches de secteur de ${diagnostic.plan.anneeFiches}.`));
+    h('h3', { class: 'fiche__section' }, gestion.libelle), h('p', {}, gestion.sens), 'precision' in s ? h('p', {}, String(s.precision)) : null,
+    h('p', { class: 'fiche__source' }, 'État et mode de gestion : plan départemental 2024-2029.'));
 }
 
 export function ficheTroncon(t: Troncon): HTMLElement {

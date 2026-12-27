@@ -17,7 +17,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 | 9 | Données de température et d'inventaires | carte |
 | 10 | Projets en cours ou prévus, même modestes : lieu, objectif, date, partenaires, photos | `territoire/projets/` |
 | 11 | Plan de gestion piscicole : calendrier, accord du bureau, document s'il existe | page Plan de gestion |
-| 12 | Fiches de secteur du plan départemental 2024-2029, à demander à la fédération | `donnees/diagnostic.json` |
+| 12 | Mode de gestion suivi par l'association, secteur par secteur, s'il diffère de celui du plan départemental | `donnees/diagnostic.json` |
 
 ## À valider
 
