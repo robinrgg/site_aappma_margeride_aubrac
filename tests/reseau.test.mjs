@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avancer, chemin, confluence, distance, graphe, plusProche } from '../scripts/data/reseau.mjs';
+import { avancer, chemin, confluence, distance, graphe, inserer, plusProche } from '../scripts/data/reseau.mjs';
 
 // Rivière dessinée du sud vers le nord (aval), en deux morceaux, avec un affluent.
 const riviere = graphe([
@@ -40,4 +40,11 @@ test('à une bifurcation, le bras principal est suivi même s’il est plus long
   assert.equal(chemin(graphe([principal, secondaire, suite]), '3.000000,44.000000', '3.000000,44.020000').length, 3);
   const pese = graphe([principal, secondaire, suite], [1, 4.8, 1]);
   assert.deepEqual(chemin(pese, '3.000000,44.000000', '3.000000,44.020000')[1], [3.002, 44.005]);
+});
+
+test('une limite entre deux sommets est placée au mètre près', () => {
+  const ligne = [[3, 44], [3, 44.01]];
+  inserer([ligne], [3.0001, 44.004]);
+  assert.equal(ligne.length, 3);
+  assert.ok(distance(ligne[1], [3, 44.004]) < 1);
 });

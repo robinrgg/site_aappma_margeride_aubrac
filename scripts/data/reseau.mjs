@@ -73,6 +73,23 @@ function dijkstra(g, depart, arrivee) {
   return { dist, avant };
 }
 
+/** Ajoute aux lignes le point de la rivière le plus proche d'une limite donnée, sans attendre un sommet. */
+export function inserer(lignes, point) {
+  const k = Math.cos(rad(point[1]));
+  let choix = null;
+  for (const ligne of lignes) {
+    for (let i = 1; i < ligne.length; i++) {
+      const [a, b] = [ligne[i - 1], ligne[i]];
+      const [dx, dy] = [(b[0] - a[0]) * k, b[1] - a[1]];
+      const f = Math.max(0, Math.min(1, ((point[0] - a[0]) * k * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      const p = [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])];
+      const d = distance(p, point);
+      if (!choix || d < choix.d) choix = { d, ligne, i, f, p };
+    }
+  }
+  if (choix && choix.f > 0 && choix.f < 1) choix.ligne.splice(choix.i, 0, choix.p);
+}
+
 export function plusProche(g, point) {
   let noeud = null;
   let ecart = Infinity;

@@ -12,7 +12,7 @@
   ],
   "reserves": [
     { "id": "r-truyere-serverette", "cours": "La Truyère", "commune": "Serverette", "longueur": 350, "amont": "Passerelle du camping", "aval": "Digue de l’ancienne poste" },
-    { "id": "", "cours": "La Truyère", "commune": "Le Malzieu-Ville", "longueur": 100, "amont": "Barrage de la fabrique", "aval": "Sortie du canal de fuite" },
+    { "id": "r-truyere-fabrique", "cours": "La Truyère", "commune": "Le Malzieu-Ville", "longueur": 100, "amont": "Barrage de la fabrique", "aval": "Sortie du canal de fuite" },
     { "id": "r-galastre-moulinas", "cours": "Le Galastre", "commune": "Le Malzieu-Forain", "longueur": 900, "amont": "Confluence avec le ruisseau de Moulinas", "aval": "300 m en amont de Couffours-Méjols" },
     { "id": "r-galastre-aval", "cours": "Le Galastre", "commune": "Le Malzieu-Ville", "longueur": 750, "amont": "Pont de Boutou", "aval": "Confluence avec la Truyère" },
     { "id": "r-rimeize-malbouzon", "cours": "La Rimeize", "commune": "Malbouzon", "longueur": 950, "amont": "950 m en amont du pont", "aval": "Pont de la D987" },
@@ -27,8 +27,8 @@
     { "id": "r-pleches", "cours": "Le ruisseau des Plèches", "commune": "Marchastel et Nasbinals", "longueur": 500, "amont": "Pont des Nègres", "aval": "500 m en aval du pont" },
     { "id": "", "cours": "Le ruisseau des Salhiens", "commune": "Nasbinals", "longueur": 1000, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
     { "id": "", "cours": "Le ruisseau du Piourrat", "commune": "Nasbinals", "longueur": 800, "amont": "Propriété privée, voir l’arrêté", "aval": "" },
-    { "id": "", "cours": "Le ruisseau de Chandaison", "commune": "Saint-Chély-d’Apcher", "longueur": 800, "amont": "Pont amont de Civergols", "aval": "Pont aval de Civergols" },
-    { "id": "", "cours": "Le ruisseau de Malagazagne", "commune": "Saint-Chély-d’Apcher", "longueur": 600, "amont": "Pont SNCF", "aval": "Limite de la parcelle 832" },
+    { "id": "r-chandaison", "cours": "Le ruisseau de Chandaison", "commune": "Saint-Chély-d’Apcher", "longueur": 800, "amont": "Pont amont de Civergols", "aval": "Pont aval de Civergols" },
+    { "id": "r-malagazagne", "cours": "Le ruisseau de Malagazagne", "commune": "Saint-Chély-d’Apcher", "longueur": 600, "amont": "Pont SNCF", "aval": "Limite de la parcelle 832" },
     { "id": "", "cours": "Le ruisseau du Cros", "commune": "Saint-Chély-d’Apcher", "longueur": 25, "amont": "Pont de la D809", "aval": "Confluence avec le Chapouillet" },
     { "id": "", "cours": "La Mézère", "commune": "Saint-Denis-en-Margeride", "longueur": 250, "amont": "Béal privé, voir l’arrêté", "aval": "" }
   ]
