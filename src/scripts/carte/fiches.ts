@@ -139,22 +139,30 @@ async function especesAspe(station: StationPoisson, depuisIso: string, signal: A
 
 interface TaxonNaiades { code_appel_taxon: string; libelle_appel_taxon: string; date_prelevement: string; code_prelevement: string }
 
-/** Base Naïades : listes faunistiques « poissons » de la station, si elles sont publiées. */
+/**
+ * Base Naïades : espèces des 10 dernières années ; à défaut, dernière liste publiée.
+ * Beaucoup de stations n'y ont que la note de l'inventaire, sans la liste des poissons.
+ */
 async function especesNaiades(station: StationPoisson, depuisIso: string, signal: AbortSignal): Promise<ListeEspeces> {
-  const dernierSuivi = station.date < depuisIso;
-  // Dernier suivi : filtre par code de prélèvement (date_debut_prelevement exclut
-  // le jour donné, il ne retrouverait pas la pêche elle-même).
-  const lignes = await hubeau<TaxonNaiades>('/v1/hydrobio/taxons', {
-    ...(dernierSuivi ? { code_prelevement: station.codeOperation } : { code_station_hydrobio: station.code, date_debut_prelevement: depuisIso }),
+  const demander = (periode: Record<string, string>) => hubeau<TaxonNaiades>('/v1/hydrobio/taxons', {
+    code_station_hydrobio: station.code,
+    ...periode,
     code_support: '4',
     fields: 'code_appel_taxon,libelle_appel_taxon,date_prelevement,code_prelevement',
     size: '5000',
   }, signal);
+  let lignes = await demander({ date_debut_prelevement: depuisIso });
+  const ancienne = lignes.length === 0;
+  if (ancienne) {
+    const toutes = await demander({});
+    const derniere = toutes.map((l) => l.date_prelevement).sort().at(-1);
+    lignes = toutes.filter((l) => l.date_prelevement === derniere);
+  }
   const dates = lignes.map((l) => l.date_prelevement);
   return {
-    libelle: lignes.length
-      ? libelleListe(dates, depuisIso, dernierSuivi, new Set(lignes.map((l) => l.code_prelevement)).size)
-      : 'Espèces capturées',
+    libelle: !lignes.length ? 'Espèces capturées'
+      : ancienne ? `Dernière liste publiée : pêche de ${annee(dates[0])}`
+      : libelleListe(dates, depuisIso, false, new Set(lignes.map((l) => l.code_prelevement)).size),
     especes: trier(lignes.flatMap((l) => {
       if (MASQUES.has(l.code_appel_taxon)) return [];
       const nom = NOMS.get(l.code_appel_taxon);
@@ -208,7 +216,7 @@ export function fichePoisson(station: StationPoisson, signal: AbortSignal): HTML
       const blocs: Node[] = [
         liste.especes.length > 0
           ? h('ul', { class: 'especes__liste' }, ...liste.especes.map((e) => h('li', {}, e.latin ? h('i', {}, e.nom) : e.nom)))
-          : h('p', { class: 'fiche__note' }, naiades ? 'Liste des espèces non publiée pour cette station.' : 'Aucun poisson capturé.'),
+          : h('p', { class: 'fiche__note' }, naiades ? 'Pour cette station, la base nationale Naïades publie la note de l’inventaire, mais pas la liste des poissons capturés.' : 'Aucun poisson capturé.'),
       ];
       if (liste.especes.some((e) => e.latin)) {
         blocs.push(h('p', { class: 'fiche__note' }, 'Noms en italique : noms scientifiques (pas encore de nom français validé).'));
