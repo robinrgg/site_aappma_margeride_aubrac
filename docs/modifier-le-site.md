@@ -32,3 +32,5 @@ Pour chaque nouvelle photo, ajoutez l'auteur dans `src/data/credits.json` et ret
 ## Règles et parcours
 
 `territoire/donnees/reglementation.json` et `parcours.json` se modifient une fois par an, à la sortie de l'arrêté. Les limites des tracés sont dans `territoire/carte/troncons.json` : lancez ensuite `npm run data:troncons`.
+
+Le PDF de l'arrêté va dans `public/documents/`, et son nom dans `reglementation.json`. Préparez-le pour le web avec `qpdf --linearize original.pdf arrete.pdf` : la première page s'affiche alors sans attendre la fin du téléchargement. Ne le recompressez pas en noir et blanc : les chiffres des annexes deviennent trompeurs.

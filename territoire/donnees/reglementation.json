@@ -2,7 +2,6 @@
   "annee": 2026,
   "message": "Règles de la saison 2026, données à titre de repère. La pêche en première catégorie est fermée depuis le 20 septembre 2026. Les règles 2027 seront publiées ici dès la parution de l’arrêté préfectoral.",
   "document": "/documents/arrete-peche-lozere-2026.pdf",
-  "documentTitre": "Arrêté préfectoral 2026 (PDF, 3 Mo)",
   "ouvertures": [
     { "espece": "Truite fario", "premiere": "14 mars au 20 septembre", "deuxieme": "14 mars au 20 septembre" },
     { "espece": "Brochet", "premiere": "25 avril au 20 septembre", "deuxieme": "1er au 25 janvier, puis 25 avril au 31 décembre" },

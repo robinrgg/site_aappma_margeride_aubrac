@@ -2,11 +2,14 @@
 import Page from '../../layouts/Page.astro';
 import { reglementation as r, parcours } from '../../lib/territoire';
 import { url } from '../../lib/url';
+import { statSync } from 'node:fs';
+const taille = `${Math.round(statSync(`public${r.document}`).size / 1e6)} Mo`;
 ---
 <Page titre="Réglementation" chapo={`L’essentiel des règles ${r.annee} sur notre territoire. En cas de doute, l’arrêté préfectoral fait foi.`} parent={{ href: '/pecher/', label: 'Pêcher' }}>
   {r.message && <p class="encart encart--important">{r.message}</p>}
   <div class="boutons debut">
-    <a class="bouton" href={url(r.document)}>{r.documentTitre}</a>
+    <a class="bouton bouton--accent" href={url(r.document)} target="_blank" rel="noopener">Lire l’arrêté {r.annee}<span class="visually-hidden"> (PDF, nouvel onglet)</span></a>
+    <a class="bouton" href={url(r.document)} download>Télécharger l’arrêté (PDF, {taille})</a>
     <a class="bouton" href={url('/pecher/ou-pecher/')}>Voir les règles sur la carte</a>
   </div>
 
