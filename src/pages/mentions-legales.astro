@@ -10,7 +10,7 @@ const h = reglages.hebergeur;
     <h2 class="premier">Éditeur</h2>
     <p>{reglages.nomLong}, association loi 1901.</p>
     {reglages.siege ? <p>Siège : {reglages.siege}</p> : <AFournir>adresse du siège de l’association</AFournir>}
-    {reglages.rna ? <p>Numéro RNA ou SIRET : {reglages.rna}</p> : <AFournir>numéro RNA ou SIRET</AFournir>}
+    {reglages.immatriculation ? <p>{reglages.immatriculation}</p> : <AFournir>numéro RNA ou SIRET</AFournir>}
     {reglages.directeurPublication ? <p>Responsable de la publication : {reglages.directeurPublication}</p> : <AFournir>nom du responsable de la publication (le président)</AFournir>}
     {reglages.emails.general && <p>Contact : <a href={`mailto:${reglages.emails.general}`}>{reglages.emails.general}</a></p>}
     <h2>Hébergement</h2>
