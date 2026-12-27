@@ -8,8 +8,7 @@ import { RIVIERE } from './signes';
 interface Fond { rivieres: [number, ...number[][]][]; plans: number[][]; noms: string[]; bourgs: { nom: string; lon: number; lat: number; rang: number }[] }
 export interface Riviere { nom: string; points: L.LatLng[] }
 
-export const ZOOM_PLAN = 12; // le plan IGN apparaît
-export const ZOOM_IGN = 14; // il dessine et nomme lui-même les rivières
+export const ZOOM_PLAN = 12; // le plan IGN apparaît : il dessine et nomme lui-même les rivières
 const LARGEURS = [[2.6, 1.7, 1, 0.5], [3.4, 2.3, 1.4, 0.7], [4.4, 3, 1.9, 1], [5.4, 3.8, 2.4, 1.3]];
 
 /** Points écrits en cent-millièmes de degré, chacun par rapport au précédent. */
@@ -52,7 +51,7 @@ export async function chargerFond(carte: L.Map, planVisible: () => boolean): Pro
     const l = LARGEURS[z < 11 ? 0 : z < 12 ? 1 : z < 13 ? 2 : 3];
     traits.forEach((t, i) => t.setStyle({ weight: l[3 - i] }));
     const poser = (g: L.Layer, oui: boolean) => (oui ? g.addTo(carte) : g.remove());
-    poser(dessin, z < (planVisible() ? ZOOM_IGN : 16));
+    poser(dessin, z < (planVisible() ? ZOOM_PLAN : 16));
     poser(bourgs[0], z < ZOOM_PLAN);
     poser(bourgs[1], z >= 11 && z < ZOOM_PLAN);
   };
@@ -65,15 +64,14 @@ interface Contexte {
   /** Points des tracés affichés : les noms les évitent. */
   traces: () => L.LatLng[][];
   planVisible: () => boolean;
-  dansTerritoire: (p: L.LatLng) => boolean;
 }
 interface Essai { nom: string; p: L.Point; angle: number; largeur: number; note: number }
 
 /**
- * Écrit les noms des cours d'eau au-dessus des tracés, à côté de la rivière et dans son sens.
- * De près, seules les rivières recouvertes par un tracé sont nommées : le plan IGN écrit déjà les autres.
+ * Écrit en petit les noms des cours d'eau que le plan IGN ne montre pas : de loin et sur les photos,
+ * où il est absent, et de près quand une longue bande de couleur cache les siens.
  */
-export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible, dansTerritoire }: Contexte) {
+export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible }: Contexte) {
   const couche = L.layerGroup().addTo(carte);
   const crayon = document.createElement('canvas').getContext('2d')!;
   const PAS = 6;
@@ -101,9 +99,18 @@ export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible,
     return suites.filter((x) => x.length > 2);
   }
 
+  /** Longues portions d'une rivière cachées par un tracé. Sous un tracé court, le nom de l'IGN se lit juste à côté. */
+  function cachees(pas: L.Point[], ecart: (p: L.Point) => number): L.Point[][] {
+    const suites: L.Point[][] = [[]];
+    pas.forEach((p, i) => {
+      if (ecart(pas[i - (i % 4)]) < 9) suites.at(-1)!.push(p);
+      else if (suites.at(-1)!.length) suites.push([]);
+    });
+    return suites.filter((x) => x.length * PAS > 420);
+  }
+
   /** Place le nom de chaque bourg là où il ne gêne rien, les plus peuplés d'abord ; sinon, garde seulement le point. */
   function placerBourgs(obstacles: L.Bounds[], cadre: L.Bounds) {
-    const loin = carte.getZoom() < 13;
     for (const e of carte.getPane('noms')!.querySelectorAll<HTMLElement>('.bourg')) {
       const texte = e.querySelector('span')!;
       const { x, y } = carte.layerPointToContainerPoint(L.DomUtil.getPosition(e));
@@ -111,8 +118,7 @@ export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible,
       const places = [0, 16].flatMap((d) => [[x - l / 2, y - h - 5 - d], [x + 8 + d, y - h / 2], [x - l - 8 - d, y - h / 2], [x - l / 2, y + 6 + d]]);
       const libre = places.find(([gauche, haut]) => {
         const b = L.bounds([gauche - 3, haut], [gauche + l + 3, haut + h]);
-        if (!cadre.contains(b) || obstacles.some((o) => o.overlaps(b))) return false;
-        return !loin || [0, 0.2, 0.4, 0.6, 0.8, 1].every((f) => [haut, haut + h].every((v) => dansTerritoire(carte.containerPointToLatLng([gauche + f * l, v]))));
+        return cadre.contains(b) && !obstacles.some((o) => o.overlaps(b));
       });
       texte.style.visibility = libre ? 'visible' : 'hidden';
       if (!libre) continue;
@@ -125,23 +131,28 @@ export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible,
   function ecrire() {
     couche.clearLayers();
     const z = carte.getZoom();
-    const taille = z < 11 ? 18 : z < 13 ? 19 : 21;
-    crayon.font = `italic ${taille}px "Instrument Serif"`;
+    const taille = 13;
+    crayon.font = `italic 600 ${taille}px "Instrument Sans Variable"`;
     const cadre = L.bounds([0, 0], carte.getSize());
-    const pres = planVisible() && z >= ZOOM_IGN;
-    const recouverts = traces().map((t) => t.map(ecran)).filter((t) => t.length > 1 && L.bounds(t).pad(0.1).intersects(cadre));
-    const ecartTrace = (p: L.Point) => Math.min(...recouverts.map((t) => t.reduce((m, q, i) => (i ? Math.min(m, L.LineUtil.pointToSegmentDistance(p, t[i - 1], q)) : m), Infinity)), Infinity);
+    const pres = planVisible() && z >= ZOOM_PLAN;
+    const recouverts = traces().map((t) => t.map(ecran)).map((t) => ({ t, b: L.bounds(t) })).filter(({ t, b }) => t.length > 1 && b.intersects(cadre))
+      .map(({ t, b }) => ({ t, b: L.bounds(b.min!.subtract([40, 40]), b.max!.add([40, 40])) }));
+    /** Distance au tracé le plus proche ; infinie au-delà de 40 pixels, pour aller vite. */
+    const ecartTrace = (p: L.Point) => {
+      let m = Infinity;
+      for (const { t, b } of recouverts) if (b.contains(p)) for (let i = 1; i < t.length; i++) m = Math.min(m, L.LineUtil.pointToSegmentDistance(p, t[i - 1], t[i]));
+      return m;
+    };
 
     const essais: Essai[] = [];
     for (const { nom, points } of rivieres) {
       const largeur = crayon.measureText(nom).width + 8;
       const n = Math.round(largeur / PAS);
-      for (const pas of parties(points, cadre)) {
-        if (pas.length < n * (z < 11 ? 2.2 : pres ? 0.3 : 1.2)) continue;
+      for (const pas of parties(points, cadre).flatMap((x) => (pres ? cachees(x, ecartTrace) : [x]))) {
+        if (pas.length < n * (z < 11 ? 2.2 : 1.2)) continue;
         const portee = Math.min(n, pas.length - 1);
         for (let i = 0; i + portee < pas.length; i += Math.max(3, portee >> 2)) {
           const [a, b, m] = [pas[i], pas[i + portee], pas[i + (portee >> 1)]];
-          if (pres && ecartTrace(m) > 9) continue;
           let angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
           if (angle > 90) angle -= 180;
           if (angle < -90) angle += 180;
@@ -181,8 +192,6 @@ export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible,
       const reperes = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map((k) => e.p.add([(Math.cos(a) * e.largeur * k) / 2, (Math.sin(a) * e.largeur * k) / 2]));
       if (reperes.some((q) => !cadre.contains(q) || obstacles.some((b) => b.contains(q)) || pris.some((x) => q.distanceTo(x.p) < 24))) continue;
       if (reperes.some((q) => ecartTrace(q) < taille * 0.5 + 4)) continue;
-      // Loin du bord : hors du territoire, le voile sombre rendrait le nom illisible.
-      if (z < 13 && reperes.some((q) => !dansTerritoire(carte.containerPointToLatLng(q)))) continue;
       pris.push(...reperes.map((p) => ({ p, nom: e.nom })));
       L.marker(carte.containerPointToLatLng(e.p), {
         pane: 'noms', interactive: false, keyboard: false,
@@ -193,6 +202,6 @@ export function nommer(carte: L.Map, rivieres: Riviere[], { traces, planVisible,
   let attente = 0;
   const bientot = () => { window.clearTimeout(attente); attente = window.setTimeout(ecrire, 80); };
   carte.on('moveend zoomend baselayerchange', bientot);
-  document.fonts.load('italic 18px "Instrument Serif"').finally(bientot);
+  document.fonts.load('600 13px "Instrument Sans Variable"').finally(bientot);
   return bientot;
 }
