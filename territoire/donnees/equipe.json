@@ -5,6 +5,10 @@
       "role": "Président"
     },
     {
+      "nom": "Michel Conchon",
+      "role": "Vice-président"
+    },
+    {
       "nom": "Léo Brun",
       "role": "Trésorier"
     },
@@ -24,10 +28,6 @@
     },
     {
       "nom": "Alexandre Burtin",
-      "role": ""
-    },
-    {
-      "nom": "Michel Conchon",
       "role": ""
     },
     {

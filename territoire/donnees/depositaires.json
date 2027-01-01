@@ -1,5 +1,5 @@
 {
-  "verifie": "2026-12-26",
+  "verifie": "2027-01-01",
   "message": "Téléphonez avant de vous déplacer : les horaires changent avec la saison.",
   "depositaires": [
     { "commune": "Saint-Chély-d’Apcher", "nom": "Office de tourisme", "adresse": "48 rue Théophile Roussel, 48200", "telephone": "04 66 31 03 67", "horaires": "De novembre à mars : du lundi au vendredi, 9 h à 12 h et 14 h à 17 h", "lon": 3.2747, "lat": 44.8017 },
@@ -10,6 +10,6 @@
     { "commune": "Fournels", "nom": "Office de tourisme", "adresse": "2 place de la Mairie, 48310", "telephone": "04 66 45 31 42", "horaires": "", "lon": 3.1196, "lat": 44.8170 },
     { "commune": "Nasbinals", "nom": "Supérette Astro Marché", "adresse": "Place de l’Église, 48260", "telephone": "04 66 32 50 52", "horaires": "", "lon": 3.0469, "lat": 44.6629 },
     { "commune": "Nasbinals", "nom": "Bar-tabac L’Occitan", "adresse": "Place de la Mairie, 48260", "telephone": "04 66 32 98 35", "horaires": "", "lon": 3.0480, "lat": 44.6623 },
-    { "commune": "Serverette", "nom": "Épicerie", "adresse": "48700 Serverette", "telephone": "06 59 53 97 62", "horaires": "", "lon": 3.3868, "lat": 44.7037 }
+    { "commune": "Serverette", "nom": "Épicerie de Serverette", "adresse": "28 rue Royale, 48700", "telephone": "06 59 53 97 62", "horaires": "", "lon": 3.3880, "lat": 44.7033 }
   ]
 }

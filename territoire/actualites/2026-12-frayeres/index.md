@@ -1,7 +1,7 @@
 ---
 title: "Saison du frai : restez sur la berge"
 date: 2026-12-26
-description: "Les truites creusent leurs nids en ce moment. Vous pouvez nous aider à les repérer sans les déranger."
+description: "Tout l’hiver, les œufs de truite se développent sous les graviers. Aidez-nous à repérer les nids sans les déranger."
 image: ../../photos/truite-graviers.jpg
 imageAlt: "Truite fario dans les graviers d’une rivière"
 ---

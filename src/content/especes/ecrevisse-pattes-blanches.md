@@ -1,7 +1,7 @@
 ---
 nom: "Écrevisse à pattes blanches"
 latin: "Austropotamobius pallipes"
-ordre: 9
+ordre: 13
 statut: "Protégée, pêche interdite"
 taille: "8 à 12 cm"
 reproduction: "Accouplement en octobre et novembre"

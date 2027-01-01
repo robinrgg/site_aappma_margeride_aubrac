@@ -112,7 +112,12 @@ function enchainer(morceaux) {
 }
 const majuscule = (t) => t.replace(/'/g, '’').replace(/^./, (x) => x.toUpperCase());
 /** « Ruisseau de la Cabre » devient « La Cabre » ; « Ruisseau de Nasbinals » reste entier, pour ne pas le confondre avec le bourg. */
-const court = (nom) => (/^lac /i.test(nom) ? '' : majuscule(nom.split('/')[0].replace(/^(ruisseau|rivière) de (?=la |las |l['’])/i, '')));
+const renommer = JSON.parse(await readFile('territoire/carte/noms.json', 'utf8')).cours;
+const court = (nom) => {
+  if (/^lac /i.test(nom)) return '';
+  const n = majuscule(nom.split('/')[0].replace(/^(ruisseau|rivière) de (?=la |las |l['’])/i, ''));
+  return renommer[n] ?? n;
+};
 const noms = [...new Set([...parNom.keys()].map(court).filter(Boolean))];
 // Une rivière : [numéro du nom ou -1, [rang, points…], [rang, points…]…], de l'amont vers l'aval.
 const rivieres = [...parNom].flatMap(([nom, m]) => enchainer(m).map((c) => [noms.indexOf(court(nom)), ...c.map((x) => [x.r, ...compacter(alleger(x.l))])]));

@@ -2,10 +2,10 @@
 nom: "Chevaine"
 latin: "Squalius cephalus"
 ordre: 6
-statut: "Présent dans les grands cours d’eau"
+statut: "Présent dans le Bès, la Rimeize et le Chapouillet"
 taille: "30 à 50 cm"
 reproduction: "Avril à juin"
-resume: "Robuste et méfiant, il mange de tout. On le croise dans les parties basses et plus chaudes."
+resume: "Robuste et méfiant, il mange de tout. Les inventaires l’ont trouvé dans le Bès jusqu’à Nasbinals et Marchastel."
 image: ../../assets/especes/chevaine.jpg
 imageAlt: "Chevaine en aquarium"
 ---

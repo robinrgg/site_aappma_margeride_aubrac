@@ -1,7 +1,7 @@
 ---
 nom: "Brochet"
 latin: "Esox lucius"
-ordre: 8
+ordre: 12
 statut: "Lacs de l’Aubrac, gravière du Malzieu, bas Bès"
 taille: "50 à 100 cm"
 reproduction: "Février à avril, dans la végétation"

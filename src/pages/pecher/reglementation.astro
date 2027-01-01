@@ -18,7 +18,8 @@ const taille = `${Math.round(statSync(`public${r.document}`).size / 1e6)} Mo`;
     <thead><tr><th scope="col">Espèce</th><th scope="col">1re catégorie</th><th scope="col">2e catégorie</th></tr></thead>
     <tbody>{r.ouvertures.map((o) => <tr><th scope="row" data-l="Espèce">{o.espece}</th><td data-l="1re catégorie">{o.premiere}</td><td data-l="2e catégorie">{o.deuxieme}</td></tr>)}</tbody>
   </table>
-  <p class="note sous">Tous nos cours d’eau sont en première catégorie, sauf le Bès en aval de l’usine du Vergne. Heures de pêche : {r.heures.charAt(0).toLowerCase() + r.heures.slice(1)}</p>
+  {r.reserveDeuxieme && <p class="encart sous">{r.reserveDeuxieme}</p>}
+  <p class="note sous">Tous nos cours d’eau et nos lacs sont en première catégorie, sauf le Bès en aval de l’usine du Vergne. Heures de pêche : {r.heures.charAt(0).toLowerCase() + r.heures.slice(1)}</p>
 
   <h2>Taille minimale de la truite fario</h2>
   <dl class="tailles">{r.tailles.map((t) => <div><dt>{t.taille} cm</dt><dd><ul>{t.ou.map((o) => <li>{o}</li>)}</ul></dd></div>)}</dl>

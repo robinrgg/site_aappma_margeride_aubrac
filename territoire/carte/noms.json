@@ -1,0 +1,11 @@
+{
+  "aide": "Noms à corriger dans les données de l'IGN et de Hub'Eau, pour employer partout les mêmes que l'arrêté préfectoral. À gauche le nom d'origine, à droite le nom affiché.",
+  "cours": {
+    "Le Mézère": "La Mézère",
+    "Ruisseau le Gambaïse": "Ruisseau des Plèches (Gambaïse)"
+  },
+  "stations": {
+    "Le Bès à Saint-juery": "Le Bès à Saint-Juéry",
+    "La Gambaïse en amont de Nasbinals": "Le ruisseau des Plèches (Gambaïse), en amont de Nasbinals"
+  }
+}

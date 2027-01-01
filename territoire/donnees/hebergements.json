@@ -1,16 +1,16 @@
 {
   "hebergements": [
-    { "nom": "Office de tourisme du Malzieu (gîtes meublés, villages vacances)", "commune": "Le Malzieu-Ville", "telephone": "04 66 31 82 73", "url": "" },
+    { "nom": "Office de tourisme du Malzieu (gîtes et meublés)", "commune": "Le Malzieu-Ville", "telephone": "04 66 31 82 73", "url": "" },
     { "nom": "Hôtel del Faou", "commune": "Fau-de-Peyre", "telephone": "04 66 31 11 00", "url": "" },
-    { "nom": "Le Rocher Blanc", "commune": "La Garde", "telephone": "04 66 31 90 09", "url": "http://www.lerocherblanc.com/" },
-    { "nom": "Les Chalets, Chassagne", "commune": "Blavignac", "telephone": "04 66 42 56 00", "url": "http://www.chalets-margeride.com/" },
-    { "nom": "Les Hameaux de Lozère", "commune": "Fournels", "telephone": "04 66 31 67 67", "url": "" },
-    { "nom": "Les Voyageurs", "commune": "Le Malzieu-Ville", "telephone": "04 66 31 70 08", "url": "" },
-    { "nom": "Oustal de Parent", "commune": "Saint-Alban-sur-Limagnole", "telephone": "04 66 31 50 09", "url": "http://www.oustaldeparent.com/" },
-    { "nom": "Prunières, place du Relais", "commune": "Aumont-Aubrac", "telephone": "04 66 42 85 52", "url": "" },
-    { "nom": "Village vacances du Malzieu (hors saison)", "commune": "Le Malzieu-Ville", "telephone": "04 66 31 70 25", "url": "" },
-    { "nom": "Maison Pierre de Mercœur, gîte de pêche", "commune": "Le Malzieu-Ville", "telephone": "04 66 48 48 48", "url": "" },
-    { "nom": "Les Peupliers, chambres et table d’hôtes", "commune": "Le Malzieu-Ville", "telephone": "06 72 87 36 50", "url": "" },
-    { "nom": "Lozère Réservation", "commune": "Mende", "telephone": "04 66 48 48 48", "url": "http://www.lozere-resa.com/" }
+    { "nom": "Le Rocher Blanc, à La Garde", "commune": "Albaret-Sainte-Marie", "telephone": "04 66 31 90 09", "url": "https://www.lerocherblanc.com/" },
+    { "nom": "Les Chalets de la Margeride, à Chassagnes", "commune": "Blavignac", "telephone": "04 66 42 56 00", "url": "https://www.chalets-margeride.com/" },
+    { "nom": "Les Hameaux de Lozère", "commune": "Fournels", "telephone": "04 48 97 97 00", "url": "" },
+    { "nom": "Hôtel des Voyageurs", "commune": "Le Malzieu-Ville", "telephone": "04 66 31 70 08", "url": "" },
+    { "nom": "L’Oustal de Parent, aux Faux", "commune": "Saint-Alban-sur-Limagnole", "telephone": "04 66 31 50 09", "url": "https://oustaldeparent.com/" },
+    { "nom": "Hôtel Prunières, place du Relais", "commune": "Aumont-Aubrac", "telephone": "04 66 42 85 52", "url": "" },
+    { "nom": "Village de gîtes du Pigeonnier", "commune": "Le Malzieu-Ville", "telephone": "04 66 48 48 48", "url": "" },
+    { "nom": "Maison Pierre de Mercœur, gîte", "commune": "Le Malzieu-Ville", "telephone": "04 73 87 32 94", "url": "" },
+    { "nom": "Aux Peupliers", "commune": "Le Malzieu-Ville", "telephone": "06 72 87 36 50", "url": "" },
+    { "nom": "Lozère Réservation", "commune": "Mende", "telephone": "04 66 48 48 48", "url": "https://www.lozere-resa.com/" }
   ]
 }

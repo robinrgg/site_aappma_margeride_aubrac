@@ -20,9 +20,13 @@
   {"fichier": "Ombre commun", "espece": "ombre-commun", "auteur": "Justin Schoon", "lieu": "Royaume-Uni", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/272386286"},
   {"fichier": "Chevaine", "auteur": "Zakqary Roy", "lieu": "Saint-Mont, Gers", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/192931170"},
   {"fichier": "Spirlin", "auteur": "Donald Davesne", "lieu": "Saint-Alban-Auriolles, Ardèche", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/230607981"},
+  {"fichier": "Chabot", "espece": "chabot", "auteur": "Julien Renoult", "lieu": "Tallende, Puy-de-Dôme", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/126253875"},
+  {"fichier": "Gardon", "espece": "gardon", "auteur": "Nicola Crockford", "lieu": "Norfolk, Royaume-Uni", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/298197294"},
+  {"fichier": "Perche", "espece": "perche", "auteur": "Evgeny Marinkin (Евгений Маринкин)", "lieu": "Tcheliabinsk, Russie", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/265983828"},
+  {"fichier": "Tanche", "espece": "tanche", "auteur": "Shaun Lee", "lieu": "Auckland, Nouvelle-Zélande", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/110925293"},
   {"fichier": "Brochet", "auteur": "Valentin Moser", "lieu": "Horw, Suisse", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/140232680"},
   {"fichier": "Écrevisse à pattes blanches", "auteur": "Tommy Andriollo", "lieu": "", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/218055645"},
   {"fichier": "Écrevisse signal", "auteur": "Clément Maouche", "lieu": "Saint-Cosme-en-Vairais, Sarthe", "licence": "CC BY", "source": "https://www.inaturalist.org/observations/134781226"},
   {"fichier": "Vasque en gorge, passe à poissons", "auteur": "Anastomose", "lieu": "Hors du territoire, en attendant nos photos", "licence": "Avec l’accord de l’auteur", "source": ""},
-  {"fichier": "Chantiers du Galastre, pêche de Saint-Juéry", "auteur": "AAPPMA Margeride-Aubrac", "lieu": "Lozère", "licence": "Archives de l’association", "source": ""}
+  {"fichier": "Chantiers du Galastre", "auteur": "AAPPMA Margeride-Aubrac", "lieu": "Lozère", "licence": "Archives de l’association", "source": ""}
 ]

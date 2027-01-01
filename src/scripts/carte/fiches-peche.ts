@@ -51,6 +51,7 @@ export function ficheTroncon(t: Troncon): HTMLElement {
   }
   const seconde = t.type === 'categorie-2';
   return fiche(seconde ? 'Deuxième catégorie' : 'Première catégorie', `Truite : ${t.taille} cm minimum`, t.nom ?? '',
+    t.texte ? h('p', { class: 'fiche__regle' }, h('strong', {}, t.texte)) : null,
     h('p', { class: 'fiche__regle' }, '5 salmonidés par jour et par pêcheur. Taille mesurée du museau au bout de la queue déployée.'), SOURCE());
 }
 

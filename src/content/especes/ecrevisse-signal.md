@@ -1,7 +1,7 @@
 ---
 nom: "Écrevisse signal"
 latin: "Pacifastacus leniusculus"
-ordre: 10
+ordre: 14
 statut: "Introduite et envahissante"
 taille: "10 à 15 cm"
 reproduction: "Accouplement en octobre"

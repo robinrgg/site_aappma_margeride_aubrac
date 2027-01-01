@@ -26,7 +26,7 @@ Sur le site, ces points apparaissent en jaune tant que `"brouillon": true` dans 
 |---|---|
 | 13 | Les 7 parcours no-kill et 20 réserves, repris de l'arrêté 2026 |
 | 14 | Limites du no-kill de Nasbinals : l'arrêté ne les donne pas, le tracé va de l'entrée du village au pont de la rue du Commerce. Les 6 autres no-kill et 15 réserves ont été validés un par un en décembre 2026 |
-| 15 | Points de vente : L'Occitan, Astro Marché, Aubrac Rando et l'épicerie de Serverette vendent-ils toujours la carte ? |
+| 15 | Points de vente : les 9 figurent dans la brochure officielle « Passion Pêche 2026 » et sont en activité au registre des entreprises (vérifié le 1er janvier 2027). À revoir avec la brochure 2027 |
 | 16 | Durées de conservation des données et textes légaux |
 
 ## En janvier 2027

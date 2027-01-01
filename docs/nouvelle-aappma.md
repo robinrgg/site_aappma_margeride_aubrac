@@ -11,6 +11,7 @@
    - le recensement des frayères : `frayeresUrl` dans `reglages.json`, `photos/application-frayeres.png` (capture du téléphone) et `territoire/qr-frayeres.svg` (QR code, facultatif), ou `"frayeres": false`
    - les textes de `src/pages/gestion-des-milieux/` (PKD, plan de gestion)
    - la ligne « Chez nous » des fiches dans `src/content/especes/`
+   - `territoire/carte/noms.json` : les noms de rivières et de stations à corriger dans les données de l'IGN et de Hub'Eau (vider `cours` et `stations` si tout convient)
    - la règle de marche dans l'eau dans `src/scripts/carte/fiches-peche.ts`
    - les descriptions des photos dans les pages, et `src/data/credits.json`
    - les redirections de `public/.htaccess`, le dépôt et l'adresse dans `public/admin/config.yml`
