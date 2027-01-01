@@ -26,6 +26,7 @@ function contient(poly, [x, y]) {
 /** Dans le territoire, ou à moins de 500 m de sa limite (rivières frontières). */
 const proche = (p) => polygones.some((poly) => contient(poly, p) || poly.some((q) => distance(p, q) < 500));
 
+const renommer = JSON.parse(await readFile('territoire/carte/noms.json', 'utf8')).stations;
 const tous = polygones.flat();
 const bbox = [Math.min(...tous.map((p) => p[0])), Math.min(...tous.map((p) => p[1])), Math.max(...tous.map((p) => p[0])), Math.max(...tous.map((p) => p[1]))].join(',');
 const depuis = (jours) => new Date(Date.now() - jours * 86_400_000).toISOString().slice(0, 10);
@@ -42,7 +43,7 @@ for (const s of stations) {
   const mesures = await getAllPages(`${HUBEAU}/v2/hydrometrie/obs_elab`, { code_entite: s.code_station, grandeur_hydro_elab: 'QmnJ', date_debut_obs_elab: depuis(15) }, { size: 100 });
   if (!mesures.some((m) => m.resultat_obs_elab != null)) continue;
   const r = reference.get(s.code_station);
-  hydro.push([s.code_station, round5(s.latitude_station), round5(s.longitude_station), s.libelle_station.trim(), s.libelle_cours_eau ?? null, s.libelle_commune ?? null,
+  hydro.push([s.code_station, round5(s.latitude_station), round5(s.longitude_station), renommer[s.libelle_station.trim()] ?? s.libelle_station.trim(), s.libelle_cours_eau ?? null, s.libelle_commune ?? null,
     nombre(r?.module_m3s), nombre(r?.q25_m3s), nombre(r?.qmna5_m3s), nombre(r?.nb_annees)]);
 }
 if (hydro.length === 0) throw new Error('Aucune station de débit : données précédentes conservées.');
@@ -82,6 +83,6 @@ const genere = new Date().toISOString();
 await writeJson('public/data/carte/hydrometrie.json', { genere, source: 'Hub’Eau, API Hydrométrie, Licence Ouverte Etalab', stations: hydro });
 await writeJson('public/data/carte/poissons.json', {
   genere, source: 'Hub’Eau, API État piscicole (OFB) et Hydrobiologie (Naïades), Licence Ouverte Etalab',
-  stations: sites.map((s) => [s.code, s.lat, s.lon, s.nom, s.cours, s.commune, s.date, s.op, s.protocole, s.note, s.classe, s.libelle, s.source]),
+  stations: sites.map((s) => [s.code, s.lat, s.lon, renommer[s.nom] ?? s.nom, s.cours, s.commune, s.date, s.op, s.protocole, s.note, s.classe, s.libelle, s.source]),
 });
 console.log(`${hydro.length} stations de débit, ${sites.length} stations piscicoles.`);

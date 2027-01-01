@@ -9,7 +9,7 @@ import { url } from '../../lib/url';
 <Page titre="Suivis" chapo="On protège mieux ce que l’on mesure. Voici ce qui est suivi sur nos rivières, et ce que cela nous apprend." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
   <section>
     <h2>Les frayères</h2>
-    <p class="texte">Où les truites se reproduisent-elles encore ? Un recensement ouvert à tous y répond, hiver après hiver.</p>
+    <p class="texte">Où les truites se reproduisent-elles encore ? Un recensement ouvert à tous, lancé à l’hiver 2026-2027, cherche à y répondre.</p>
     <ListeActions href="/gestion-des-milieux/suivis/" />
     <div class="texte participer">
       <h3>Participer au recensement</h3>
@@ -18,12 +18,12 @@ import { url } from '../../lib/url';
         <li>Relevez votre position et prenez une photo, sans entrer dans l’eau.</li>
         <li>Estimez la longueur et la largeur du nid, puis envoyez l’observation.</li>
       </ol>
-      <p>Vos observations arrivent dans l’outil de recensement d’Anastomose, où elles sont vérifiées. Les frayères ne sont pas localisées sur ce site.</p>
+      <p>Vos observations arrivent dans l’application d’Anastomose, où elles sont vérifiées. Les frayères ne sont pas localisées sur ce site.</p>
       <div class="boutons">
-        <a class="bouton bouton--accent" href={reglages.frayeresUrl} target="_blank" rel="noopener noreferrer">Signaler une frayère<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a class="bouton bouton--accent" href={reglages.frayeresUrl} target="_blank" rel="noopener noreferrer">Ouvrir l’application<span class="visually-hidden"> (nouvel onglet)</span></a>
         <a class="bouton" href={url('/gestion-des-milieux/actions/frayeres/')}>Pourquoi ce suivi</a>
       </div>
-      <p class="note">L’outil de recensement a été développé par Anastomose.</p>
+      <p class="note">L’application a été développée par Anastomose.</p>
     </div>
   </section>
   <section>
@@ -34,7 +34,7 @@ import { url } from '../../lib/url';
   </section>
   <section class="texte">
     <h2>Les poissons</h2>
-    <p>La fédération et l’Office français de la biodiversité inventorient régulièrement la Truyère, le Bès, la Rimeize et la Bédaule par pêche électrique. Les poissons sont comptés, mesurés, puis remis à l’eau.</p>
+    <p>La fédération et l’Office français de la biodiversité inventorient la Truyère, le Bès et la Rimeize par pêche électrique. Les poissons sont comptés, mesurés, puis remis à l’eau.</p>
     <p>Les résultats sont sur <a href={url('/gestion-des-milieux/etat-des-rivieres/')}>la carte de l’état des rivières</a>, couche « Inventaires de poissons ».</p>
     <h2>Les espèces sentinelles</h2>
     <p>L’écrevisse à pattes blanches et la moule perlière ne supportent que des eaux très propres. La moule perlière vit plusieurs dizaines d’années et dépend de la truite, qui héberge ses larves. Leur présence dit la qualité d’une rivière.</p>

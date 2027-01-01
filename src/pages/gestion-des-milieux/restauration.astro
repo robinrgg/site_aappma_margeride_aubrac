@@ -13,7 +13,7 @@ const travaux = [
 <Page titre="Restauration" chapo="Réparer le lit et les berges plutôt que déverser des poissons : une rivière qui fonctionne produit elle-même ses truites." parent={{ href: '/gestion-des-milieux/', label: 'Gestion des milieux' }}>
   <section>
     <h2>Les travaux utiles ici</h2>
-    <p class="texte">Le sable, les berges nues et les obstacles reviennent dans presque tous les <a href={url('/gestion-des-milieux/etat-des-rivieres/')}>diagnostics de secteur</a>. Quatre types de travaux y répondent.</p>
+    <p class="texte">Le sable, les berges nues et les obstacles sont les problèmes les plus courants de nos rivières. Quatre types de travaux y répondent.</p>
     <ul class="grille travaux">{travaux.map(([t, p]) => <li><h3>{t}</h3><p>{p}</p></li>)}</ul>
     <p class="note">Tout travail dans le lit d’une rivière doit être étudié et peut demander une autorisation. Parlez-nous-en d’abord.</p>
   </section>
